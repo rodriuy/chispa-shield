@@ -8,7 +8,7 @@ export interface RedactedImageCandidate {
   error?: 'INVALID_REGION' | 'CANVAS_UNAVAILABLE' | 'ENCODE_FAILED' | 'VERIFY_FAILED'
 }
 
-/** Redacts only supplied boxes and creates a local PNG candidate; it never approves transmission. */
+/** Cubre únicamente las cajas recibidas y crea una copia PNG local; nunca autoriza la transmisión. / Redacts only supplied boxes and creates a local PNG candidate; it never approves transmission. */
 export async function createRedactedImageCandidate(source: HTMLCanvasElement, regions: CandidateRegion[], marginRatio = 0.12): Promise<RedactedImageCandidate> {
   if (!source || !Number.isSafeInteger(source.width) || !Number.isSafeInteger(source.height) || source.width <= 0 || source.height <= 0 || source.width * source.height > 12_000_000 || !Number.isFinite(marginRatio) || marginRatio < 0 || marginRatio > 0.5) {
     return blocked('INVALID_REGION')

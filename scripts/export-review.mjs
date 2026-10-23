@@ -24,7 +24,7 @@ const includedRoots = [
   'src', 'test', 'docs', 'examples', 'benchmarks', 'lab', 'licenses', 'training/src', 'training/test', '.github/workflows', 'branding'
 ]
 const includedRootFiles = new Set([
-  '.gitignore', 'package.json', 'package-lock.json', 'tsconfig.json', 'README.md', 'README.es.md',
+  '.gitignore', 'package.json', 'package-lock.json', 'tsconfig.json', 'README.md', 'README.en.md',
   'LICENSES.md', 'LIMITATIONS.md', 'THREAT_MODEL.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CHANGELOG.md', 'CREDITS.md', 'TRADEMARKS.md',
   'LICENSE-APACHE-2.0.proposed', 'NOTICE.proposed'
 ])

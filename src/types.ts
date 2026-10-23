@@ -67,7 +67,7 @@ export interface AnalysisResult {
   supported: boolean
   analyzed: boolean
   blocked: boolean
-  /** Analysis is not approval to transmit content. This API always returns false. */
+  /** El análisis no autoriza a transmitir contenido. Esta API siempre devuelve false. / Analysis is not approval to transmit content. This API always returns false. */
   transmittable: false
   detections: Detection[]
   coverage: DetectorCoverage[]
@@ -77,7 +77,7 @@ export interface AnalysisResult {
 
 export interface SanitizationResult {
   status: 'sanitized' | 'blocked' | 'failed'
-  /** A sanitized candidate is not authorization to transmit; this API always returns false. */
+  /** Una copia sanitizada no autoriza a transmitir; esta API siempre devuelve false. / A sanitized candidate is not authorization to transmit; this API always returns false. */
   transmittable: false
   text?: string
   detections: Detection[]
