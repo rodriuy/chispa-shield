@@ -22,6 +22,14 @@ Chispa Shield is an experimental TypeScript engine that analyzes content locally
 
 > **Experimental status:** `validated: false` · `transmittable: false`. It can miss sensitive data and is not validated for processing real personal data or authorizing transmission. No result—original or processed—authorizes sending or storing the content. Photographs remain blocked.
 
+## An example classroom scene
+
+<p align="center">
+  <img src="screenshots/classroom-ai-generated.png" alt="AI-generated classroom scene with fictional students talking during a lesson" width="800" />
+</p>
+
+*The team provided this AI-generated image. It does not depict real students and was not analyzed by Chispa Shield; it is an illustration, not a visual-protection demo. Photographs remain blocked.*
+
 ## A real Lab comparison
 
 This screenshot shows a local run of the real APIs with fictional text. The output is experimental; it does not show that the engine detects every sensitive value or that processed text is safe to share.

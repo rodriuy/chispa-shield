@@ -22,6 +22,14 @@ Chispa Shield es un motor experimental en TypeScript que analiza contenido local
 
 > **Estado experimental:** `validated: false` · `transmittable: false`. Puede omitir datos sensibles y todavía no está validado para procesar datos personales reales ni autorizar transmisiones. Ningún resultado —original o procesado— autoriza a enviar o almacenar el contenido. Las fotografías siguen bloqueadas.
 
+## Una escena de aula de ejemplo
+
+<p align="center">
+  <img src="screenshots/classroom-ai-generated.png" alt="Escena de aula generada con IA, con estudiantes ficticios conversando durante una clase" width="800" />
+</p>
+
+*La imagen fue generada con IA y compartida por el equipo. No representa estudiantes reales ni fue analizada por Chispa Shield; es una ilustración, no una demostración de protección visual. Las fotografías siguen bloqueadas.*
+
 ## Una comparación real del Lab
 
 La siguiente captura muestra una ejecución local de las APIs reales con texto ficticio. El resultado es experimental; no demuestra que el motor detecte todos los datos sensibles ni que sea seguro compartir el texto procesado.

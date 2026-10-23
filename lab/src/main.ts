@@ -135,7 +135,7 @@ function renderExamples() {
   } else if (activeMode === 'documents') {
     row.innerHTML = `<span class="examples-label">DOCUMENTOS SINTÉTICOS</span><button class="example-chip" data-example="txt">TXT <span>↗</span></button><button class="example-chip" data-example="csv">CSV <span>↗</span></button><button class="example-chip" data-example="grades">Boletín CSV <span>↗</span></button><button class="example-chip" data-example="pdf">PDF escolar <span>↗</span></button><button class="example-chip" data-example="pdf-health">PDF médico <span>↗</span></button>`
   } else {
-    row.innerHTML = `<span class="examples-label">IMAGEN FICTICIA</span><button class="example-chip" data-example="illustration">Escena de aula ilustrada <span>↗</span></button><label class="example-chip upload-chip">Elegir imagen local <input id="image-file" type="file" accept="image/png,image/jpeg" hidden /></label>`
+    row.innerHTML = `<span class="examples-label">IMAGEN GENERADA CON IA</span><button class="example-chip" data-example="illustration">Escena de aula <span>↗</span></button><label class="example-chip upload-chip">Elegir imagen local <input id="image-file" type="file" accept="image/png,image/jpeg" hidden /></label>`
   }
   row.querySelectorAll<HTMLButtonElement>('[data-example]').forEach((button) => button.addEventListener('click', () => void activateExample(button.dataset.example ?? '')))
   row.querySelector<HTMLInputElement>('#image-file')?.addEventListener('change', (event) => {
@@ -166,7 +166,7 @@ function renderInput() {
       void processDocument(file)
     })
   } else {
-    originalContent.innerHTML = `<div class="photo-empty" id="photo-empty"><div class="illustration-frame"><img src="/classroom-illustration.svg" alt="Ilustración ficticia de un aula; no es una fotografía" /></div><div class="illustration-caption"><span class="illustration-tag">ILUSTRACIÓN · NO ES UN RESULTADO DEL DETECTOR</span><p>Escena de aula creada para mostrar el estado visual. No representa una foto procesada por Shield.</p></div></div>`
+    originalContent.innerHTML = `<div class="photo-empty" id="photo-empty"><div class="illustration-frame"><img src="/assets/classroom-ai-generated.png" alt="Escena de aula generada con IA, con estudiantes ficticios" /></div><div class="illustration-caption"><span class="illustration-tag">IMAGEN GENERADA CON IA · NO ANALIZADA POR SHIELD</span><p>Esta imagen ilustra el ejemplo. Shield bloquea las fotografías y no genera una copia sanitizada.</p></div></div>`
   }
   $('#original-title').textContent = activeMode === 'photos' ? 'Vista ilustrativa' : activeMode === 'documents' ? 'Documento original' : 'Contenido original'
   $('#original-meta').textContent = activeMode === 'text' ? 'Editable · se mantiene en memoria' : activeMode === 'documents' ? 'Esperando archivo' : 'Arte local · contenido ficticio'
@@ -321,8 +321,8 @@ async function analyzePhoto(file: File) {
   currentFile = file
   if (currentImageUrl) URL.revokeObjectURL(currentImageUrl)
   currentImageUrl = URL.createObjectURL(file)
-  const isIllustration = file.name === 'ilustracion-aula-ficticia.png'
-  const illustrationLabel = isIllustration ? '<span class="local-photo-tag illustration-photo-tag">ILUSTRACIÓN FICTICIA · NO ES UNA FOTO NI UNA SALIDA DEL DETECTOR</span>' : ''
+  const isIllustration = file.name === 'aula-generada-con-ia.png'
+  const illustrationLabel = isIllustration ? '<span class="local-photo-tag illustration-photo-tag">GENERADA CON IA · NO ES UNA SALIDA DEL DETECTOR</span>' : ''
   originalContent.innerHTML = `<div class="photo-preview"><img src="${currentImageUrl}" alt="Vista local de imagen ficticia" /><span class="local-photo-tag">VISTA LOCAL · NO ENVIADA</span>${illustrationLabel}</div>`
   $('#original-title').textContent = 'Imagen original'
   $('#original-meta').textContent = `${file.name} · ${formatBytes(file.size)}`
@@ -492,24 +492,9 @@ async function createPdfExample(health: boolean): Promise<Uint8Array> {
 }
 
 async function illustrationFile(): Promise<File> {
-  const response = await fetch('/classroom-illustration.svg', { cache: 'no-store' })
+  const response = await fetch('/assets/classroom-ai-generated.png', { cache: 'no-store' })
   if (!response.ok) throw new Error('LOCAL_ILLUSTRATION_UNAVAILABLE')
-  const imageUrl = URL.createObjectURL(await response.blob())
-  try {
-    const image = new Image()
-    image.src = imageUrl
-    await image.decode()
-    const canvas = document.createElement('canvas')
-    canvas.width = image.naturalWidth
-    canvas.height = image.naturalHeight
-    const context = canvas.getContext('2d')
-    if (!context) throw new Error('CANVAS_UNAVAILABLE')
-    context.drawImage(image, 0, 0)
-    const png = await new Promise<Blob>((resolve, reject) => canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('IMAGE_ENCODE_FAILED')), 'image/png'))
-    canvas.width = 0
-    canvas.height = 0
-    return new File([png], 'ilustracion-aula-ficticia.png', { type: 'image/png' })
-  } finally { URL.revokeObjectURL(imageUrl) }
+  return new File([await response.blob()], 'aula-generada-con-ia.png', { type: 'image/png' })
 }
 
 $('#analyze-button').addEventListener('click', () => {
