@@ -32,6 +32,8 @@ jobs:
         run: npm run verify:clean-install
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
+      - name: Install PDF inspection tool
+        run: sudo apt-get install --no-install-recommends --yes qpdf
       - name: Build and test local Lab
         run: |
           npm run lab:build
