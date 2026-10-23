@@ -166,7 +166,7 @@ function renderInput() {
       void processDocument(file)
     })
   } else {
-    originalContent.innerHTML = `<div class="photo-empty" id="photo-empty"><div class="illustration-frame"><img src="/classroom-ai-generated.png" alt="Escena de aula generada con IA, con estudiantes ficticios" /></div><div class="illustration-caption"><span class="illustration-tag">IMAGEN GENERADA CON IA · NO ANALIZADA POR SHIELD</span><p>Esta imagen ilustra el ejemplo. Shield bloquea las fotografías y no genera una copia sanitizada.</p></div></div>`
+    originalContent.innerHTML = `<div class="photo-empty" id="photo-empty"><div class="illustration-frame"><img src="/assets/classroom-ai-generated.png" alt="Escena de aula generada con IA, con estudiantes ficticios" /></div><div class="illustration-caption"><span class="illustration-tag">IMAGEN GENERADA CON IA · NO ANALIZADA POR SHIELD</span><p>Esta imagen ilustra el ejemplo. Shield bloquea las fotografías y no genera una copia sanitizada.</p></div></div>`
   }
   $('#original-title').textContent = activeMode === 'photos' ? 'Vista ilustrativa' : activeMode === 'documents' ? 'Documento original' : 'Contenido original'
   $('#original-meta').textContent = activeMode === 'text' ? 'Editable · se mantiene en memoria' : activeMode === 'documents' ? 'Esperando archivo' : 'Arte local · contenido ficticio'
@@ -492,7 +492,7 @@ async function createPdfExample(health: boolean): Promise<Uint8Array> {
 }
 
 async function illustrationFile(): Promise<File> {
-  const response = await fetch('/classroom-ai-generated.png', { cache: 'no-store' })
+  const response = await fetch('/assets/classroom-ai-generated.png', { cache: 'no-store' })
   if (!response.ok) throw new Error('LOCAL_ILLUSTRATION_UNAVAILABLE')
   return new File([await response.blob()], 'aula-generada-con-ia.png', { type: 'image/png' })
 }
