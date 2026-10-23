@@ -2,17 +2,23 @@
 
 # Cómo lo hicimos: preguntas, pruebas y límites
 
-Este resumen reúne decisiones y resultados que ya están documentados en el repositorio. No es un testimonio completo ni una evaluación independiente.
+## De una conversación a una pregunta
 
-## De la conversación a una pregunta de trabajo
+En octubre de 2026 participamos en EduIA Conf, organizado por Ceibal. Fuimos a hablar sobre lo que la inteligencia artificial puede aportar a la educación y, en varias conversaciones, apareció también una preocupación: **¿qué pasa con la información que compartimos al usarla?**
 
-En octubre de 2026 participamos en EduIA Conf, organizado por Ceibal. En conversaciones sobre inteligencia artificial y educación apareció una preocupación por la información que se comparte con estas herramientas. Ceibal no creó ni validó Chispa Shield; el proyecto es una iniciativa independiente.
+Pensemos en un docente que prepara una clase con ayuda de una herramienta de IA. El documento que utiliza puede contener nombres, cédulas, calificaciones u otros datos de estudiantes. No debería depender únicamente de que cada persona recuerde revisar todos los archivos: las herramientas también tendrían que ayudar a cuidar esa información.
 
-Empezamos preguntándonos si una aplicación podía detectar parte de la información personal localmente, antes de enviar texto o documentos a otro servicio. La idea fue construir un motor reutilizable, no un proveedor de IA ni una garantía de anonimización. También entendimos que la responsabilidad no debería descansar solo en que cada docente revise manualmente cada archivo: el software puede añadir barreras, aunque este prototipo todavía no cubre lo suficiente.
+De ahí salió nuestra pregunta: **¿podríamos reconocer parte de esos datos en el propio dispositivo, antes de que lleguen a otro servicio?** Empezamos a investigar, probar alternativas y construir un motor que otras personas pudieran estudiar y reutilizar. En el camino encontramos situaciones que no sabíamos resolver y decidimos documentarlas, no esconderlas.
+
+Chispa Shield es una iniciativa independiente del equipo de Chispa. Ceibal organizó el encuentro que dio lugar a esas conversaciones, pero no desarrolló ni validó el proyecto.
 
 ## Tres cosas que aprendimos al probar
 
+Lo que sigue reúne resultados de experimentos con datos ficticios. No es una evaluación independiente ni demuestra que Shield pueda proteger información personal real.
+
 ### El contexto deja huecos que una regla no ve
+
+Reconocer una cédula con un formato conocido es distinto de darse cuenta de que una frase sobre la familia o varios detalles juntos podrían identificar a un estudiante. Para entender mejor esa diferencia, pusimos a prueba nuestras reglas con ejemplos sintéticos. Encontramos omisiones importantes.
 
 El benchmark de Fase 8 reunió 35 casos sintéticos preparados por el equipo para esa evaluación; nadie los revisó de forma independiente. El detector exacto de nombres obtuvo 4 verdaderos positivos, 1 falso positivo y 5 falsos negativos: recall de 44,4 %. Para información de salud obtuvo 1 verdadero positivo y 3 falsos negativos: recall de 25 %. Las reglas contextuales omitieron los dos casos de parentesco y los dos de identificadores indirectos. La política permitió 4 de 8 casos etiquetados para bloqueo y 3 de 14 etiquetados para sanitización.
 
