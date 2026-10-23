@@ -8,15 +8,19 @@
 
 ### ¿Qué información compartimos cuando usamos inteligencia artificial?
 
-En octubre de 2026 participamos en **EduIA Conf**, organizado por Ceibal. Conversando con personas de distintos ámbitos sobre inteligencia artificial y educación, apareció una preocupación concreta: una herramienta de IA puede ser útil en clase, pero también podemos compartir información sin darnos cuenta.
+En octubre de 2026 participamos en **EduIA Conf**, organizado por Ceibal. Fuimos a conversar sobre las posibilidades de la inteligencia artificial en la educación, pero volvimos pensando también en sus riesgos.
 
-Un docente podría adjuntar un informe con nombres, cédulas, calificaciones o fotos de estudiantes. Nos preguntamos si era posible revisar ese contenido en el dispositivo antes de que llegara a otro servicio. Somos estudiantes del equipo de Chispa y empezamos a construir Chispa Shield para explorar esa idea.
+En varias conversaciones apareció una preocupación: ¿qué pasa con la información que compartimos cuando usamos IA?
 
-EduIA Conf fue el contexto de esas conversaciones; **Ceibal no creó, encargó, financió, recomendó ni validó Chispa Shield**.
+Pensemos en algo cotidiano. Un docente adjunta un documento para preparar una clase, pero ese archivo puede incluir nombres, cédulas o calificaciones de estudiantes. ¿Podríamos detectar parte de esa información antes de enviarla a otro servicio?
+
+Somos Rodrigo, Belén y Felicia, estudiantes de Artigas, Uruguay. A partir de esa pregunta empezamos a desarrollar Chispa Shield.
+
+*Aclaración: Chispa Shield es una iniciativa independiente del equipo de Chispa. Nuestra participación en EduIA Conf no implica respaldo ni validación de Ceibal.*
 
 Chispa Shield es un motor experimental en TypeScript que analiza contenido localmente y, en algunos casos, produce una copia modificada o bloquea el procesamiento. Queremos compartir lo que aprendimos y también dejar claros los problemas que todavía no resolvimos.
 
-> **Estado experimental:** `validated: false` · `transmittable: false`. No está validado para datos personales reales. Ningún resultado —original o procesado— autoriza a transmitir o almacenar el contenido. Las fotografías siguen bloqueadas.
+> **Estado experimental:** `validated: false` · `transmittable: false`. Puede omitir datos sensibles y todavía no está validado para procesar datos personales reales ni autorizar transmisiones. Ningún resultado —original o procesado— autoriza a enviar o almacenar el contenido. Las fotografías siguen bloqueadas.
 
 ## Una comparación real del Lab
 

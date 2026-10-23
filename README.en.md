@@ -8,15 +8,19 @@
 
 ### What information do we share when we use AI?
 
-In October 2026, we took part in **EduIA Conf**, organized by Ceibal. While talking with people from different fields about AI and education, a concern came up: an AI tool can be useful in the classroom, but we may also share information without realizing it.
+In October 2026, we took part in **EduIA Conf**, organized by Ceibal. We went to talk about the possibilities of AI in education, but came back thinking about its risks too.
 
-A teacher might attach a report containing students' names, national ID numbers, grades, or photos. We wondered whether that content could be checked on-device before it reached another service. We are students on the Chispa team, and we started building Chispa Shield to explore that idea.
+In several conversations, one concern came up: what happens to the information we share when we use AI?
 
-EduIA Conf was the setting for those conversations; **Ceibal did not create, commission, fund, recommend, or validate Chispa Shield**.
+Think of something ordinary. A teacher attaches a document to prepare a lesson, but it may include students' names, national ID numbers, or grades. Could we detect some of that information before sending it to another service?
+
+We are Rodrigo, Belén, and Felicia, students from Artigas, Uruguay. We started building Chispa Shield in response to that question.
+
+*Note: Chispa Shield is an independent initiative by the Chispa team. Our participation in EduIA Conf does not imply Ceibal's endorsement or validation.*
 
 Chispa Shield is an experimental TypeScript engine that analyzes content locally and, in some cases, creates a modified copy or blocks processing. We want to share what we have learned while being clear about the problems we have not solved yet.
 
-> **Experimental status:** `validated: false` · `transmittable: false`. It is not validated for real personal data. No result—original or processed—authorizes transmission or storage. Photographs remain blocked.
+> **Experimental status:** `validated: false` · `transmittable: false`. It can miss sensitive data and is not validated for processing real personal data or authorizing transmission. No result—original or processed—authorizes sending or storing the content. Photographs remain blocked.
 
 ## A real Lab comparison
 
