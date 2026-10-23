@@ -1,0 +1,79 @@
+{
+  "runtime": "Chromium on localhost; external requests intercepted and none observed",
+  "unexpectedRequests": 0,
+  "unexpectedWebSockets": 0,
+  "localRequests": 75,
+  "pageErrors": 0,
+  "safePdf": {
+    "status": "analyzed",
+    "outputBytes": 10826,
+    "inputBytes": 1000,
+    "performance": {
+      "repeats": 5,
+      "p50Ms": 2386.699999988079,
+      "p95Ms": 2548,
+      "maxMs": 2548,
+      "memoryBefore": {
+        "usedJSHeapSize": 13400000,
+        "totalJSHeapSize": 18200000
+      },
+      "memoryAfter": {
+        "usedJSHeapSize": 13400000,
+        "totalJSHeapSize": 18200000
+      }
+    }
+  },
+  "sensitivePdf": {
+    "status": "blocked",
+    "error": "PDF_LAYER_MISMATCH",
+    "categories": [
+      "uruguay_id"
+    ]
+  },
+  "shiftedOcrGeometry": {
+    "status": "sanitized-harness",
+    "mappedBox": {
+      "x": 72,
+      "y": 24,
+      "width": 382.18600000000004,
+      "height": 54
+    },
+    "pixelVerification": {
+      "passed": true
+    },
+    "isolatedHarness": true
+  },
+  "higherConfidenceThreshold": {
+    "status": "blocked",
+    "error": "PDF_OCR_UNCERTAIN"
+  },
+  "mismatchedIdentityLayers": {
+    "status": "blocked",
+    "error": "PDF_LAYER_MISMATCH"
+  },
+  "health": {
+    "status": "blocked",
+    "error": "POLICY_BLOCK"
+  },
+  "visualContent": {
+    "status": "blocked",
+    "error": "PDF_VISUAL_CONTENT_UNSUPPORTED"
+  },
+  "attachment": {
+    "status": "blocked",
+    "error": "PDF_VISUAL_CONTENT_UNSUPPORTED"
+  },
+  "encrypted": {
+    "status": "blocked",
+    "error": "PDF_ENCRYPTED"
+  },
+  "encryptedWithoutUserPassword": {
+    "status": "blocked",
+    "error": "PDF_ENCRYPTED"
+  },
+  "damaged": {
+    "status": "blocked",
+    "error": "PDF_INVALID"
+  },
+  "independentChecker": "qpdf --check and QDF witness/metadata scans passed"
+}

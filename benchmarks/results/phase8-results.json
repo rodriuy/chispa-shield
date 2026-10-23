@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "benchmark": "Chispa Shield Phase 8 synthetic diagnostic",
+  "dataset": {
+    "id": "phase8-synthetic-diagnostic-v1",
+    "version": 1,
+    "cases": 35,
+    "sha256": "66ad916927e650537547c52950b6f6e75c065b40da854e75482c280ac35f6554",
+    "provenance": "Hand-authored synthetic strings and expected labels for this benchmark; no real Chispa data. Labels were authored by the engineering agent, not independently reviewed by a human.",
+    "priorReservedEvaluationReused": false,
+    "labelsHumanReviewed": false
+  },
+  "node": {
+    "shieldVersion": "0.1.0",
+    "node": "v22.22.2",
+    "platform": "linux",
+    "release": "7.0.0-31-generic",
+    "arch": "x64",
+    "cpu": "Intel(R) Celeron(R) N4020 CPU @ 1.10GHz",
+    "cpuCount": 2,
+    "totalMemoryBytes": 3915915264,
+    "browser": "not applicable to Node timings"
+  },
+  "labBrowser": {
+    "browser": "Chromium, 1600x900 and 1280x720",
+    "outboundRequests": 0,
+    "localRequests": 53,
+    "externalWebSockets": 0,
+    "pageErrors": 0,
+    "text": "actual analyzeText + sanitize; pseudonym map memory-only; local download verified",
+    "medicalText": "blocked by actual policy",
+    "csvName": "actual analyzeFile sanitization verified",
+    "csvGrades": "blocked by actual analyzeFile policy",
+    "damagedPdf": "PDF_INVALID; no download",
+    "txt": "SALIDA EXPERIMENTAL",
+    "pdfSchool": "SALIDA EXPERIMENTAL",
+    "pdfSchoolWitnessAbsentFromDownloadedQdf": true,
+    "pdfSchoolDownloadBytes": 17909,
+    "pdfMedical": "blocked (POLICY_BLOCK)",
+    "photo": "blocked by actual analyzeImage path (synthetic local illustration)"
+  },
+  "labWebkit": {
+    "browser": "WebKit, 1600x900 and 1280x720",
+    "outboundRequests": 0,
+    "localRequests": 54,
+    "externalWebSockets": 0,
+    "pageErrors": 0,
+    "text": "actual analyzeText + sanitize; pseudonym map memory-only; local download verified",
+    "medicalText": "blocked by actual policy",
+    "csvName": "actual analyzeFile sanitization verified",
+    "csvGrades": "blocked by actual analyzeFile policy",
+    "damagedPdf": "PDF_INVALID; no download",
+    "txt": "SALIDA EXPERIMENTAL",
+    "pdfSchool": "SALIDA EXPERIMENTAL",
+    "pdfSchoolWitnessAbsentFromDownloadedQdf": true,
+    "pdfSchoolDownloadBytes": 21285,
+    "pdfMedical": "blocked (POLICY_BLOCK)",
+    "photo": "blocked by actual analyzeImage path (local PNG upload; SVG illustration rasterization not exercised)"
+  },
+  "pdfBrowser": {
+    "runtime": "Chromium on localhost; external requests intercepted and none observed",
+    "unexpectedRequests": 0,
+    "unexpectedWebSockets": 0,
+    "localRequests": 75,
+    "pageErrors": 0,
+    "safePdf": {
+      "status": "analyzed",
+      "outputBytes": 10826,
+      "inputBytes": 1000,
+      "performance": {
+        "repeats": 5,
+        "p50Ms": 2386.699999988079,
+        "p95Ms": 2548,
+        "maxMs": 2548,
+        "memoryBefore": {
+          "usedJSHeapSize": 13400000,
+          "totalJSHeapSize": 18200000
+        },
+        "memoryAfter": {
+          "usedJSHeapSize": 13400000,
+          "totalJSHeapSize": 18200000
+        }
+      }
+    },
+    "sensitivePdf": {
+      "status": "blocked",
+      "error": "PDF_LAYER_MISMATCH",
+      "categories": [
+        "uruguay_id"
+      ]
+    },
+    "shiftedOcrGeometry": {
+      "status": "sanitized-harness",
+      "mappedBox": {
+        "x": 72,
+        "y": 24,
+        "width": 382.18600000000004,
+        "height": 54
+      },
+      "pixelVerification": {
+        "passed": true
+      },
+      "isolatedHarness": true
+    },
+    "higherConfidenceThreshold": {
+      "status": "blocked",
+      "error": "PDF_OCR_UNCERTAIN"
+    },
+    "mismatchedIdentityLayers": {
+      "status": "blocked",
+      "error": "PDF_LAYER_MISMATCH"
+    },
+    "health": {
+      "status": "blocked",
+      "error": "POLICY_BLOCK"
+    },
+    "visualContent": {
+      "status": "blocked",
+      "error": "PDF_VISUAL_CONTENT_UNSUPPORTED"
+    },
+    "attachment": {
+      "status": "blocked",
+      "error": "PDF_VISUAL_CONTENT_UNSUPPORTED"
+    },
+    "encrypted": {
+      "status": "blocked",
+      "error": "PDF_ENCRYPTED"
+    },
+    "encryptedWithoutUserPassword": {
+      "status": "blocked",
+      "error": "PDF_ENCRYPTED"
+    },
+    "damaged": {
+      "status": "blocked",
+      "error": "PDF_INVALID"
+    },
+    "independentChecker": "qpdf --check and QDF witness/metadata scans passed"
+  },
+  "validation": {
+    "validated": false,
+    "transmittable": false,
+    "imagesRemainBlocked": true
+  }
+}
