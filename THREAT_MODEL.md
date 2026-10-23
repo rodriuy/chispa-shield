@@ -1,23 +1,25 @@
-# Threat model draft
+<p><span>Español</span> · <a href="THREAT_MODEL.en.md">English</a></p>
 
-## Intended protection
+# Borrador del modelo de amenazas
 
-This package can identify a limited set of sensitive text patterns and apply configured actions before an integrating application sends that text. Its outputs are guidance for a local gate, not a security boundary by themselves.
+## Protección prevista
 
-## Assumptions
+Este paquete puede reconocer un conjunto limitado de patrones de texto sensibles y aplicar acciones configuradas antes de que una aplicación integradora envíe ese texto. Sus resultados orientan un control local, pero por sí solos no constituyen una frontera de seguridad.
 
-- The caller provides the original text directly and uses offsets from this package without altering it.
-- The integrating application honors `blocked` and `failed`, avoids logging content, and sends only an explicitly accepted sanitized result.
-- A server independently validates content; a client is not trusted and cannot establish safety with an `alreadyScanned` claim.
-- Extensions, injected scripts, other page code, and a user-controlled runtime may observe or alter local content.
+## Supuestos
 
-## Out of scope / unresolved threats
+- Quien integra el paquete proporciona directamente el texto original y usa los offsets que devuelve, sin modificarlos.
+- La aplicación integradora respeta `blocked` y `failed`, evita registrar el contenido y solo envía un resultado sanitizado que aceptó explícitamente.
+- El servidor verifica el contenido de manera independiente. No se confía en el cliente, y una declaración `alreadyScanned` no demuestra que el contenido sea seguro.
+- Las extensiones, los scripts inyectados, otro código de la página y un entorno de ejecución controlado por el usuario pueden observar o modificar el contenido local.
 
-- Modified clients, browser extensions, malicious scripts, compromised devices, memory inspection, screenshots, clipboard managers, or OS-level telemetry.
-- Deliberate obfuscation, adversarial Unicode, unsupported languages and formats, image/PDF content, or content exceeding caller limits.
-- Re-identification from context after direct identifiers have been removed.
-- False negatives, ambiguity in names, and sensitive facts inferred from combinations of innocuous details.
-- Data the product must transmit for its operation, account/session data, and any independent server logs or provider retention outside this package.
-- Data already stored or sent before an integrating application adopts a verified gate.
+## Amenazas fuera de alcance o sin resolver
 
-Passing these package tests does not show that every personal datum was detected or that no information can leave a product.
+- Clientes modificados, extensiones del navegador, scripts maliciosos, dispositivos comprometidos, inspección de memoria, capturas de pantalla, gestores del portapapeles o telemetría del sistema operativo.
+- Ofuscación deliberada, Unicode adversarial, idiomas y formatos no compatibles, contenido de imágenes/PDF o contenido que supere los límites de quien integra el paquete.
+- Reidentificación por contexto después de quitar identificadores directos.
+- Falsos negativos, ambigüedad en los nombres y datos sensibles que se infieren al combinar detalles que, por separado, parecen inocuos.
+- Los datos que el producto necesita transmitir para funcionar, los datos de cuenta o sesión y los logs independientes del servidor o la retención de proveedores fuera de este paquete.
+- Datos almacenados o enviados antes de que una aplicación integradora adopte un control verificado.
+
+Que estas pruebas del paquete pasen no demuestra que se haya detectado cada dato personal ni que ningún dato pueda salir del producto.

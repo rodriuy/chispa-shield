@@ -1,45 +1,47 @@
-# Security policy
+<p><span>Español</span> · <a href="SECURITY.en.md">English</a></p>
 
-## Project status
+# Política de seguridad
 
-Chispa Shield is an experimental package. `validated: false` remains in effect, and no API result authorizes transmission or storage of original or processed content. Do not use it as the sole protection for personal or sensitive data.
+## Estado del proyecto
 
-The package has not been publicly released. No email contact is designated. Do not put personal data, credentials, or confidential exploit details in public issues.
+Chispa Shield es un paquete experimental. `validated: false` sigue vigente y ningún resultado de la API autoriza a transmitir o almacenar contenido original o procesado. No lo uses como única protección de datos personales o sensibles.
 
-## Private reporting and maintainer assignment
+El paquete todavía no se publicó. No hay una dirección de correo designada. No incluyas datos personales, credenciales ni detalles confidenciales de una vulnerabilidad en issues públicos.
 
-This repository is still private, so GitHub's repository-level Private Vulnerability Reporting is not yet enabled. GitHub documents this feature for public repositories. When the repository is made public, an owner or administrator must:
+## Reportes privados y responsables
 
-1. The team designated **Rodrigo Rodríguez** as the primary security maintainer. The public GitHub profile `https://github.com/rodriuy` returns the display name Rodrigo Rodríguez, matching the account name in the repository's commit metadata. Confirm this is the account to grant access to before adding it to the repository. The **backup maintainer is not yet designated**.
-2. Give both people repository administrator or security-manager access as appropriate, and confirm that each can view private vulnerability reports. Do not grant broader access than needed.
-3. Open the repository **Settings → Security and quality → Advanced Security** and enable **Private vulnerability reporting**.
-4. Ensure both maintainers receive the repository's security-alert notifications. GitHub sends these to repository administrators and security managers who watch all activity or subscribe to **Security alerts**, and who have notifications enabled. Have both maintainers set **Watch → Custom → Security alerts** (or All Activity) and enable the relevant account notification channel; test notification delivery after enabling.
-5. Confirm that the repository's **Security → Advisories** page exposes **Report a vulnerability**. If the feature cannot be enabled or no two maintainers can reliably receive reports, do not announce the project until the team approves and documents another monitored private channel.
+Este repositorio sigue siendo privado, por lo que GitHub Private Vulnerability Reporting todavía no está habilitado a nivel del repositorio. GitHub documenta esta función para repositorios públicos. Cuando el repositorio pase a ser público, una persona propietaria o administradora deberá:
 
-GitHub instructions: [configure private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository). Public issues are not an appropriate channel for undisclosed security problems.
+1. El equipo designó a **Rodrigo Rodríguez** como responsable principal de seguridad. El perfil público de GitHub `https://github.com/rodriuy` muestra el nombre Rodrigo Rodríguez, que coincide con la identidad de la cuenta en los metadatos de los commits del repositorio. Confirmá que esta sea la cuenta a la que se debe dar acceso antes de agregarla. **Todavía no se designó a la persona suplente.**
+2. Dar acceso de administrador del repositorio o de responsable de seguridad, según corresponda, a ambas personas y confirmar que puedan ver los reportes privados de vulnerabilidades. No otorgues más acceso del necesario.
+3. Abrir **Settings → Security and quality → Advanced Security** del repositorio y habilitar **Private vulnerability reporting**.
+4. Asegurarse de que ambas personas reciban las notificaciones de alertas de seguridad del repositorio. GitHub las envía a administradores y responsables de seguridad que siguen toda la actividad o se suscriben a **Security alerts**, y que tienen habilitadas las notificaciones. Ambas personas deben configurar **Watch → Custom → Security alerts** (o All Activity) y habilitar el canal de notificaciones correspondiente en su cuenta. Después de activarlo, hay que probar que las notificaciones lleguen.
+5. Confirmar que **Security → Advisories** muestre **Report a vulnerability**. Si no se puede habilitar la función o no hay dos personas que puedan recibir los reportes de forma confiable, no anuncies el proyecto hasta que el equipo apruebe y documente otro canal privado que se supervise.
 
-The primary role is assigned by the team, but repository access has not been granted. The backup role and account remain pending. Do not invent an email address or account. Confirm the primary account with the maintainer and designate a backup before public launch.
+Instrucciones de GitHub: [configurar los reportes privados de vulnerabilidades](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository). Los issues públicos no son un canal apropiado para informar problemas de seguridad que todavía no se divulgaron.
 
-Maintainers should acknowledge and triage reports privately, reproduce them only with synthetic fixtures or isolated local environments, coordinate a fix and disclosure with the reporter, and publish an advisory when appropriate. Do not request or accept real student records, production credentials, or private Chispa content. No response-time commitment is established. If GitHub Private Vulnerability Reporting cannot be enabled for the eventual repository, do not publish until the project approves and documents another monitored private channel here.
+El equipo asignó el rol principal, pero todavía no otorgó el acceso al repositorio. La persona suplente y su cuenta siguen pendientes. No inventes un correo ni un usuario. Antes del lanzamiento público, confirmá la cuenta principal con la persona responsable y designá una suplencia.
 
-## Scope
+Las personas responsables deben recibir y clasificar los reportes en privado, reproducirlos solo con fixtures sintéticos o en entornos locales aislados, coordinar una corrección y su divulgación con quien reportó el problema, y publicar un aviso cuando corresponda. No pidan ni acepten registros reales de estudiantes, credenciales de producción ni contenido privado de Chispa. Todavía no hay un compromiso de plazo de respuesta. Si GitHub Private Vulnerability Reporting no se puede habilitar para el futuro repositorio, no lo publiquen hasta que el equipo apruebe y documente aquí otro canal privado supervisado.
 
-Security reports relevant to this code include reproducible cases where the package:
+## Alcance
 
-- leaks input values through errors, logs, results, or network requests;
-- fails to block unsupported, failed, or uncertain processing;
-- produces an output that retains source content contrary to the documented format-specific behavior;
-- permits a critical detection to be overridden by contextual analysis or user policy;
-- imports application-private code or an unreviewed external runtime resource.
+Los reportes pertinentes para este código incluyen casos reproducibles en los que el paquete:
 
-Reports must use synthetic data. Do not test against production Chispa, real accounts, real students, or third-party services.
+- expone valores de entrada mediante errores, logs, resultados o solicitudes de red;
+- no bloquea un procesamiento no compatible, fallido o incierto;
+- produce un resultado que conserva contenido fuente en contra de lo documentado para ese formato;
+- permite que el análisis contextual o la política del usuario anulen una detección crítica;
+- importa código privado de la aplicación o recursos externos de ejecución que no se revisaron.
 
-## Known security limits
+Usá datos sintéticos en los reportes. No pruebes contra Chispa en producción, cuentas reales, estudiantes reales ni servicios de terceros.
 
-The text/context baseline has measured false negatives, including names, health details, family relations, and indirect identifiers. The Phase 8 policy diagnostic allowed cases labeled for sanitization or blocking. Image protection is not validated and images remain blocked. PDF is experimental and blocks many structures, including scans and low-confidence or mismatched OCR. TXT/CSV/PDF candidate generation does not prove complete detection. A modified client can bypass local checks; an integrating backend must independently verify content before storage or provider calls.
+## Límites de seguridad conocidos
 
-See [THREAT_MODEL.md](THREAT_MODEL.md), [LIMITATIONS.md](LIMITATIONS.md), and [benchmarks/PHASE8_REPORT.md](benchmarks/PHASE8_REPORT.md).
+El baseline textual y contextual tiene falsos negativos medidos, incluidos nombres, datos de salud, vínculos familiares e identificadores indirectos. En el diagnóstico de políticas de la Fase 8 se permitieron casos etiquetados para sanitización o bloqueo. La protección de imágenes no está validada y las imágenes siguen bloqueadas. El procesamiento de PDF es experimental y bloquea muchas estructuras, incluidos escaneos y resultados de OCR con baja confianza o capas que no coinciden. La generación de candidatos TXT/CSV/PDF no demuestra que la detección sea completa. Un cliente modificado puede saltarse los controles locales; el backend de la aplicación debe verificar el contenido por separado antes de almacenarlo o enviarlo a un proveedor.
 
-## Response
+Consultá el [modelo de amenazas](THREAT_MODEL.md), las [limitaciones](LIMITATIONS.md) y el [informe de la Fase 8](benchmarks/PHASE8_REPORT.md).
 
-Once a maintainer contact and private channel are confirmed, reports will be triaged, reproduced with synthetic fixtures, fixed with regression coverage where feasible, and documented. No response-time commitment is established yet.
+## Respuesta
+
+Cuando se confirmen una persona de contacto responsable y un canal privado, los reportes se clasificarán, se reproducirán con fixtures sintéticos, se corregirán con pruebas de regresión cuando sea posible y se documentarán. Todavía no hay un plazo de respuesta comprometido.

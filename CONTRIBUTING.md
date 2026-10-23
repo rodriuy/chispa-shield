@@ -1,18 +1,20 @@
-# Contributing
+<p><span>Español</span> · <a href="CONTRIBUTING.en.md">English</a></p>
 
-Thank you for considering a contribution. Chispa Shield is experimental privacy software, so changes must preserve explicit failure and blocking behavior and must not overstate what tests prove.
+# Cómo contribuir
 
-## Before opening a change
+Gracias por considerar una contribución. Chispa Shield es software experimental de privacidad; los cambios deben conservar el bloqueo y el manejo explícito de fallos, y no deben exagerar lo que demuestran las pruebas.
 
-- Check `LIMITATIONS.md`, `THREAT_MODEL.md`, and the current benchmark report.
-- Keep changes within the existing package boundary. The core must not import Chispa application code, Firebase, or AI providers.
-- Use synthetic fixtures or assets with documented, compatible licenses. Never contribute real conversations, student records, private educational documents, credentials, or production logs.
-- Record the provenance and license of each new dependency, model, dataset, or visual asset in `LICENSES.md` as part of the same change.
-- Do not add model weights or datasets whose redistribution rights are unresolved.
+## Antes de proponer un cambio
 
-## Development checks
+- Revisá `LIMITATIONS.md`, `THREAT_MODEL.md` y el informe de benchmarks vigente.
+- Mantené los cambios dentro de los límites actuales del paquete. El núcleo no debe importar código de la aplicación Chispa, Firebase ni proveedores de IA.
+- Usá fixtures sintéticos o recursos con licencias compatibles y procedencia documentada. Nunca agregues conversaciones reales, registros de estudiantes, documentos educativos privados, credenciales ni logs de producción.
+- Registrá en `LICENSES.md` la procedencia y la licencia de cada dependencia, modelo, conjunto de datos o recurso visual nuevo, como parte del mismo cambio.
+- No agregues pesos de modelos ni conjuntos de datos cuyos derechos de redistribución no estén resueltos.
 
-From this package directory:
+## Comprobaciones de desarrollo
+
+Desde el directorio de este paquete:
 
 ```sh
 npm ci
@@ -21,17 +23,17 @@ npm run benchmark:node
 npm run verify:clean-install
 ```
 
-The local Lab checks require the Playwright Chromium browser and stage local PDF/OCR assets from the pinned dependencies. Run `npm run lab:test` to verify its flows and network guard. The private monorepository integration suite is not included in this standalone checkout. If an environment cannot run a check, state that explicitly; do not report it as passing.
+Las comprobaciones locales del Lab requieren Chromium de Playwright y preparan recursos locales de PDF/OCR a partir de dependencias fijadas. Ejecutá `npm run lab:test` para verificar sus flujos y el control de red. La suite de integración del monorepositorio privado no está incluida en esta copia independiente. Si el entorno no permite ejecutar una comprobación, decilo expresamente; no la informes como aprobada.
 
-## Security and privacy requirements
+## Requisitos de seguridad y privacidad
 
-- A detector result or sanitized candidate is not a transmission approval. Keep `transmittable: false` and preserve the package's blocking behavior.
-- Do not weaken thresholds or alter benchmark labels to make a demonstration or score look better.
-- Report entity detection, contextual classification, policy action, and sanitization effectiveness separately.
-- Keep source content out of logs, exceptions, benchmark output, and telemetry. Use synthetic witness strings for leak tests.
-- Re-analysis by the same detector is not independent evidence that a candidate contains no sensitive information.
-- Add regression tests for any corrected defect and describe remaining false negatives and unsupported inputs.
+- El resultado de un detector o un candidato sanitizado no autoriza una transmisión. Mantené `transmittable: false` y el comportamiento de bloqueo del paquete.
+- No debilites umbrales ni cambies etiquetas del benchmark para que una demostración o un resultado parezcan mejores.
+- Informá por separado la detección de entidades, la clasificación contextual, la acción de política y la eficacia de sanitización.
+- No incluyas contenido fuente en logs, excepciones, resultados de benchmarks ni telemetría. Usá cadenas testigo sintéticas para las pruebas de filtración.
+- Volver a analizar con el mismo detector no es evidencia independiente de que el resultado esté libre de información sensible.
+- Agregá pruebas de regresión para cada defecto corregido y describí los falsos negativos y los tipos de entrada que siguen sin soporte.
 
-## Review and contribution process
+## Revisión y proceso de contribución
 
-Explain the problem, scope, test commands and actual outcomes, license/provenance changes, and remaining limitations. Do not claim independent review unless a separate reviewer actually performed it. The project is not yet licensed for public redistribution; a contribution does not imply permission to publish this repository. Copyright-holder and license decisions remain pending.
+Explicá el problema, el alcance, los comandos de prueba y sus resultados reales, los cambios de licencia o procedencia y las limitaciones pendientes. No afirmes que hubo una revisión independiente si no la realizó otra persona. El proyecto todavía no tiene licencia para redistribución pública; una contribución no implica permiso para publicar este repositorio. La titularidad de los derechos de autor y las decisiones sobre la licencia siguen pendientes.

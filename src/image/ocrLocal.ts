@@ -5,7 +5,7 @@ import { createWorkerWithTimeout, LocalProcessingTimeoutError, withTimeout } fro
 export interface OcrBox { x: number; y: number; width: number; height: number }
 export interface ImageTextRegion { box: OcrBox; confidence: number; detection: Detection }
 export interface LocalOcrOptions {
-  /** Same-origin path to locally hosted Tesseract worker, core and Spanish traineddata files. */
+  /** Ruta del mismo origen a los archivos locales del worker, el núcleo de Tesseract y los datos de español. / Same-origin path to locally hosted Tesseract worker, core and Spanish traineddata files. */
   tesseractRoot: string
   textOptions?: AnalysisOptions
   minimumWordConfidence?: number
@@ -17,7 +17,7 @@ export interface LocalOcrResult {
   status: 'analyzed' | 'blocked' | 'failed' | 'unsupported'
   supported: boolean
   analyzed: boolean
-  /** OCR alone is not image sanitization; the image remains blocked for transmission. */
+  /** El OCR por sí solo no sanitiza imágenes; la imagen sigue bloqueada para su transmisión. / OCR alone is not image sanitization; the image remains blocked for transmission. */
   imageBlocked: true
   transmittable: false
   width?: number
@@ -34,7 +34,7 @@ const MAX_BYTES = 20 * 1024 * 1024
 const MAX_PIXELS = 12_000_000
 const DEFAULT_TIMEOUT_MS = 15_000
 
-/** Recognizes Spanish text locally and maps Shield spans back to image coordinates. */
+/** Reconoce texto en español localmente y convierte los rangos de Shield a coordenadas de la imagen. / Recognizes Spanish text locally and maps Shield spans back to image coordinates. */
 export async function analyzeImageTextLocally(input: unknown, options: LocalOcrOptions): Promise<LocalOcrResult> {
   if (!options || typeof options !== 'object') return fail('failed', 'INVALID_OPTIONS', 'OCR options are required.', true)
   const requestedMaxPixels = options.maximumPixels ?? MAX_PIXELS

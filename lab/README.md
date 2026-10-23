@@ -1,40 +1,40 @@
 # Chispa Shield Lab
 
-The Lab uses the selected Chispa Shield symbol in its header, sidebar, and browser favicon. See the project's [branding assets](../branding/ASSETS.md) for provenance and permissions status.
+El Lab usa el símbolo de Chispa Shield elegido por el equipo en el encabezado, la barra lateral y el favicon del navegador. Consultá la [documentación de los recursos gráficos](../branding/ASSETS.md) para conocer su procedencia y el estado de los permisos.
 
 Interfaz experimental local para observar las salidas reales del paquete. No es una aplicación de producción y no habilita transmisiones.
 
 ## Ejecutar
 
-Desde la raíz de esta carpeta de proyecto (`open-source/chispa-shield` en el monorepositorio):
+Desde la raíz del repositorio independiente:
 
 ```sh
 npm ci
 npm run lab
 ```
 
-Abrir `http://127.0.0.1:4179`. El servidor se enlaza solo a loopback. El comando compila el paquete y prepara en `lab/public/assets` los recursos locales de PDF.js y Tesseract con un manifiesto SHA-256. Esos artefactos generados se ignoran en Git y el paquete publicable los excluye.
+Abrí `http://127.0.0.1:4179`. El servidor se enlaza solo a loopback. El comando compila el paquete y prepara en `lab/public/assets` los recursos locales de PDF.js y Tesseract con un manifiesto SHA-256. Esos artefactos generados se ignoran en Git y el paquete publicable los excluye.
 
-El servidor escucha únicamente en loopback. El Lab no realiza persistencia ni transmisión. Para comprobar el build aislado:
+El servidor escucha únicamente en loopback. El Lab no guarda ni transmite contenido. Para comprobar la compilación aislada:
 
 ```sh
 npm run lab:build
 ```
 
-La prueba de navegador requiere Chromium instalado para Playwright:
+La prueba de navegador requiere que Playwright tenga Chromium instalado:
 
 ```sh
 npm run lab:test
 ```
 
-La suite registra el tráfico HTTP/WebSocket, comprueba los resultados reales de la API y escribe sus capturas en el directorio temporal. Para conservar capturas en otra ubicación, definí `SHIELD_LAB_SCREENSHOT_DIR`.
+La suite registra el tráfico HTTP y WebSocket, comprueba los resultados reales de la API y escribe capturas en un directorio temporal. Para guardar las capturas en otra ubicación, definí `SHIELD_LAB_SCREENSHOT_DIR`.
 
 ## Alcance
 
-- Texto: `analyzeText` y `sanitize` reales; el mapa de seudónimos vive en memoria y se destruye al reiniciar la sesión.
-- TXT, CSV y PDF: `analyzeFile` real. La descarga aparece solo si el resultado contiene una copia sanitizada generada por el motor.
-- Fotografías: `analyzeImage` real; la política actual las bloquea. La ilustración de aula es un SVG sintético local y no una salida del detector.
-- El laboratorio no importa Firebase ni proveedores de IA y no persiste los archivos ni el texto.
-- Los resultados experimentales no son una autorización para compartir datos sensibles y no prueban cobertura completa.
+- Texto: usa `analyzeText` y `sanitize` reales; el mapa de seudónimos queda en memoria y se destruye al reiniciar la sesión.
+- TXT, CSV y PDF: usa `analyzeFile` real. La descarga aparece solo si el resultado contiene una copia sanitizada que generó el motor.
+- Fotografías: usa `analyzeImage` real; la política actual las bloquea. La ilustración del aula es un SVG sintético local, no una salida del detector.
+- El laboratorio no importa Firebase ni proveedores de IA, y no guarda archivos ni texto.
+- Los resultados experimentales no autorizan a compartir datos sensibles ni demuestran cobertura completa.
 
-El laboratorio vive fuera de la lista `files` del paquete y no forma parte de la API pública.
+El laboratorio está fuera de la lista `files` del paquete y no forma parte de la API pública.

@@ -1,11 +1,11 @@
-# Changelog
+# Registro de cambios
 
-## 0.1.0 — experimental, unpublished
+## 0.1.0 — experimental, sin publicar
 
-- Text analysis and candidate sanitization for selected identifiers.
-- Bounded TXT and CSV processors, plus an experimental browser-only PDF processor.
-- Experimental local OCR/image helpers. Image transmission remains blocked.
-- Reproducible synthetic Phase 8 diagnostic benchmarks.
-- No project-wide validation or transmission approval is granted by this release candidate.
-- Added the team-selected Chispa Shield vector identity to Lab and documentation; the assets and brand permissions remain separate from the proposed software license and subject to rights-holder confirmation.
-- Recorded the project credit supplied by the team without treating it as a copyright-holder statement.
+- Análisis de texto y sanitización candidata para algunos identificadores.
+- Procesadores limitados para TXT y CSV, además de un procesador experimental de PDF solo para navegador.
+- Herramientas experimentales locales para OCR e imágenes. La transmisión de imágenes sigue bloqueada.
+- Benchmarks diagnósticos reproducibles de la Fase 8 con datos sintéticos.
+- Esta versión candidata no otorga validación general del proyecto ni autorización para transmitir contenido.
+- Se incorporó al Lab y a la documentación la identidad vectorial de Chispa Shield elegida por el equipo. Los recursos y permisos de marca son independientes de la licencia de software propuesta y siguen sujetos a la confirmación de quienes tengan los derechos.
+- Se registró el crédito del proyecto indicado por el equipo, sin presentarlo como una declaración de titularidad de derechos de autor.
