@@ -12,9 +12,11 @@ In October 2026, we took part in **EduIA Conf**, organized by Ceibal. We went to
 
 In several conversations, one concern came up: what happens to the information we share when we use AI?
 
-Think of something ordinary. A teacher attaches a document to prepare a lesson, but it may include students' names, national ID numbers, or grades. Could we detect some of that information before sending it to another service?
+In school work, documents used to prepare a lesson can include students' names, national ID numbers, or grades. We wondered whether we could detect some of that information before an application sent it to another service. Privacy should not depend only on each person remembering to inspect every file; the tools also need safeguards.
 
-We are Rodrigo, Belén, and Felicia, students from Artigas, Uruguay. We started building Chispa Shield in response to that question.
+We are Chispa Shield's three creators: Rodrigo Rodríguez, Belén Viana, and Felicia Millán, students from Artigas, Uruguay. Rodrigo focused mainly on code implementation; Belén and Felicia worked on ideation, research, execution, and development. These are different responsibilities within the same project.
+
+That question led us to research and try ideas. In [How We Built It](HOW_WE_BUILT_IT.md), we describe what worked, what we learned, and what we have not been able to solve.
 
 *Note: Chispa Shield is an independent initiative by the Chispa team. Our participation in EduIA Conf does not imply Ceibal's endorsement or validation.*
 
@@ -22,21 +24,13 @@ Chispa Shield is an experimental TypeScript engine that analyzes content locally
 
 > **Experimental status:** `validated: false` · `transmittable: false`. It can miss sensitive data and is not validated for processing real personal data or authorizing transmission. No result—original or processed—authorizes sending or storing the content. Photographs remain blocked.
 
-## An example classroom scene
-
-<p align="center">
-  <img src="screenshots/classroom-ai-generated.png" alt="AI-generated classroom scene with fictional students talking during a lesson" width="800" />
-</p>
-
-*The team provided this AI-generated image. It does not depict real students and was not analyzed by Chispa Shield; it is an illustration, not a visual-protection demo. Photographs remain blocked.*
-
-## A real Lab comparison
+## A real Lab test
 
 This screenshot shows a local run of the real APIs with fictional text. The output is experimental; it does not show that the engine detects every sensitive value or that processed text is safe to share.
 
 ![Real Chispa Shield Lab comparison: fictional text before analysis and the experimental result afterward](screenshots/text-before-after.png)
 
-Other real Lab outcomes include a blocked fictional school record, a blocked medical PDF, and a blocked photograph. These are not simulated visual-protection results.
+Other real Lab outcomes include a blocked fictional school record, a blocked medical PDF, and a blocked photograph. The photo-blocking capture uses an AI-generated classroom scene as a local example input; the team confirms it does not depict real people. The engine does not run visual detection: the API applies the blocking policy. The image is not evidence of face protection.
 
 <p>
   <img src="screenshots/csv-blocked.png" alt="Chispa Shield Lab blocks a fictional CSV containing school grades" width="600" />
@@ -95,7 +89,7 @@ See the [architecture](docs/ARCHITECTURE.en.md), [API](docs/API.en.md), and [thr
 
 ## What we measured and what remains
 
-The Phase 8 evaluation used a 35-case synthetic diagnostic set written by engineers; it was not independently reviewed by people. On that set, exact-span name detection had 4 true positives and 5 false negatives (44.4% recall); health detection had 1 true positive and 3 false negatives (25% recall). Contextual checks missed both family-relation and both indirect-identifier cases. Policy allowed 4 of 8 cases labelled for blocking and 3 of 14 labelled for sanitization.
+The Phase 8 evaluation used a 35-case synthetic diagnostic set prepared by the team for that evaluation; it was not independently reviewed by people. On that set, exact-span name detection had 4 true positives and 5 false negatives (44.4% recall); health detection had 1 true positive and 3 false negatives (25% recall). Contextual checks missed both family-relation and both indirect-identifier cases. Policy allowed 4 of 8 cases labelled for blocking and 3 of 14 labelled for sanitization.
 
 These are results from one small set, not estimates of performance on real documents. We do not provide a single “effectiveness” score. The [benchmark report (Spanish)](benchmarks/PHASE8_REPORT.md) explains the method, counts, and limitations.
 
@@ -106,14 +100,15 @@ Visual protection is also unvalidated: YuNet, MODNet, and HOG experiments do not
 - [API](docs/API.en.md) · [Architecture](docs/ARCHITECTURE.en.md) · [Threat model](THREAT_MODEL.en.md)
 - [Known limitations](LIMITATIONS.en.md) · [Phase 8 benchmarks](benchmarks/PHASE8_REPORT.md)
 - [Lab and captures (Spanish)](lab/README.md) · [Capture provenance (Spanish)](screenshots/README.md)
+- [How We Built It](HOW_WE_BUILT_IT.md) · [Credits in English](CREDITS.en.md)
 - [License and asset inventory (Spanish)](LICENSES.md) · [License decision (Spanish)](docs/LICENSE_REVIEW.md)
 - [Credits (Spanish)](CREDITS.md) · [Trademarks (Spanish)](TRADEMARKS.md) · [Visual identity (Spanish)](branding/ASSETS.md)
 - [Contributing](CONTRIBUTING.en.md) · [Security](SECURITY.en.md)
 - [README en español](README.md)
 
-## Team and names
+## Team and attribution
 
-**Chispa — Rodrigo Rodríguez, Belén Viana y Felicia Millán.** Rodrigo was primarily responsible for programming; Belén and Felicia contributed to ideation, research, execution, and development. This is project credit, not a statement of legal ownership.
+Our chosen public attribution is **Chispa — Rodrigo Rodríguez, Belén Viana y Felicia Millán.** See [Credits](CREDITS.en.md) for the contribution description and the distinction between project credit and legal ownership.
 
 Ta! Soluciones Digitales is the commercial name under which we develop projects ([tahecho.uy](https://tahecho.uy)); we do not present it as the legal owner of the code on that basis alone. The information available to us does not record an assignment of rights to that trade name. See the [rights review (Spanish)](docs/ATTRIBUTION_REVIEW.md) for the current ownership and licensing status.
 

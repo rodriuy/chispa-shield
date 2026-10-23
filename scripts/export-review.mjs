@@ -25,7 +25,7 @@ const includedRoots = [
 ]
 const includedRootFiles = new Set([
   '.gitignore', 'package.json', 'package-lock.json', 'tsconfig.json', 'README.md', 'README.en.md',
-  'LICENSES.md', 'LIMITATIONS.md', 'THREAT_MODEL.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CHANGELOG.md', 'CREDITS.md', 'TRADEMARKS.md',
+  'LICENSES.md', 'LIMITATIONS.md', 'THREAT_MODEL.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CHANGELOG.md', 'CREDITS.md', 'CREDITS.en.md', 'TRADEMARKS.md', 'COMO_LO_HICIMOS.md', 'HOW_WE_BUILT_IT.md',
   'LICENSE-APACHE-2.0.proposed', 'NOTICE.proposed'
 ])
 const includedScripts = new Set([

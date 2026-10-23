@@ -1,8 +1,8 @@
 # Créditos
 
-**Chispa — Rodrigo Rodríguez, Belén Viana y Felicia Millán.**
+**Chispa — Rodrigo Rodríguez, Belén Viana y Felicia Millán.** Somos tres creadores del proyecto.
 
-Rodrigo estuvo principalmente a cargo de la programación. Belén y Felicia participaron en la ideación, investigación, ejecución y desarrollo del proyecto.
+Rodrigo trabajó principalmente en la implementación en código. Belén y Felicia trabajaron en la ideación, la investigación, la ejecución y el desarrollo. Son responsabilidades distintas dentro del mismo trabajo de creación.
 
 Este es el crédito público elegido por el equipo. No es un aviso de copyright ni determina quién tiene la titularidad legal del código, la documentación, las pruebas, los recursos gráficos u otras contribuciones.
 

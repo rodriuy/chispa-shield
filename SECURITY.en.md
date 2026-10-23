@@ -12,15 +12,15 @@ The package has not been publicly released. No email contact is designated. Do n
 
 This repository is still private, so GitHub's repository-level Private Vulnerability Reporting is not yet enabled. GitHub documents this feature for public repositories. When the repository is made public, an owner or administrator must:
 
-1. The team designated **Rodrigo Rodríguez** as the primary security maintainer. The public GitHub profile `https://github.com/rodriuy` returns the display name Rodrigo Rodríguez, matching the account name in the repository's commit metadata. Confirm this is the account to grant access to before adding it to the repository. The **backup maintainer is not yet designated**.
-2. Give both people repository administrator or security-manager access as appropriate, and confirm that each can view private vulnerability reports. Do not grant broader access than needed.
+1. The team confirmed **Rodrigo Rodríguez**, GitHub user `rodriuy`, as the primary security maintainer and holder of the GitHub account hosting this repository.
+2. The team has not yet designated a backup maintainer. Before making the repository public, choose the backup and confirm their username. Then give both people only the access needed to receive and handle private reports.
 3. Open the repository **Settings → Security and quality → Advanced Security** and enable **Private vulnerability reporting**.
-4. Ensure both maintainers receive the repository's security-alert notifications. GitHub sends these to repository administrators and security managers who watch all activity or subscribe to **Security alerts**, and who have notifications enabled. Have both maintainers set **Watch → Custom → Security alerts** (or All Activity) and enable the relevant account notification channel; test notification delivery after enabling.
-5. Confirm that the repository's **Security → Advisories** page exposes **Report a vulnerability**. If the feature cannot be enabled or no two maintainers can reliably receive reports, do not announce the project until the team approves and documents another monitored private channel.
+4. Once a backup is designated, confirm that both maintainers receive security-alert notifications. GitHub sends these to repository administrators and security managers who watch all activity or subscribe to **Security alerts**, and who have notifications enabled. Have both maintainers set **Watch → Custom → Security alerts** (or All Activity) and enable the relevant account notification channel; then test delivery.
+5. Confirm that the repository's **Security → Advisories** page exposes **Report a vulnerability**. Before launch, verify that two maintainers can reliably receive reports. If that is not possible, do not announce the project until the team approves and documents another monitored private channel.
 
 GitHub instructions: [configure private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository). Public issues are not an appropriate channel for undisclosed security problems.
 
-The primary role is assigned by the team, but repository access has not been granted. The backup role and account remain pending. Do not invent an email address or account. Confirm the primary account with the maintainer and designate a backup before public launch.
+The primary account `rodriuy` is confirmed. No backup maintainer has been designated. Do not invent an email address or account; agree on the backup with the team before public launch.
 
 Maintainers should acknowledge and triage reports privately, reproduce them only with synthetic fixtures or isolated local environments, coordinate a fix and disclosure with the reporter, and publish an advisory when appropriate. Do not request or accept real student records, production credentials, or private Chispa content. No response-time commitment is established. If GitHub Private Vulnerability Reporting cannot be enabled for the eventual repository, do not publish until the project approves and documents another monitored private channel here.
 
