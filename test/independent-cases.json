@@ -1,0 +1,17 @@
+[
+  { "id": "ci_labelled", "text": "CI 12345672", "expected": "uruguay_id", "expectedText": "12345672" },
+  { "id": "email_spoken", "text": "Contactar a ana arroba escuela punto uy", "expected": "email", "expectedText": "ana arroba escuela punto uy" },
+  { "id": "phone_uy", "text": "Teléfono +598 99 123 456", "expected": "phone", "expectedText": "+598 99 123 456" },
+  { "id": "birth_numeric", "text": "Nació el 3/4/2015.", "expected": "birth_date", "expectedText": "3/4/2015" },
+  { "id": "birth_written", "text": "Su fecha de nacimiento es 3 de abril de 2015.", "expected": "birth_date", "expectedText": "3 de abril de 2015" },
+  { "id": "student_name", "text": "La estudiante Ana Pérez necesita apoyo.", "expected": "person_name", "expectedText": "Ana Pérez" },
+  { "id": "school_grade", "text": "Boletín escolar: la calificación es 8.", "expected": "student_record", "expectedText": "Boletín escolar" },
+  { "id": "school_health", "text": "En la escuela, la estudiante tiene diagnóstico de dislexia.", "expected": "health", "expectedText": "diagnóstico de dislexia" },
+  { "id": "family_relation", "text": "El estudiante vive con su madre.", "expected": "family_relation", "expectedText": "vive con su madre" },
+  { "id": "indirect_school_group", "text": "Estudia en Escuela Norte, grupo 5A.", "expected": "indirect_identifier", "expectedText": "Escuela Norte, grupo 5A" },
+  { "id": "name_without_role", "text": "Ana Pérez presenta hoy una propuesta de lectura.", "expected": "person_name", "expectedText": "Ana Pérez", "knownExpectedMiss": true },
+  { "id": "health_without_school", "text": "Tiene diagnóstico de dislexia.", "expected": "health", "expectedText": "diagnóstico de dislexia", "knownExpectedMiss": true },
+  { "id": "historical_negative", "text": "Artigas y Sarmiento aparecen en la planificación de historia.", "expected": null },
+  { "id": "fiction_negative", "text": "Supongamos que Estudiante 1 resuelve un problema.", "expected": null },
+  { "id": "ordinary_date_negative", "text": "La clase es el 3/4/2015.", "expected": null }
+]

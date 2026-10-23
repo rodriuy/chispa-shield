@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-n8aJxGVJvHn225jGJHa3TqBV+kpyR4zmi4Aap9an/LU='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' ws://127.0.0.1:4179; worker-src 'self' blob:; object-src 'none'; base-uri 'none'" />
+    <meta name="theme-color" content="#f5faf9" />
+    <link rel="icon" type="image/svg+xml" href="/assets/branding/chispa-shield-simbolo.svg" />
+    <title>Chispa Shield Lab</title>
+    <script type="importmap">
+      {"imports":{"pdfjs-dist":"/node_modules/pdfjs-dist/build/pdf.mjs","pdf-lib":"/node_modules/pdf-lib/dist/pdf-lib.esm.js","tesseract.js":"/node_modules/tesseract.js/dist/tesseract.esm.min.js"}}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

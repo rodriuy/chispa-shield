@@ -1,0 +1,18 @@
+{
+  "browser": "Chromium, 1600x900 and 1280x720",
+  "outboundRequests": 0,
+  "localRequests": 53,
+  "externalWebSockets": 0,
+  "pageErrors": 0,
+  "text": "actual analyzeText + sanitize; pseudonym map memory-only; local download verified",
+  "medicalText": "blocked by actual policy",
+  "csvName": "actual analyzeFile sanitization verified",
+  "csvGrades": "blocked by actual analyzeFile policy",
+  "damagedPdf": "PDF_INVALID; no download",
+  "txt": "SALIDA EXPERIMENTAL",
+  "pdfSchool": "SALIDA EXPERIMENTAL",
+  "pdfSchoolWitnessAbsentFromDownloadedQdf": true,
+  "pdfSchoolDownloadBytes": 17909,
+  "pdfMedical": "blocked (POLICY_BLOCK)",
+  "photo": "blocked by actual analyzeImage path (synthetic local illustration)"
+}

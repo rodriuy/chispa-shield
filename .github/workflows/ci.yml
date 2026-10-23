@@ -1,0 +1,38 @@
+name: Chispa Shield checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Audit dependency advisories
+        run: npm audit --audit-level=high
+      - name: Check dependency license inventory
+        run: npm run licenses:check
+      - name: TypeScript, imports, and unit tests
+        run: npm run check
+      - name: Reproduce Node diagnostics
+        run: npm run benchmark:node
+      - name: Verify packed clean consumer
+        run: npm run verify:clean-install
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Build and test local Lab
+        run: |
+          npm run lab:build
+          npm run lab:test

@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Chispa Shield local browser smoke</title>
+<script type="module">
+  import { analyzeText, analyzeTextWithLocalModel } from '../dist/index.js'
+  const baseline = await analyzeText('Cédula sintética CI 12345672')
+  const contextual = await analyzeTextWithLocalModel(
+    'Cédula sintética CI 12345672. contexto sintético.',
+    { modelUrl: '/test/context-model.js' }
+  )
+  const rejectedRemoteModel = await analyzeTextWithLocalModel('texto privado', {
+    modelUrl: 'https://example.invalid/model.js'
+  })
+  window.shieldResult = { baseline, contextual, rejectedRemoteModel }
+</script>

@@ -1,0 +1,104 @@
+{
+  "name": "@chispa/shield",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first text privacy analysis and sanitization core",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.es.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "CREDITS.md",
+    "TRADEMARKS.md",
+    "branding",
+    "screenshots",
+    "LICENSES.md",
+    "licenses/lock-manifest.json",
+    "THREAT_MODEL.md",
+    "LIMITATIONS.md",
+    "docs/API.md",
+    "docs/ARCHITECTURE.md",
+    "docs/LICENSE_REVIEW.md",
+    "benchmarks/PHASE8_REPORT.md",
+    "examples",
+    "scripts/stage-image-assets.mjs",
+    "scripts/stage-document-assets.mjs"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --experimental-strip-types test/run.mjs && node --test test/worker-timeout.test.mjs test/files-text-csv.test.mjs test/files-dispatcher.test.mjs test/files-pdf-geometry.test.mjs test/export-review-safety.test.mjs test/export-scan.test.mjs test/branding-assets.test.mjs",
+    "test:independent": "node test/independent-evaluation.mjs",
+    "test:browser": "node test/browser-smoke.mjs",
+    "stage:image-assets": "node scripts/stage-image-assets.mjs",
+    "stage:document-assets": "node scripts/stage-document-assets.mjs",
+    "lab": "npm run build && npm run stage:lab-assets && vite --config lab/vite.config.mjs --host 127.0.0.1 --port 4179",
+    "lab:build": "npm run build && npm run stage:lab-assets && vite build --config lab/vite.config.mjs",
+    "lab:test": "npm run build && npm run stage:lab-assets && node lab/test/browser.mjs",
+    "stage:lab-assets": "node lab/scripts/stage-assets.mjs",
+    "verify:clean-install": "npm run build && node scripts/verify-clean-install.mjs",
+    "benchmark:node": "npm run build && node benchmarks/run-phase8.mjs",
+    "licenses:update": "node scripts/update-license-manifest.mjs",
+    "licenses:check": "node scripts/check-license-inventory.mjs",
+    "test:files-browser": "npm run build && node test/files-pdf.browser.mjs",
+    "test:image-browser": "npm run build && node test/image-pipeline.browser.mjs",
+    "example": "npm run build && node examples/analyze-text.mjs",
+    "check:imports": "node scripts/check-import-boundary.mjs",
+    "test:imports": "node test/import-boundary.mjs",
+    "prepack": "npm run build",
+    "check": "npm run check:imports && npm run test:imports && npm run build && npm test"
+  },
+  "devDependencies": {
+    "@fontsource/plus-jakarta-sans": "5.2.8",
+    "@tesseract.js-data/spa": "1.0.0",
+    "onnxruntime-web": "1.30.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.4.299",
+    "playwright": "~1.60.0",
+    "tesseract.js": "6.0.1",
+    "tesseract.js-core": "6.1.2",
+    "three": "0.186.1",
+    "typescript": "~5.9.3",
+    "vite": "8.3.5"
+  },
+  "peerDependencies": {
+    "@tesseract.js-data/spa": "1.0.0",
+    "onnxruntime-web": "1.30.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.4.299",
+    "tesseract.js": "6.0.1",
+    "tesseract.js-core": "6.1.2"
+  },
+  "peerDependenciesMeta": {
+    "@tesseract.js-data/spa": {
+      "optional": true
+    },
+    "tesseract.js": {
+      "optional": true
+    },
+    "tesseract.js-core": {
+      "optional": true
+    },
+    "onnxruntime-web": {
+      "optional": true
+    },
+    "pdf-lib": {
+      "optional": true
+    },
+    "pdfjs-dist": {
+      "optional": true
+    }
+  }
+}

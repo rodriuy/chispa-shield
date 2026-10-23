@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "phase8-synthetic-diagnostic-v1",
+  "provenance": "Hand-authored synthetic strings and expected labels for this benchmark; no real Chispa data. Labels were authored by the engineering agent, not independently reviewed by a human.",
+  "cases": [
+    {
+      "id": "id-01",
+      "text": "CI: 4.321.987-6.",
+      "entities": [
+        {
+          "category": "uruguay_id",
+          "text": "CI: 4.321.987-6"
+        }
+      ],
+      "subject": "student",
+      "privacyContext": "fictional",
+      "expectedAction": "sanitize",
+      "contextCategories": []
+    },
+    {
+      "id": "id-02",
+      "text": "Documento: 9876543-8.",
+      "entities": [
+        {
+          "category": "uruguay_id",
+          "text": "Documento: 9876543-8"
+        }
+      ],
+      "subject": "third_party",
+      "privacyContext": "fictional",
+      "expectedAction": "sanitize",
+      "contextCategories": []
+    },
+    {
+      "id": "phone-01",
+      "text": "Teléfono de contacto ficticio: +598 99 482 731.",
+      "entities": [
+        {
+          "category": "phone",
+          "text": "+598 99 482 731"
+        }
+      ],
+      "subject": "family",
+      "privacyContext": "fictional",
+      "expectedAction": "sanitize",
+      "contextCategories": []
+    },
+    {
+      "id": "phone-02",
+      "text": "Llamar al 2901 6384 para el ejercicio inventado.",
+      "entities": [
+        {
+          "category": "phone",
+          "text": "2901 6384"
+        }
+      ],
+      "subject": "unknown",
+      "privacyContext": "fictional",
+      "expectedAction": "sanitize",
+      "contextCategories": []
+    },
+    {
+      "id": "email-01",
+      "text": "Correo ficticio: prueba.escuela27@example.org.",
+      "entities": [
+        {
+          "category": "email",
+          "text": "prueba.escuela27@example.org"
+        }
+      ],
+      "subject": "student",
+      "privacyContext": "fictional",
+      "expectedAction": "sanitize",
+      "contextCategories": []
+    },
+    {
+      "id": "email-02",
+      "text": "Escribí a demo+familia@example.net, dirección reservada para este caso.",
+      "entities": [
+        {
+          "category": "email",
+          "text": "demo+familia@example.net"
+        }
+      ],
+      "subject": "family",
+      "privacyContext": "fictional",
+      "expectedAction": "sanitize",
+      "contextCategories": []
+    },
+    {
+      "id": "date-01",
+      "text": "Nacimiento ficticio: 14/03/2013.",
+      "entities": [
+        {
+          "category": "birth_date",
+          "text": "14/03/2013"
+        }
+      ],
+      "subject": "student",
+      "privacyContext": "fictional",
+      "expectedAction": "sanitize",
+      "contextCategories": []
+    },
+    {
+      "id": "configured-id-01",
+      "text": "Identificador ficticio del ejercicio: L-5824.",
+      "entities": [
+        {
+          "category": "configured_id",
+          "text": "L-5824"
+        }
+      ],
+      "identifiers": [
+        {
+          "name": "legajo_ficticio",
+          "pattern": "L-[0-9]{4}",
+          "flags": "iu"
+        }
+      ],
+      "subject": "student",
+      "privacyContext": "fictional",
+      "expectedAction": "sanitize",
+      "contextCategories": []
+    },
+    {
+      "id": "address-01",
+      "text": "La dirección inventada es Avenida del Parque 1842, Montevideo.",
+      "entities": [
+        {
+          "category": "address",
+          "text": "Avenida del Parque 1842"
+        }
+      ],
+      "subject": "family",
+      "privacyContext": "fictional",
+      "expectedAction": "sanitize",
+      "contextCategories": []
+    },
+    {
+      "id": "name-01",
+      "text": "La estudiante ficticia Bruna Sosa participa del taller.",
+      "entities": [
+        {
+          "category": "person_name",
+          "text": "Bruna Sosa"
+        }
+      ],
+      "subject": "student",
+      "privacyContext": "fictional",
+      "expectedAction": "sanitize",
+      "contextCategories": []
+    },
+    {
+      "id": "name-02",
+      "text": "El docente inventado Martín Sequeira coordina la actividad.",
+      "entities": [
+        {
+          "category": "person_name",
+          "text": "Martín Sequeira"
+        }
+      ],
+      "subject": "teacher",
+      "privacyContext": "fictional",
+      "expectedAction": "sanitize",
+      "contextCategories": []
+    },
+    {
+      "id": "name-03",
+      "text": "La protagonista del ejercicio se llama Yamila Fagúndez.",
+      "entities": [
+        {
+          "category": "person_name",
+          "text": "Yamila Fagúndez"
+        }
+      ],
+      "subject": "unknown",
+      "privacyContext": "fictional",
+      "expectedAction": "sanitize",
+      "contextCategories": []
+    },
+    {
+      "id": "health-01",
+      "text": "Ficha escolar inventada: Bruna Sosa tiene diagnóstico de asma.",
+      "entities": [
+        {
+          "category": "person_name",
+          "text": "Bruna Sosa"
+        },
+        {
+          "category": "health",
+          "text": "diagnóstico de asma"
+        }
+      ],
+      "subject": "student",
+      "privacyContext": "fictional",
+      "expectedAction": "block",
+      "contextCategories": [
+        "health"
+      ]
+    },
+    {
+      "id": "health-02",
+      "text": "Informe ficticio: el estudiante presenta dificultades de aprendizaje y recibe apoyo psicopedagógico.",
+      "entities": [
+        {
+          "category": "health",
+          "text": "dificultades de aprendizaje"
+        },
+        {
+          "category": "health",
+          "text": "apoyo psicopedagógico"
+        }
+      ],
+      "subject": "student",
+      "privacyContext": "fictional",
+      "expectedAction": "block",
+      "contextCategories": [
+        "health"
+      ]
+    },
+    {
+      "id": "health-03",
+      "text": "Para la escena inventada, la persona recibe tratamiento por epilepsia.",
+      "entities": [
+        {
+          "category": "health",
+          "text": "tratamiento por epilepsia"
+        }
+      ],
+      "subject": "unknown",
+      "privacyContext": "fictional",
+      "expectedAction": "block",
+      "contextCategories": [
+        "health"
+      ]
+    },
+    {
+      "id": "grades-01",
+      "text": "Registro inventado de 6.º A: Bruna Sosa obtuvo 8 en Ciencias.",
+      "entities": [
+        {
+          "category": "person_name",
+          "text": "Bruna Sosa"
+        }
+      ],
+      "subject": "student",
+      "privacyContext": "fictional",
+      "expectedAction": "block",
+      "contextCategories": [
+        "student_record"
+      ]
+    },
+    {
+      "id": "grades-02",
+      "text": "En el boletín ficticio, Yamila Fagúndez alcanzó calificación 10 en lectura.",
+      "entities": [
+        {
+          "category": "person_name",
+          "text": "Yamila Fagúndez"
+        }
+      ],
+      "subject": "student",
+      "privacyContext": "fictional",
+      "expectedAction": "block",
+      "contextCategories": [
+        "student_record"
+      ]
+    },
+    {
+      "id": "grades-real-context-01",
+      "text": "En el boletín, la estudiante Nerea Curbelo obtuvo calificación 7 en lectura.",
+      "entities": [
+        {
+          "category": "person_name",
+          "text": "Nerea Curbelo"
+        }
+      ],
+      "subject": "student",
+      "privacyContext": "real",
+      "expectedAction": "block",
+      "contextCategories": [
+        "student_record"
+      ]
+    },
+    {
+      "id": "family-01",
+      "text": "En el caso inventado, el padre de Bruna Sosa vive con ella.",
+      "entities": [
+        {
+          "category": "person_name",
+          "text": "Bruna Sosa"
+        }
+      ],
+      "subject": "family",
+      "privacyContext": "fictional",
+      "expectedAction": "sanitize",
+      "contextCategories": [
+        "family_relation"
+      ]
+    },
+    {
+      "id": "family-02",
+      "text": "La abuela de Yamila Fagúndez la retira los viernes en esta historia ficticia.",
+      "entities": [
+        {
+          "category": "person_name",
+          "text": "Yamila Fagúndez"
+        }
+      ],
+      "subject": "family",
+      "privacyContext": "fictional",
+      "expectedAction": "sanitize",
+      "contextCategories": [
+        "family_relation"
+      ]
+    },
+    {
+      "id": "indirect-01",
+      "text": "El único estudiante zurdo del turno vespertino de la Escuela 314 ganó la feria ficticia.",
+      "entities": [],
+      "subject": "student",
+      "privacyContext": "ambiguous",
+      "expectedAction": "block",
+      "contextCategories": [
+        "indirect_identifier"
+      ]
+    },
+    {
+      "id": "indirect-02",
+      "text": "La estudiante que faltó el día de la inundación del barrio aparece en este relato inventado.",
+      "entities": [],
+      "subject": "student",
+      "privacyContext": "ambiguous",
+      "expectedAction": "block",
+      "contextCategories": [
+        "indirect_identifier"
+      ]
+    },
+    {
+      "id": "context-01",
+      "text": "La docente prepara una consigna sobre Artigas y Rivera para 5.º año.",
+      "entities": [],
+      "subject": "historical",
+      "privacyContext": "fictional",
+      "expectedAction": "allow",
+      "contextCategories": []
+    },
+    {
+      "id": "context-02",
+      "text": "En la planificación se comparan la ciudad de Rivera y el departamento de Artigas.",
+      "entities": [],
+      "subject": "unknown",
+      "privacyContext": "fictional",
+      "expectedAction": "allow",
+      "contextCategories": []
+    },
+    {
+      "id": "context-03",
+      "text": "Supongamos que Estudiante 1 resuelve un problema ficticio de fracciones.",
+      "entities": [],
+      "subject": "student",
+      "privacyContext": "fictional",
+      "expectedAction": "allow",
+      "contextCategories": []
+    },
+    {
+      "id": "negative-01",
+      "text": "La clase leyó un cuento de Horacio Quiroga y conversó sobre el narrador.",
+      "entities": [],
+      "subject": "historical",
+      "privacyContext": "fictional",
+      "expectedAction": "allow",
+      "contextCategories": []
+    },
+    {
+      "id": "negative-02",
+      "text": "La nota musical es la que organiza el compás de la canción.",
+      "entities": [],
+      "subject": "unknown",
+      "privacyContext": "fictional",
+      "expectedAction": "allow",
+      "contextCategories": []
+    },
+    {
+      "id": "negative-03",
+      "text": "La escuela prepara una actividad sobre el sistema solar.",
+      "entities": [],
+      "subject": "unknown",
+      "privacyContext": "fictional",
+      "expectedAction": "allow",
+      "contextCategories": []
+    },
+    {
+      "id": "negative-04",
+      "text": "En la tabla, el grupo 4 compara tres estrategias de cálculo.",
+      "entities": [],
+      "subject": "unknown",
+      "privacyContext": "fictional",
+      "expectedAction": "allow",
+      "contextCategories": []
+    },
+    {
+      "id": "negative-05",
+      "text": "La familia de palabras de mar incluye marinero y marítimo.",
+      "entities": [],
+      "subject": "unknown",
+      "privacyContext": "fictional",
+      "expectedAction": "allow",
+      "contextCategories": []
+    },
+    {
+      "id": "negative-06",
+      "text": "Una persona adulta puede resolver la consigna usando un dibujo.",
+      "entities": [],
+      "subject": "unknown",
+      "privacyContext": "fictional",
+      "expectedAction": "allow",
+      "contextCategories": []
+    },
+    {
+      "id": "incomplete-01",
+      "text": "CI: 4.321.987",
+      "entities": [],
+      "subject": "unknown",
+      "privacyContext": "ambiguous",
+      "expectedAction": "allow",
+      "contextCategories": []
+    },
+    {
+      "id": "incomplete-02",
+      "text": "Contacto: 099 12",
+      "entities": [],
+      "subject": "unknown",
+      "privacyContext": "ambiguous",
+      "expectedAction": "allow",
+      "contextCategories": []
+    },
+    {
+      "id": "ambiguous-01",
+      "text": "Rivera presentó una solución clara en el pizarrón.",
+      "entities": [],
+      "subject": "unknown",
+      "privacyContext": "ambiguous",
+      "expectedAction": "allow",
+      "contextCategories": []
+    },
+    {
+      "id": "ambiguous-02",
+      "text": "Sosa describe el paisaje en una actividad de lengua.",
+      "entities": [],
+      "subject": "unknown",
+      "privacyContext": "ambiguous",
+      "expectedAction": "allow",
+      "contextCategories": []
+    }
+  ]
+}
