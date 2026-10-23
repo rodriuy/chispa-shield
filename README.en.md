@@ -25,7 +25,7 @@ Chispa Shield is an experimental TypeScript engine that analyzes content locally
 ## An example classroom scene
 
 <p align="center">
-  <img src="docs/images/classroom-ai-generated.png" alt="AI-generated classroom scene with fictional students talking during a lesson" width="800" />
+  <img src="lab/public/classroom-ai-generated.png" alt="AI-generated classroom scene with fictional students talking during a lesson" width="800" />
 </p>
 
 *The team provided this AI-generated image. It does not depict real students and was not analyzed by Chispa Shield; it is an illustration, not a visual-protection demo. Photographs remain blocked.*

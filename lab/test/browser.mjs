@@ -13,7 +13,6 @@ const port = 4179
 const origin = `http://127.0.0.1:${port}`
 const localWebSocketOrigin = `ws://127.0.0.1:${port}`
 const screenshots = resolve(process.env.SHIELD_LAB_SCREENSHOT_DIR ?? join(tmpdir(), 'chispa-shield-lab-screenshots'))
-const webkitPngFixture = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jXioAAAAASUVORK5CYII=', 'base64')
 await mkdir(screenshots, { recursive: true })
 
 const server = spawn(process.execPath, [viteBin, '--config', join(labRoot, 'vite.config.mjs'), '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
@@ -177,12 +176,12 @@ try {
   const pdfMedicalError = await page.locator('#result-meta').textContent()
 
   await page.locator('[data-mode="photos"]').click()
-  if (webkitRun) await page.locator('#image-file').setInputFiles({ name: 'synthetic.png', mimeType: 'image/png', buffer: webkitPngFixture })
-  else await page.locator('[data-example="illustration"]').click()
+  await page.locator('[data-example="illustration"]').click()
   await page.waitForFunction(() => document.querySelector('#original-meta')?.textContent?.match(/\.(png|jpg|jpeg)/iu) !== null, undefined, { timeout: 10_000 })
   await page.waitForFunction(() => !document.querySelector('#analyze-button')?.hasAttribute('disabled'), undefined, { timeout: 10_000 })
   assert.equal(await page.locator('#result-state').textContent(), 'BLOQUEADO')
-  if (!webkitRun) assert.equal(await page.locator('.illustration-photo-tag').textContent(), 'ILUSTRACIÓN FICTICIA · NO ES UNA FOTO NI UNA SALIDA DEL DETECTOR')
+  assert.equal(await page.locator('.illustration-photo-tag').textContent(), 'GENERADA CON IA · NO ES UNA SALIDA DEL DETECTOR')
+  assert.ok(await page.locator('#original-content .photo-preview img').evaluate((image) => image.naturalWidth === 1448), 'The selected classroom example must be the supplied AI-generated image.')
   assert.equal(await page.locator('.download-button').isHidden(), true)
   await page.locator('#toast').evaluate((element) => { element.classList.remove('visible'); element.style.display = 'none' })
   await page.screenshot({ path: join(screenshots, 'photo-blocked.png'), fullPage: true })
@@ -192,8 +191,7 @@ try {
   await page.waitForFunction(() => document.querySelector('#original-meta')?.textContent?.includes('informe-escolar-ficticio.pdf') ?? false, undefined, { timeout: 10_000 })
   await page.waitForFunction(() => document.querySelector('#analyze-button')?.hasAttribute('disabled') ?? false, undefined, { timeout: 10_000 })
   await page.locator('[data-mode="photos"]').click()
-  if (webkitRun) await page.locator('#image-file').setInputFiles({ name: 'synthetic.png', mimeType: 'image/png', buffer: webkitPngFixture })
-  else await page.locator('[data-example="illustration"]').click()
+  await page.locator('[data-example="illustration"]').click()
   await page.waitForFunction(() => document.querySelector('#result-state')?.textContent === 'BLOQUEADO', undefined, { timeout: 10_000 })
   await page.waitForTimeout(1_000)
   assert.equal(await page.locator('#result-state').textContent(), 'BLOQUEADO', 'A stale PDF result must not replace the current blocked photo state.')
@@ -226,7 +224,7 @@ try {
     pdfSchoolWitnessAbsentFromDownloadedQdf,
     pdfSchoolDownloadBytes,
     pdfMedical: `blocked (${pdfMedicalError})`,
-    photo: `blocked by actual analyzeImage path${webkitRun ? ' (local PNG upload; SVG illustration rasterization not exercised)' : ' (synthetic local illustration)'}`,
+    photo: 'AI-generated classroom image loaded from a local asset and blocked by the actual analyzeImage path',
   }
   if (process.env.SHIELD_PHASE8_LAB_RESULT) {
     const resultPath = resolve(packageRoot, process.env.SHIELD_PHASE8_LAB_RESULT)
