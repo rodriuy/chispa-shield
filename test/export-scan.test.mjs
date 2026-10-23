@@ -22,7 +22,7 @@ test('export scan rejects unreviewed HTTP, WebSocket, protocol-relative and bare
 })
 
 test('export scan accepts reviewed documentation hosts', () => {
-  assert.doesNotThrow(() => assertSafeExportText('README.md', 'https://github.com/example/project and https://registry.npmjs.org/pkg; http://[::1]:4179 is local; PDF.js/pdf-lib are peer tools'))
+  assert.doesNotThrow(() => assertSafeExportText('README.md', 'https://github.com/example/project and https://registry.npmjs.org/pkg; https://tahecho.uy; http://[::1]:4179 is local; PDF.js/pdf-lib are peer tools'))
 })
 
 test('PNG scan rejects metadata and unknown ancillary chunks', () => {

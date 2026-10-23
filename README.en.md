@@ -1,0 +1,108 @@
+<p align="center">
+  <img src="branding/chispa-shield-completo.svg" alt="Chispa Shield logo" width="280" />
+</p>
+
+<p align="center"><a href="README.md">Español</a> · <a href="README.en.md">English</a></p>
+
+# Chispa Shield
+
+### What information do we share when we use AI?
+
+In October 2026, we took part in **EduIA Conf**, organized by Ceibal. While talking with people from different fields about AI and education, a concern came up: an AI tool can be useful in the classroom, but we may also share information without realizing it.
+
+A teacher might attach a report containing students' names, national ID numbers, grades, or photos. We wondered whether that content could be checked on-device before it reached another service. We are students on the Chispa team, and we started building Chispa Shield to explore that idea.
+
+EduIA Conf was the setting for those conversations; **Ceibal did not create, commission, fund, recommend, or validate Chispa Shield**.
+
+Chispa Shield is an experimental TypeScript engine that analyzes content locally and, in some cases, creates a modified copy or blocks processing. We want to share what we have learned while being clear about the problems we have not solved yet.
+
+> **Experimental status:** `validated: false` · `transmittable: false`. It is not validated for real personal data. No result—original or processed—authorizes transmission or storage. Photographs remain blocked.
+
+## A real Lab comparison
+
+This screenshot shows a local run of the real APIs with fictional text. The output is experimental; it does not show that the engine detects every sensitive value or that processed text is safe to share.
+
+![Real Chispa Shield Lab comparison: fictional text before analysis and the experimental result afterward](screenshots/text-before-after.png)
+
+Other real Lab outcomes include a blocked fictional school record, a blocked medical PDF, and a blocked photograph. These are not simulated visual-protection results.
+
+<p>
+  <img src="screenshots/csv-blocked.png" alt="Chispa Shield Lab blocks a fictional CSV containing school grades" width="600" />
+  <img src="screenshots/photo-blocked.png" alt="Chispa Shield Lab blocks a photograph because visual protection is not validated" width="600" />
+</p>
+
+You can also see the [real block for a fictional medical PDF](screenshots/pdf-blocked.png).
+
+## What it does today
+
+| Content | Current status |
+|---|---|
+| Text | Experimental analysis and sanitization with deterministic detectors and contextual heuristics. Measured false negatives remain. |
+| TXT and CSV | Local reading and processing with limits. School or medical records may be blocked by policy. |
+| PDF | Experimental path for a narrow subset. Scans, uncertain OCR, layer mismatches, and unsupported structures are blocked. |
+| Photographs | Blocked for transmission. Face and head detection are not validated. |
+| Other formats | DOCX, XLSX, PPTX, audio, SVG, HEIC, GIF, and unknown formats are blocked by the engine routes that receive them. |
+
+The core has no mandatory dependency on Firebase or AI services. Optional PDF/OCR resources are staged locally; processing does not download them from a CDN. This does not prove that every integration is network-silent: traffic must be checked for each application that uses it.
+
+## Try it from the repository root
+
+Node.js 22.12 or later is required. From a Chispa Shield checkout:
+
+```sh
+npm ci
+npm run check
+npm run example
+```
+
+`npm run example` runs a synthetic example of analysis and in-memory pseudonymization. Its output is not permission to share content.
+
+To open the local Lab:
+
+```sh
+npm run lab
+```
+
+Then visit `http://127.0.0.1:4179`. The Lab uses the package's real APIs and does not persist or transmit demonstration text or files. To build it and run the Chromium checks:
+
+```sh
+npm run lab:build
+npm run lab:test
+```
+
+The Lab demonstrates selected paths; it does not establish general coverage or validate behavior on physical mobile devices.
+
+## How it is put together
+
+- **Text core:** normalization, limited detection, risk evaluation, policies, and sanitization.
+- **Files:** local TXT and CSV analyzers and an experimental browser PDF processor.
+- **Optional modules:** OCR and experimental visual tools. Images remain blocked; these modules do not enable transmission.
+- **Integration:** applications using Shield must add their own output gates and validate again on the backend. An `analyzed` or `sanitized` result is not permission to send content.
+
+See the [architecture](docs/ARCHITECTURE.md), [API](docs/API.md), and [threat model](THREAT_MODEL.md) for details and assumptions.
+
+## What we measured and what remains
+
+The Phase 8 evaluation used a 35-case synthetic diagnostic set written by engineers; it was not independently reviewed by people. On that set, exact-span name detection had 4 true positives and 5 false negatives (44.4% recall); health detection had 1 true positive and 3 false negatives (25% recall). Contextual checks missed both family-relation and both indirect-identifier cases. Policy allowed 4 of 8 cases labelled for blocking and 3 of 14 labelled for sanitization.
+
+These are results from one small set, not estimates of performance on real documents. We do not provide a single “effectiveness” score. The [benchmark report](benchmarks/PHASE8_REPORT.md) explains the method, counts, and limitations.
+
+Visual protection is also unvalidated: YuNet, MODNet, and HOG experiments do not establish face or head coverage in real photos. PDF support is narrow, and OCR uncertainty blocks. Chispa also has routes such as Portfolio and Corrector that are not comprehensively covered by Shield. The [threat model](THREAT_MODEL.md) also lists risks such as modified clients, browser extensions, and contextual re-identification.
+
+## Documentation
+
+- [API](docs/API.md) · [Architecture](docs/ARCHITECTURE.md) · [Threat model](THREAT_MODEL.md)
+- [Known limitations](LIMITATIONS.md) · [Phase 8 benchmarks](benchmarks/PHASE8_REPORT.md)
+- [Lab and captures](lab/README.md) · [Capture provenance](screenshots/README.md)
+- [License and asset inventory](LICENSES.md) · [License decision](docs/LICENSE_REVIEW.md)
+- [Credits](CREDITS.md) · [Trademarks](TRADEMARKS.md) · [Visual identity](branding/ASSETS.md)
+- [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+- [README en español](README.md)
+
+## Team and names
+
+**Chispa — Rodrigo Rodríguez, Belén Viana y Felicia Millán.** Rodrigo was primarily responsible for programming; Belén and Felicia contributed to ideation, research, execution, and development. This is project credit, not a statement of legal ownership.
+
+Ta! Soluciones Digitales is the commercial name under which we develop projects ([tahecho.uy](https://tahecho.uy)); we do not present it as the legal owner of the code on that basis alone. The information available to us does not record an assignment of rights to that trade name. See the [rights review](docs/ATTRIBUTION_REVIEW.md) for the current ownership and licensing status.
+
+Chispa Shield remains a private repository. The team selected Apache License 2.0, but formalization is pending; `LICENSE-APACHE-2.0.proposed` is a draft and `package.json` remains `private: true` and `UNLICENSED`. The code license does not grant rights to the Chispa or Chispa Shield names or logos. See the [trademark policy](TRADEMARKS.md) and [license review](docs/LICENSE_REVIEW.md).

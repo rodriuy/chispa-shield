@@ -4,7 +4,7 @@ This checklist prepares a future review. It does not authorize publishing, packa
 
 ## Must resolve before any public repository
 
-- [ ] Confirm copyright ownership/control for the complete tree, including whether TA Soluciones Digitales has any rights, and obtain all required Apache-2.0 authorization. The project credit “Chispa — Rodrigo Rodríguez, Belén Viana y Felicia Millán” is an acknowledgment, not a copyright notice. Apache text exists only as `LICENSE-APACHE-2.0.proposed`; it is not effective.
+- [ ] Confirm who owns or controls rights to the complete tree and obtain the required Apache-2.0 authorization. Ta! Soluciones Digitales is the team's commercial name ([tahecho.uy](https://tahecho.uy)), not by itself evidence of a legal copyright holder; no assignment to that commercial name is recorded in the information provided. Review any specific agreement, contribution, or other evidence that identifies another rights holder. The project credit “Chispa — Rodrigo Rodríguez, Belén Viana y Felicia Millán” is an acknowledgment, not a copyright notice. Apache text exists only as `LICENSE-APACHE-2.0.proposed`; it is not effective.
 - [ ] Obtain mark-holder approval for the proposed Chispa and Chispa Shield usage and the AI-assisted vector identity. See `TRADEMARKS.md` and `branding/ASSETS.md`.
 - [x] Designate Rodrigo Rodríguez as primary security maintainer; the public profile `rodriuy` matches his display name and repository commit identity. Confirm access before granting it.
 - [ ] Designate a backup GitHub security maintainer and confirm that account.
@@ -33,7 +33,7 @@ This checklist prepares a future review. It does not authorize publishing, packa
 
 ## Prepared materials
 
-- English and Spanish README drafts.
+- Spanish-first `README.md` and equivalent `README.en.md`.
 - API, architecture, threat-model, limitations, and Phase 8 benchmark documentation.
 - This checklist, `CONTRIBUTING.md`, and `SECURITY.md` draft.
 

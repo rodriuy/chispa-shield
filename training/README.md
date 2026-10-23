@@ -4,7 +4,7 @@ This directory contains deterministic, fully synthetic Spanish-language data sha
 
 ## Reproduce
 
-From `open-source/chispa-shield`:
+From the repository root:
 
 ```sh
 node training/src/generate.mjs 20261017

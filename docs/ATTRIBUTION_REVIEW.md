@@ -10,9 +10,12 @@ The team reports that Rodrigo Rodríguez did most of the programming and that
 Felicia Millán and Belén Viana contributed to ideation, research, execution, and
 development. This is a contribution acknowledgment, not a copyright notice.
 The team also reports that these three people agree with the project's choice
-of Apache-2.0. That statement does not establish whether TA Soluciones
-Digitales, another employer/contracting party, contributor, or third party has
-rights requiring separate authorization.
+of Apache-2.0. Ta! Soluciones Digitales is the commercial name under which
+projects are developed ([tahecho.uy](https://tahecho.uy)); that name alone is
+not evidence of a legal entity owning the software. The information provided
+to the project does not record an assignment of rights to that commercial
+name. This does not establish whether a specific person or other entity owns
+or controls rights to any contribution.
 
 The Git history reviewed for this candidate records one commit author identity
 (`rodriuy`). It cannot verify contributions made outside Git or establish
@@ -27,9 +30,13 @@ rights holder must confirm in writing:
 
 1. Which person or legal entity owns or controls rights to all code,
    documentation, tests, fixtures, and artwork in the exact candidate tree.
-   Specifically resolve whether TA Soluciones Digitales has any ownership,
-   employment, contract, or other rights over contributions, and whether any
-   other contributors or third parties have rights.
+   The team has stated that no assignment to the Ta! Soluciones Digitales
+   commercial name is present in the information provided. Do not infer that
+   the commercial name is a legal rights holder. If a specific contribution,
+   contract, employer/contractor agreement, or other evidence identifies a
+   different rights holder, review that item and obtain the required consent.
+   Also resolve any rights of contributors or third parties identified in the
+   included files.
 2. That every relevant rights holder authorizes distribution of their
    contributions under Apache License 2.0, including its copyright and patent
    grants, or that one authorized representative has authority to grant it for

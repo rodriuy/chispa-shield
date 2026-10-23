@@ -1,146 +1,108 @@
 <p align="center">
-  <img src="branding/chispa-shield-completo.svg" alt="Chispa Shield" width="210" />
+  <img src="branding/chispa-shield-completo.svg" alt="Logo de Chispa Shield" width="280" />
 </p>
+
+<p align="center"><a href="README.md">Español</a> · <a href="README.en.md">English</a></p>
 
 # Chispa Shield
 
-**A local-first privacy analysis and sanitization experiment for text and selected documents.** Chispa Shield was started inside Chispa, an educational platform, to explore how an application can inspect user-provided content on-device before it reaches another service. The current package is an experimental engineering baseline—not a privacy guarantee, compliance tool, or authorization to transmit content.
+### ¿Qué información compartimos cuando usamos inteligencia artificial?
 
-> **Status:** `validated: false`. No result from this package authorizes sending or storing the original or processed content. `transmittable` remains `false`. Image processing is blocked for transmission. This experimental project is not validated for real personal data.
+En octubre de 2026 participamos en **EduIA Conf**, organizado por Ceibal. Conversando con personas de distintos ámbitos sobre inteligencia artificial y educación, apareció una preocupación concreta: una herramienta de IA puede ser útil en clase, pero también podemos compartir información sin darnos cuenta.
 
-## Project attribution
+Un docente podría adjuntar un informe con nombres, cédulas, calificaciones o fotos de estudiantes. Nos preguntamos si era posible revisar ese contenido en el dispositivo antes de que llegara a otro servicio. Somos estudiantes del equipo de Chispa y empezamos a construir Chispa Shield para explorar esa idea.
 
-**Chispa — Rodrigo Rodríguez, Belén Viana y Felicia Millán.** The team reports that Rodrigo led most programming, while Felicia and Belén contributed to ideation, research, execution, and development. This is a project credit, not a copyright ownership statement. The legal holder of all contributions, including any rights held by TA Soluciones Digitales or another party, is still being confirmed. See [credits](CREDITS.md), [license review](docs/LICENSE_REVIEW.md), and [brand policy](TRADEMARKS.md).
+EduIA Conf fue el contexto de esas conversaciones; **Ceibal no creó, encargó, financió, recomendó ni validó Chispa Shield**.
 
-## What it does today
+Chispa Shield es un motor experimental en TypeScript que analiza contenido localmente y, en algunos casos, produce una copia modificada o bloquea el procesamiento. Queremos compartir lo que aprendimos y también dejar claros los problemas que todavía no resolvimos.
 
-- A TypeScript text core shared by Node.js and browsers, with no mandatory runtime dependency on Firebase, an AI provider, or a remote recognition API.
-- Deterministic recognition for a limited set of identifiers and a small Spanish contextual heuristic. The contextual baseline has substantial measured misses.
-- Explicit analysis outcomes and policy decisions. Unsupported, failed, uncertain, and policy-blocked content must stay blocked by an integrating application.
-- TXT and CSV parsing and local candidate sanitization, within documented size and structure limits.
-- An experimental browser-only PDF path for a narrow set of text-only pages. Scans, images, drawings, OCR uncertainty, extraction/OCR disagreement, and other unsupported structures block.
-- Chispa Shield Lab, a local-only demonstration of the actual package APIs. The Lab is not production integration and does not enable network transmission.
+> **Estado experimental:** `validated: false` · `transmittable: false`. No está validado para datos personales reales. Ningún resultado —original o procesado— autoriza a transmitir o almacenar el contenido. Las fotografías siguen bloqueadas.
 
-Images are unsupported for transmission. Experimental OCR and YuNet helpers do not provide an approved image artifact. DOCX, XLSX, PPTX, audio, SVG, HEIC, GIF, and unknown formats block.
+## Una comparación real del Lab
 
-## Important limits
+La siguiente captura muestra una ejecución local de las APIs reales con texto ficticio. El resultado es experimental; no demuestra que el motor detecte todos los datos sensibles ni que sea seguro compartir el texto procesado.
 
-The Phase 8 synthetic diagnostic suite contained 35 engineering-authored cases; it was not independently reviewed by humans and is not representative of real-world prevalence. On that fixture, exact-span person-name detection had 4 true positives, 1 false positive, and 5 false negatives (precision 80.0%, recall 44.4%, F1 57.1%). Health exact-span detection had 1 true positive and 3 false negatives (25% recall). The contextual case-level checks missed both family-relation and both indirect-identifier cases in the fixture. Policy allowed 4 of 8 cases labeled for blocking and 3 of 14 cases labeled for sanitization. These are diagnostic counts on a small synthetic set, not general performance estimates. See the [Phase 8 report](benchmarks/PHASE8_REPORT.md) and [known limitations](LIMITATIONS.md).
+![Comparación real en Chispa Shield Lab: texto ficticio antes del análisis y resultado experimental después](screenshots/text-before-after.png)
 
-The visual experiments are also not validated for protection. YuNet, MODNet, and the HOG prototype used different tasks, datasets, and annotation methods; their metrics cannot be ranked directly. Face/head coverage is insufficiently established and photographs remain blocked. The Chispa application has routes beyond the chat—such as Portfolio and Corrector—that are not comprehensively protected. The [threat model](THREAT_MODEL.md) describes risks outside this package, including modified clients, extensions, indirect re-identification, and data already sent or stored.
+Otras salidas reales del Lab: un registro escolar bloqueado, un PDF médico bloqueado y una fotografía bloqueada. No son simulaciones de protección visual.
 
-## Installation and package status
+<p>
+  <img src="screenshots/csv-blocked.png" alt="Chispa Shield Lab bloquea un CSV ficticio con calificaciones escolares" width="600" />
+  <img src="screenshots/photo-blocked.png" alt="Chispa Shield Lab bloquea una fotografía porque la protección visual no está validada" width="600" />
+</p>
 
-This checkout is **not currently distributable from a package registry**: `package.json` sets `private: true` and `license: UNLICENSED`. `LICENSE-APACHE-2.0.proposed` is an unmodified license draft for owner review, not an operative license. Apache-2.0 is the team's choice, conditional on verifying rights and authorization for every contribution, including possible rights held by TA Soluciones Digitales. The project credit above does not establish copyright ownership. Brand permissions are separate and remain subject to confirmation by the relevant rights holder. Do not publish, mirror, or treat the package as licensed for reuse until those decisions and the final export/security review are resolved.
+También podés ver el [bloqueo real de un PDF médico ficticio](screenshots/pdf-blocked.png).
 
-For a standalone source checkout, enter this directory and install its lockfile:
+## Qué hace hoy
+
+| Contenido | Estado actual |
+|---|---|
+| Texto | Análisis y sanitización experimental con detectores deterministas y heurísticas contextuales. Hay falsos negativos medidos. |
+| TXT y CSV | Lectura y procesamiento local con límites. Los registros escolares o médicos pueden bloquearse por política. |
+| PDF | Ruta experimental para un subconjunto acotado. Escaneos, OCR incierto, diferencias entre capas y estructuras no compatibles se bloquean. |
+| Fotografías | Bloqueadas para transmisión. La detección de caras y cabezas no está validada. |
+| Otros formatos | DOCX, XLSX, PPTX, audio, SVG, HEIC, GIF y formatos desconocidos se bloquean en las rutas del motor que los reciben. |
+
+El núcleo no depende obligatoriamente de Firebase ni de servicios de IA. Los recursos opcionales de PDF/OCR se preparan localmente; el procesamiento no los descarga desde un CDN. Esto no demuestra que toda integración sea silenciosa en red: hay que revisar el tráfico de cada aplicación que lo use.
+
+## Probarlo desde la raíz del repositorio
+
+Se necesita Node.js 22.12 o posterior. Desde un checkout de Chispa Shield:
 
 ```sh
-cd open-source/chispa-shield
 npm ci
 npm run check
 npm run example
 ```
 
-The tested development baseline is Node.js 22.12 or newer. The text core is also browser-compatible TypeScript/ESM; the optional document and OCR adapters require modern browser APIs and locally staged assets. No physical iOS/Android compatibility claim is made.
+`npm run example` ejecuta un ejemplo sintético de análisis y seudonimización en memoria. La salida no es autorización para compartir contenido.
 
-This is a local source checkout, not a registry installation. The clean-consumer smoke test packs the allowlisted package into a temporary tarball and installs it into an empty consumer with npm's offline mode: `npm run verify:clean-install`. See `docs/API.md` for optional browser peers and local assets. Browser PDF/OCR features require explicitly staged same-origin resources; the package does not download them at runtime.
-
-## Minimal text example
-
-The example below calls the real analysis and sanitization APIs. Its output is local experimental text, **not permission to send it**:
-
-```ts
-import {
-  analyzeText,
-  createMemoryPseudonymMap,
-  createPolicy,
-  sanitize,
-} from './dist/index.js'
-
-const input = 'Contacto ficticio: demo@example.org'
-const policy = createPolicy()
-const analysis = await analyzeText(input, { policy })
-
-if (analysis.status !== 'analyzed' || analysis.risk?.action === 'block') {
-  throw new Error('Content remains blocked')
-}
-
-const pseudonyms = createMemoryPseudonymMap()
-try {
-  const result = await sanitize(input, analysis.detections, policy, {
-    mode: 'marker',
-    pseudonyms,
-  })
-  if (result.status !== 'sanitized') throw new Error('Sanitization failed')
-  console.log(result.text) // Inspect locally; this is not a transmission approval.
-} finally {
-  pseudonyms.destroy()
-}
-```
-
-The repository's Node example can be run with:
-
-```sh
-npm --prefix open-source/chispa-shield run example
-```
-
-The current sample's heuristic result is not a performance claim. Applications must independently enforce server-side validation before storage/provider calls and must never trust a client assertion that content was scanned.
-
-## Run Chispa Shield Lab
-
-From this directory:
+Para abrir el laboratorio local:
 
 ```sh
 npm run lab
 ```
 
-Open `http://127.0.0.1:4179`. It demonstrates real text, TXT/CSV/PDF, and image API outcomes using synthetic content. PDF and image flows may block; do not change thresholds to make a demo pass. A downloadable document, when shown, is an experimental local candidate and still not authorized for sharing sensitive data. The Lab source is part of this project repository; it is excluded from the small npm runtime tarball. `npm run lab:build` builds it, and `npm run lab:test` runs the local Chromium browser checks.
-
-### Actual Lab captures
-
-These are authentic Playwright captures from the running Lab using synthetic fixtures. The PDF image shows the experimental local candidate produced by the real PDF path; the image and medical PDF examples show real policy blocks. They are not a general performance or privacy guarantee.
-
-| Text before and after | CSV candidate | PDF candidate | Photo blocked |
-|---|---|---|---|
-| ![Actual local text comparison](screenshots/text-before-after.png) | ![Actual local CSV comparison](screenshots/csv-before-after.png) | ![Actual local PDF result](screenshots/pdf-result.png) | ![Actual image policy block](screenshots/photo-blocked.png) |
-
-See [`screenshots/README.md`](screenshots/README.md) for capture provenance and interpretation. The Lab now uses the selected Chispa Shield vector identity; see [`branding/ASSETS.md`](branding/ASSETS.md) for provenance and rights status.
-
-Additional captures include [the home screen](screenshots/home.png), [blocked school CSV](screenshots/csv-blocked.png), [blocked medical PDF](screenshots/pdf-blocked.png), and a [1280×720 desktop view](screenshots/desktop-1280x720.png).
-
-## Tests and benchmarks
-
-From this directory:
+Después abrí `http://127.0.0.1:4179`. El Lab usa las APIs reales del paquete y no persiste ni transmite el texto o los archivos de la demostración. Para compilarlo y correr las pruebas de Chromium:
 
 ```sh
-npm run check
-npm run benchmark:node
-npm run verify:clean-install
+npm run lab:build
 npm run lab:test
 ```
 
-`check` runs import-boundary checks, TypeScript build, and package tests. `benchmark:node` regenerates only the synthetic Node diagnostic slice; it does not reproduce the complete Chispa integration suite. `lab:test` verifies the Lab's local Chromium flows and blocks external HTTP/WebSocket requests. The private Chispa checks for chat gates and route inventory are not in this standalone package. Browser emulation is not a physical iPhone/Android test. Full protocol, counts, environment, and caveats are in [`benchmarks/PHASE8_REPORT.md`](benchmarks/PHASE8_REPORT.md).
+El Lab sirve para observar algunos recorridos, no para probar cobertura general ni uso en un dispositivo móvil físico.
 
-## Local processing and network behavior
+## Cómo está armado
 
-The core does not intentionally make network requests. Optional PDF/OCR assets must be staged and hosted by the integrating application from a reviewed same-origin location. Same-origin hosting alone does not prove that all code is network-silent; use a restrictive Content Security Policy and inspect browser traffic. The Phase 8 Lab harness observed no external HTTP or WebSocket requests in its tested Chromium and desktop WebKit runs, but it did not start backend Functions or capture Firestore WebChannel/Storage traffic.
+- **Núcleo textual:** normalización, detección limitada, evaluación de riesgo, políticas y sanitización.
+- **Archivos:** analizadores locales de TXT y CSV y un procesador experimental de PDF en navegador.
+- **Módulos opcionales:** OCR y herramientas visuales experimentales. Las imágenes permanecen bloqueadas; no habilitan transmisión.
+- **Integración:** una aplicación que use Shield debe añadir sus propias barreras de salida y validar también en su backend. Un resultado `analyzed` o `sanitized` no es un permiso para enviar contenido.
 
-## Documentation
+La [arquitectura](docs/ARCHITECTURE.md), la [API](docs/API.md) y el [modelo de amenazas](THREAT_MODEL.md) describen los detalles y los supuestos.
 
-- [Public API](docs/API.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Threat model](THREAT_MODEL.md)
-- [Known limitations](LIMITATIONS.md)
-- [Dependency and asset license inventory](LICENSES.md)
-- [Project license decision record](docs/LICENSE_REVIEW.md)
-- [Rights-holder and attribution confirmation](docs/ATTRIBUTION_REVIEW.md)
-- [Project credits](CREDITS.md)
-- [Name and mark policy](TRADEMARKS.md)
-- [Brand assets and provenance](branding/ASSETS.md)
-- [Phase 8 benchmark report](benchmarks/PHASE8_REPORT.md)
-- [Spanish README](README.es.md)
+## Lo que medimos y lo que falta
 
-## Contributing
+La evaluación de Fase 8 usó un conjunto diagnóstico sintético de 35 casos redactados por ingeniería; no tuvo revisión humana independiente. En esa muestra, el detector exacto de nombres obtuvo 4 verdaderos positivos y 5 falsos negativos (recall 44,4 %); salud obtuvo 1 verdadero positivo y 3 falsos negativos (recall 25 %). Las comprobaciones contextuales omitieron las dos relaciones familiares y los dos identificadores indirectos. La política permitió 4 de 8 casos etiquetados para bloqueo y 3 de 14 etiquetados para sanitización.
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes. Contributions must use synthetic or appropriately licensed fixtures, must not weaken blocking behavior to improve a demo, and must report detection and sanitization separately. The project license and copyright holder remain pending confirmation.
+Son resultados de ese conjunto pequeño, no estimaciones de rendimiento en documentos reales. No construimos una cifra única de “efectividad”. El [informe de benchmarks](benchmarks/PHASE8_REPORT.md) explica el método, los conteos y sus límites.
+
+La protección visual tampoco está validada: las pruebas de YuNet, MODNet y HOG no establecen cobertura de caras o cabezas en fotos reales. El soporte PDF es estrecho y la incertidumbre de OCR bloquea. Además, la aplicación Chispa tiene rutas como Portafolio y Corrector que no están cubiertas integralmente por Shield. El [modelo de amenazas](THREAT_MODEL.md) enumera también riesgos como clientes manipulados, extensiones del navegador y reidentificación por contexto.
+
+## Documentación
+
+- [API](docs/API.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Modelo de amenazas](THREAT_MODEL.md)
+- [Limitaciones conocidas](LIMITATIONS.md) · [Benchmarks de Fase 8](benchmarks/PHASE8_REPORT.md)
+- [Lab y capturas](lab/README.md) · [Procedencia de capturas](screenshots/README.md)
+- [Inventario de licencias y recursos](LICENSES.md) · [Decisión de licencia](docs/LICENSE_REVIEW.md)
+- [Créditos](CREDITS.md) · [Marcas](TRADEMARKS.md) · [Identidad visual](branding/ASSETS.md)
+- [Contribuir](CONTRIBUTING.md) · [Seguridad](SECURITY.md)
+- [English README](README.en.md)
+
+## Equipo y nombres
+
+**Chispa — Rodrigo Rodríguez, Belén Viana y Felicia Millán.** Rodrigo estuvo principalmente a cargo de la programación; Belén y Felicia participaron en ideación, investigación, ejecución y desarrollo. Es el crédito del proyecto, no una declaración de titularidad jurídica.
+
+Ta! Soluciones Digitales es el nombre comercial bajo el que desarrollamos proyectos ([tahecho.uy](https://tahecho.uy)); no lo presentamos por ese solo hecho como titular jurídico del código. La información disponible no registra una cesión de derechos a ese nombre comercial. El estado de titularidad y licencia se describe en [la revisión de derechos](docs/ATTRIBUTION_REVIEW.md).
+
+Chispa Shield sigue siendo un repositorio privado. El equipo eligió Apache License 2.0, pero su formalización está pendiente; `LICENSE-APACHE-2.0.proposed` es un borrador y `package.json` conserva `private: true` y `UNLICENSED`. La licencia del código no concede derechos sobre las marcas Chispa, Chispa Shield ni sus logos. Consultá la [política de marcas](TRADEMARKS.md) y la [revisión de licencia](docs/LICENSE_REVIEW.md).

@@ -6,7 +6,7 @@ Interfaz experimental local para observar las salidas reales del paquete. No es 
 
 ## Ejecutar
 
-Desde la raíz de esta carpeta de proyecto (`open-source/chispa-shield` en el monorepositorio):
+Desde la raíz del repositorio independiente:
 
 ```sh
 npm ci
