@@ -2,17 +2,23 @@
 
 # How We Built It: Questions, Tests, and Limits
 
-This summary brings together decisions and results already documented in the repository. It is not a complete testimonial or an independent evaluation.
+## From a conversation to a question
 
-## From a conversation to a working question
+In October 2026, we attended EduIA Conf, organized by Ceibal. We went to discuss what artificial intelligence could bring to education. But another concern came up in several conversations: **what happens to the information we share when we use it?**
 
-In October 2026, we took part in EduIA Conf, organized by Ceibal. Conversations about AI and education raised a concern about the information shared with these tools. Ceibal did not create or validate Chispa Shield; this is an independent project.
+Imagine a teacher using an AI tool to prepare a lesson. Their document might contain students' names, national ID numbers, grades, or other personal information. Keeping that information private should not depend only on someone remembering to check every file. Our tools should help, too.
 
-We began by asking whether an application could detect some personal information locally, before sending text or documents to another service. The goal was a reusable engine, not an AI provider or a guarantee of anonymization. We also came to see that safeguards should not depend only on each teacher manually checking every file: software can add barriers, though this prototype still lacks sufficient coverage.
+That led us to a question: **could we recognize some of that information on the device, before it reaches another service?** We started researching, trying different approaches, and building an engine that others could study and reuse. Along the way, we ran into problems we could not solve and chose to document them rather than hide them.
+
+Chispa Shield is an independent initiative by the Chispa team. Ceibal organized the event where these conversations took place, but did not develop or validate the project.
 
 ## Three things we learned from testing
 
+The following findings come from experiments with fictional data. They are not an independent evaluation and do not establish that Shield can protect real personal information.
+
 ### Context leaves gaps that a rule may miss
+
+Recognizing a national ID number in a familiar format is different from noticing that a sentence about someone's family—or several details taken together—might identify a student. To explore that difference, we tested our rules against synthetic examples and found important gaps.
 
 The Phase 8 benchmark contained 35 synthetic cases prepared by the team for that evaluation; they were not independently reviewed. Exact-span name detection had 4 true positives, 1 false positive, and 5 false negatives: 44.4% recall. Health detection had 1 true positive and 3 false negatives: 25% recall. Context rules missed both family-relation cases and both indirect-identifier cases. The policy allowed 4 of 8 cases labeled for blocking and 3 of 14 labeled for sanitization.
 
