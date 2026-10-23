@@ -1,7 +1,7 @@
-# Lab visual assets
+# Recursos visuales del Lab
 
-The Lab uses the selected Chispa Shield symbol from [`branding/chispa-shield-simbolo.svg`](../../branding/chispa-shield-simbolo.svg). The classroom illustration is original vector artwork created specifically for this Lab. It does not embed third-party images, fonts, or model output. The classroom scene is illustrative and is never presented as a processed photograph.
+El Lab usa el símbolo de Chispa Shield elegido por el equipo, desde [`branding/chispa-shield-simbolo.svg`](../../branding/chispa-shield-simbolo.svg). La ilustración del salón es una obra vectorial original creada para este Lab. No incorpora imágenes, tipografías ni resultados de modelos de terceros. La escena es ilustrativa y nunca se presenta como una fotografía procesada.
 
-The previously copied Chispa logo and the interim generic shield mark have been removed. The selected Chispa Shield asset is used for this project under the requestor's stated permission; this does not establish exclusive rights or grant rights to the Chispa name, logo, or other marks.
+Se quitaron el logo de Chispa que se había copiado antes y el escudo genérico provisional. El símbolo elegido de Chispa Shield se usa en este proyecto con el permiso declarado por quien lo solicitó; eso no demuestra derechos exclusivos ni concede derechos sobre el nombre, el logo u otras marcas de Chispa.
 
-The SVG logo and its reference artwork are not automatically included in the proposed software license. The illustration is original Lab artwork and is intended to be distributed with the project only after the project rights holder authorizes distribution. No effective project software license is currently selected.
+El logo SVG y su imagen de referencia no quedan incluidos automáticamente en la licencia de software propuesta. La ilustración es una obra original del Lab y se distribuirá con el proyecto solo cuando la persona titular de los derechos autorice su distribución. El proyecto todavía no tiene una licencia de software vigente.

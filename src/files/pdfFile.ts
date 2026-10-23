@@ -19,7 +19,7 @@ type PdfJsModule = typeof import('pdfjs-dist')
 type PdfJsDocument = Awaited<ReturnType<PdfJsModule['getDocument']>['promise']>
 type TextSegment = { start: number; end: number; x: number; y: number; width: number; height: number }
 
-/** PDF support is a local-only candidate pipeline; no result from this module can be transmitted. */
+/** El soporte PDF es un flujo candidato exclusivamente local; ningún resultado de este módulo puede transmitirse. / PDF support is a local-only candidate pipeline; no result from this module can be transmitted. */
 export function analyzePdfFile(input: Uint8Array, options: FileAnalysisOptions): Promise<FileAnalysisResult> {
   return processPdfFile(input, options, analyzeImageTextLocally)
 }

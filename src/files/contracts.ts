@@ -27,7 +27,7 @@ export interface FileAnalysisResult {
   coverage: DetectorCoverage[]
   inputBytes?: number
   pageCount?: number
-  /** Local diagnostic candidate only. It never represents approval for transmission. */
+  /** Solo es una copia de diagnóstico local; nunca representa autorización para transmitir. / Local diagnostic candidate only. It never represents approval for transmission. */
   sanitizedBytes?: Uint8Array
   error?: {
     code:
@@ -60,9 +60,9 @@ export interface FileAnalysisOptions extends AnalysisOptions {
   sanitizationMode?: SanitizationMode
   pseudonyms?: MemoryPseudonymMap
   pdf?: {
-    /** Required in browsers; must resolve to a worker served from the current origin. */
+    /** Obligatorio en navegadores; debe resolver a un worker servido desde el origen actual. / Required in browsers; must resolve to a worker served from the current origin. */
     workerSrc?: string
-    /** Same-origin local paths for the existing Spanish OCR module. */
+    /** Rutas locales del mismo origen para el módulo OCR existente en español. / Same-origin local paths for the existing Spanish OCR module. */
     tesseractRoot?: string
     minimumWordConfidence?: number
     maximumPages?: number

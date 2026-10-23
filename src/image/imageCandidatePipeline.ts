@@ -25,7 +25,7 @@ export interface ImageCandidatePipelineResult {
   error?: 'OCR_UNSUPPORTED' | 'OCR_PROCESSING_FAILED' | 'OCR_UNCERTAIN' | 'OCR_ANALYSIS_FAILED' | 'FACE_ANALYSIS_FAILED' | 'DECODE_FAILED' | 'REDACTION_FAILED'
 }
 
-/** Runs OCR and face-box detection over the same decoded pixels; this experimental result cannot be transmitted. */
+/** Ejecuta OCR y detección de cajas faciales sobre los mismos píxeles decodificados; este resultado experimental no puede transmitirse. / Runs OCR and face-box detection over the same decoded pixels; this experimental result cannot be transmitted. */
 export async function createLocalImageCandidate(input: unknown, options: ImageCandidateOptions): Promise<ImageCandidatePipelineResult> {
   if (!(input instanceof Blob) || !options || typeof options !== 'object') return fail('DECODE_FAILED', false)
   const ocr = await analyzeImageTextLocally(input, options.ocr)

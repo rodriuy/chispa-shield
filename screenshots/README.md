@@ -1,22 +1,22 @@
-# Chispa Shield Lab captures
+# Capturas de Chispa Shield Lab
 
-These PNG files were captured from the local Lab using Playwright and synthetic examples. They are screenshots of the running interface, not mockups. They use the selected Chispa Shield vector identity documented in `branding/ASSETS.md`; no copied Chispa logo is included. The Chispa and Chispa Shield mark permissions remain subject to confirmation by the relevant rights holder.
+Estas imágenes PNG se capturaron con Playwright en el Lab local y con ejemplos sintéticos. Son capturas de la interfaz en funcionamiento, no maquetas. Usan la identidad vectorial elegida para Chispa Shield y documentada en [`branding/ASSETS.md`](../branding/ASSETS.md); no incluyen un logo copiado de Chispa. Los permisos sobre las marcas Chispa y Chispa Shield siguen pendientes de confirmación por parte de quienes tengan los derechos.
 
-## Capture set
+## Capturas
 
-| File | What it shows |
+| Archivo | Qué muestra |
 |---|---|
-| `home.png` | Lab landing state and local/experimental/transmission indicators. |
-| `text-before-after.png` | Actual text analysis and local sanitization of a synthetic Uruguayan identity number. |
-| `csv-before-after.png` | Actual candidate sanitization of a synthetic names CSV. |
-| `csv-blocked.png` | Actual policy block for a synthetic grade record. |
-| `pdf-result.png` | Actual local experimental reconstruction of a synthetic school PDF; the QDF witness check passed in the same browser test. |
-| `pdf-blocked.png` | Actual policy block for a synthetic medical PDF. |
-| `photo-blocked.png` | Actual image API block; the illustration is explicitly synthetic and is not a detector result. |
-| `desktop-1280x720.png` | Full-page capture after setting the Chromium viewport to 1280×720; the PNG is 1280×737 because the full page is taller than the viewport. |
+| `home.png` | Inicio del Lab e indicadores de procesamiento local, estado experimental y transmisión. |
+| `text-before-after.png` | Análisis real de texto y sanitización local candidata de una cédula uruguaya sintética. |
+| `csv-before-after.png` | Sanitización candidata real de un CSV sintético con nombres. |
+| `csv-blocked.png` | Bloqueo real de la política ante un registro sintético de calificaciones. |
+| `pdf-result.png` | Reconstrucción local experimental real de un PDF escolar sintético; la comprobación del testigo QDF pasó en la misma prueba de navegador. |
+| `pdf-blocked.png` | Bloqueo real de la política ante un PDF médico sintético. |
+| `photo-blocked.png` | Bloqueo real de la API de imágenes; la ilustración es sintética y se identifica expresamente como ilustración, no como resultado del detector. |
+| `desktop-1280x720.png` | Captura de página completa después de fijar el viewport de Chromium en 1280×720. El PNG mide 1280×737 porque la página completa supera la altura del viewport. |
 
-Recaptured on 2026-10-22 in Chromium at 1600×900 and 1280×720 viewport sizes on the local development host; most captures use full-page mode, so their pixel dimensions can exceed the viewport. The run observed 0 external HTTP requests, 0 external WebSocket attempts, and 0 page errors. It exercised local text, TXT, CSV, the school-PDF candidate, damaged and medical PDF blocks, and image blocking. It did not exercise Chispa backend traffic, a physical mobile device, or real educational files.
+Las capturas se volvieron a tomar el 2026-10-22 en Chromium, en el host local de desarrollo, con viewports de 1600×900 y 1280×720. La mayoría usa el modo de página completa, por eso sus dimensiones en píxeles pueden superar las del viewport. En esa ejecución se observaron 0 solicitudes HTTP externas, 0 intentos de WebSocket externo y 0 errores de página. Se probaron texto local, TXT, CSV, el candidato de PDF escolar, bloqueos ante PDF dañado y médico, y el bloqueo de imágenes. No se probaron el tráfico del backend de Chispa, un dispositivo móvil físico ni archivos educativos reales.
 
-The PDF capture proves only that this one synthetic input generated a readable-looking candidate with its synthetic identifier absent from the inspected QDF output. It does not establish detector coverage or safe handling of arbitrary PDFs. The text and CSV captures likewise show selected examples and do not imply that all sensitive values are detected.
+La captura del PDF solo demuestra que este archivo sintético produjo un candidato visualmente legible y que no se encontró su identificador sintético en la salida QDF inspeccionada. No demuestra que el detector cubra todo el contenido ni que procese de forma segura cualquier PDF. Las capturas de texto y CSV también muestran ejemplos concretos; no implican que se detecten todos los datos sensibles.
 
-Do not reuse the images as evidence of general accuracy, compliance, complete anonymization, or authorization to transmit. Rights to redistribute the project logo and screenshots must be confirmed before public release.
+No reutilices estas imágenes como prueba de precisión general, cumplimiento, anonimización completa o autorización para transmitir. Los derechos para redistribuir el logo y las capturas del proyecto deben confirmarse antes de una publicación pública.

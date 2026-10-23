@@ -2,7 +2,7 @@
   <img src="branding/chispa-shield-completo.svg" alt="Logo de Chispa Shield" width="280" />
 </p>
 
-<p align="center"><a href="README.md">Español</a> · <a href="README.en.md">English</a></p>
+<p align="center"><span>Español</span> · <a href="README.en.md">English</a></p>
 
 # Chispa Shield
 

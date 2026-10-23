@@ -4,7 +4,7 @@ import { analyzeCsvFile } from './csvFile.js'
 import { analyzePdfFile } from './pdfFile.js'
 import { analyzeTextFile } from './textFile.js'
 
-/** Analyzes bounded document bytes locally. Results and artifacts are never transmission approval. */
+/** Analiza localmente bytes de documentos dentro de límites. Los resultados y archivos nunca autorizan la transmisión. / Analyzes bounded document bytes locally. Results and artifacts are never transmission approval. */
 export async function analyzeFile(input: unknown, options: FileAnalysisOptions = {}): Promise<FileAnalysisResult> {
   if (options.format !== undefined && !['txt', 'csv', 'pdf'].includes(options.format)) return unknownFile(0)
   if (options.maximumBytes !== undefined && (!Number.isSafeInteger(options.maximumBytes) || options.maximumBytes <= 0)) {

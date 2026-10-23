@@ -2,7 +2,7 @@
   <img src="branding/chispa-shield-completo.svg" alt="Chispa Shield logo" width="280" />
 </p>
 
-<p align="center"><a href="README.md">Español</a> · <a href="README.en.md">English</a></p>
+<p align="center"><a href="README.md">Español</a> · <span>English</span></p>
 
 # Chispa Shield
 
@@ -83,30 +83,30 @@ The Lab demonstrates selected paths; it does not establish general coverage or v
 - **Optional modules:** OCR and experimental visual tools. Images remain blocked; these modules do not enable transmission.
 - **Integration:** applications using Shield must add their own output gates and validate again on the backend. An `analyzed` or `sanitized` result is not permission to send content.
 
-See the [architecture](docs/ARCHITECTURE.md), [API](docs/API.md), and [threat model](THREAT_MODEL.md) for details and assumptions.
+See the [architecture](docs/ARCHITECTURE.en.md), [API](docs/API.en.md), and [threat model](THREAT_MODEL.en.md) for details and assumptions.
 
 ## What we measured and what remains
 
 The Phase 8 evaluation used a 35-case synthetic diagnostic set written by engineers; it was not independently reviewed by people. On that set, exact-span name detection had 4 true positives and 5 false negatives (44.4% recall); health detection had 1 true positive and 3 false negatives (25% recall). Contextual checks missed both family-relation and both indirect-identifier cases. Policy allowed 4 of 8 cases labelled for blocking and 3 of 14 labelled for sanitization.
 
-These are results from one small set, not estimates of performance on real documents. We do not provide a single “effectiveness” score. The [benchmark report](benchmarks/PHASE8_REPORT.md) explains the method, counts, and limitations.
+These are results from one small set, not estimates of performance on real documents. We do not provide a single “effectiveness” score. The [benchmark report (Spanish)](benchmarks/PHASE8_REPORT.md) explains the method, counts, and limitations.
 
-Visual protection is also unvalidated: YuNet, MODNet, and HOG experiments do not establish face or head coverage in real photos. PDF support is narrow, and OCR uncertainty blocks. Chispa also has routes such as Portfolio and Corrector that are not comprehensively covered by Shield. The [threat model](THREAT_MODEL.md) also lists risks such as modified clients, browser extensions, and contextual re-identification.
+Visual protection is also unvalidated: YuNet, MODNet, and HOG experiments do not establish face or head coverage in real photos. PDF support is narrow, and OCR uncertainty blocks. Chispa also has routes such as Portfolio and Corrector that are not comprehensively covered by Shield. The [threat model](THREAT_MODEL.en.md) also lists risks such as modified clients, browser extensions, and contextual re-identification.
 
 ## Documentation
 
-- [API](docs/API.md) · [Architecture](docs/ARCHITECTURE.md) · [Threat model](THREAT_MODEL.md)
-- [Known limitations](LIMITATIONS.md) · [Phase 8 benchmarks](benchmarks/PHASE8_REPORT.md)
-- [Lab and captures](lab/README.md) · [Capture provenance](screenshots/README.md)
-- [License and asset inventory](LICENSES.md) · [License decision](docs/LICENSE_REVIEW.md)
-- [Credits](CREDITS.md) · [Trademarks](TRADEMARKS.md) · [Visual identity](branding/ASSETS.md)
-- [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+- [API](docs/API.en.md) · [Architecture](docs/ARCHITECTURE.en.md) · [Threat model](THREAT_MODEL.en.md)
+- [Known limitations](LIMITATIONS.en.md) · [Phase 8 benchmarks](benchmarks/PHASE8_REPORT.md)
+- [Lab and captures (Spanish)](lab/README.md) · [Capture provenance (Spanish)](screenshots/README.md)
+- [License and asset inventory (Spanish)](LICENSES.md) · [License decision (Spanish)](docs/LICENSE_REVIEW.md)
+- [Credits (Spanish)](CREDITS.md) · [Trademarks (Spanish)](TRADEMARKS.md) · [Visual identity (Spanish)](branding/ASSETS.md)
+- [Contributing](CONTRIBUTING.en.md) · [Security](SECURITY.en.md)
 - [README en español](README.md)
 
 ## Team and names
 
 **Chispa — Rodrigo Rodríguez, Belén Viana y Felicia Millán.** Rodrigo was primarily responsible for programming; Belén and Felicia contributed to ideation, research, execution, and development. This is project credit, not a statement of legal ownership.
 
-Ta! Soluciones Digitales is the commercial name under which we develop projects ([tahecho.uy](https://tahecho.uy)); we do not present it as the legal owner of the code on that basis alone. The information available to us does not record an assignment of rights to that trade name. See the [rights review](docs/ATTRIBUTION_REVIEW.md) for the current ownership and licensing status.
+Ta! Soluciones Digitales is the commercial name under which we develop projects ([tahecho.uy](https://tahecho.uy)); we do not present it as the legal owner of the code on that basis alone. The information available to us does not record an assignment of rights to that trade name. See the [rights review (Spanish)](docs/ATTRIBUTION_REVIEW.md) for the current ownership and licensing status.
 
 Chispa Shield remains a private repository. The team selected Apache License 2.0, but formalization is pending; `LICENSE-APACHE-2.0.proposed` is a draft and `package.json` remains `private: true` and `UNLICENSED`. The code license does not grant rights to the Chispa or Chispa Shield names or logos. See the [trademark policy](TRADEMARKS.md) and [license review](docs/LICENSE_REVIEW.md).
