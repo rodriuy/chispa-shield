@@ -23,7 +23,7 @@ npm run benchmark:node
 npm run verify:clean-install
 ```
 
-The local Lab checks require the Playwright Chromium browser and stage local PDF/OCR assets from the pinned dependencies. Run `npm run lab:test` to verify its flows and network guard. The private monorepository integration suite is not included in this standalone checkout. If an environment cannot run a check, state that explicitly; do not report it as passing.
+The local Lab checks require Playwright Chromium and stage local PDF/OCR assets from pinned dependencies. Run `npm run lab:test` to check its flows and network guard. Chispa application integration tests are not part of this package. If an environment cannot run a check, state that explicitly; do not report it as passing.
 
 ## Language and code identifiers
 
