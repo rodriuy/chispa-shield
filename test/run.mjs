@@ -33,6 +33,11 @@ const ci = await analyzeText('La cédula es 1.234.567-2.')
 assert.equal(ci.transmittable, false)
 assert.equal(ci.detections.filter((d) => d.category === 'uruguay_id').length, 1)
 const ciSpan = ci.detections.find((d) => d.category === 'uruguay_id')
+const labSchoolPdfText = 'INFORME ESCOLAR FICTICIO  Muestra local de Chispa Shield Lab  Unidad: Historia · Material de demostración  Identificador de prueba: CI 1234567-2  Documento sintético; no pertenece a ninguna institución real.'
+const labSchoolPdfAnalysis = await analyzeText(labSchoolPdfText)
+assert.deepEqual(labSchoolPdfAnalysis.detections.map((detection) => detection.category), ['uruguay_id'])
+assert.equal(labSchoolPdfAnalysis.detections.some((detection) => detection.category === 'student_record'), false)
+assert.equal(labSchoolPdfAnalysis.risk?.action, 'sanitize')
 assert.equal('La cédula es 1.234.567-2.'.slice(ciSpan.start, ciSpan.end), '1.234.567-2')
 const wrongCi = await analyzeText('La cédula es 1.234.567-8.')
 assert.equal(wrongCi.detections.some((d) => d.category === 'uruguay_id'), false)
@@ -239,6 +244,11 @@ assert.equal(localityReference.detections.some((detection) => detection.category
 assert.equal(normalEducation.transmittable, false)
 const teacher = await analyzeText('La docente Laura Gómez comparte una lectura.')
 assert.equal(teacher.detections.some((d) => d.category === 'person_name' && d.subject === 'teacher'), true)
+for (const text of [
+  'La estudiante Ana Proyecto presentó su cuaderno.',
+  'La docente Laura Editorial preparó la clase.',
+  'La estudiante INFORME presentó el trabajo.'
+]) assert.equal((await analyzeText(text)).detections.some((detection) => detection.category === 'person_name'), true)
 const teacherAliasText = 'La docente Laura Gómez comparte una lectura. Laura prepara la actividad.'
 const teacherAliasResult = await analyzeText(teacherAliasText)
 const teacherAliasMap = createMemoryPseudonymMap()

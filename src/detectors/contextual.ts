@@ -23,6 +23,8 @@ const placeCue = /\b(?:ciudad|departamento|r[ií]o|barrio|localidad|capital|pa[i
 const historyCue = /\b(?:historia|literatura|cuento|novela|poema|biograf[ií]a|personaje hist[oó]rico|planificaci[oó]n)\b/iu
 const nonNameOpeners = new Set(['el', 'la', 'los', 'las', 'un', 'una', 'hoy', 'ayer', 'mañana', 'después', 'luego', 'entonces', 'cuando', 'para', 'en', 'contexto', 'listado', 'actividad', 'diagnóstico', 'diagnostico'])
 const personArtifact = /(?<![\p{L}\p{N}_])(?:carpeta|cuaderno|informe|ficha|registro|plan|solicitud|reuni[oó]n|dibujo|equipo|control|devoluci[oó]n|evaluaci[oó]n|bolet[ií]n|acta|rúbrica|r[uú]brica|alergia|tratamiento|mensaje|material)(?:\s+(?:individual|solicitado|escrita))?\s+(?:de|para|con|por)\s*$/iu
+const nonPersonNameTerms = new Set(['lab', 'laboratorio', 'instituto', 'universidad', 'fundación', 'editorial', 'proyecto', 'empresa'])
+const documentHeadingTerms = /\b(?:informe|escolar|fictici[oa]|unidad|material|documento|identificador|muestra|demostraci[oó]n)\b/iu
 const gradeContextCue = /(?<![\p{L}\p{N}_])(?:bolet[ií]n|calificaci[oó]n|asistencia|promedio|puntaje|nota|resultado|planilla|desempe[nñ]o|evaluaci[oó]n|control|acta|prueba|r[uú]brica|registro|devoluci[oó]n|promoci[oó]n|ciencias?|matem[aá]tica|lengua|lectura|escritura|idioma)(?![\p{L}\p{N}_])/iu
 const gradeContextValue = /(?<![\p{L}\p{N}_])(?:\d{1,3}(?:[,.]\d{1,2})?(?:\s*(?:\/|sobre)\s*\d{1,3})?%?|insuficiente|pendiente|(?:inicial|bajo|medio|avanzado)|nivel (?:inicial|bajo|medio|avanzado))(?![\p{L}\p{N}_])/iu
 
@@ -93,6 +95,10 @@ function isInstitutionName(text: string, start: number): boolean {
   return /(?<![\p{L}\p{N}_])(?:escuela|liceo|colegio|instituto|centro educativo|anexo|barrio|paraje|pueblo|ciudad|localidad|departamento|sale de|viene de|desde)\s+$/iu.test(before)
 }
 
+function isDocumentHeading(name: string): boolean {
+  return name === name.toLocaleUpperCase('es-UY') && documentHeadingTerms.test(name)
+}
+
 function contextualSubject(text: string, range: Span, _school: boolean): Subject {
   const before = text.slice(Math.max(0, range.start - 35), range.start)
   if (/\b(?:docente|maestra?|profesor(?:a)?|profe)\b/iu.test(before)) return 'teacher'
@@ -118,6 +124,7 @@ export function detectContextual(input: string, _purpose: 'education' | 'general
     if (!explicit && isInstitutionName(text, start)) return
     const normalizedName = name.normalize('NFKC').toLocaleLowerCase('es-UY')
     if (/^(?:estudiante|docente|maestra?|profesor(?:a)?|profe|alumn[oa])$/u.test(normalizedName)) return
+    if (!explicit && (normalizedName.split(/\s+/u).some((token) => nonPersonNameTerms.has(token)) || isDocumentHeading(name))) return
     if (!explicit && isTopicName(text, start, end, normalizedName)) return
     if (!explicit && !hasNameContext(text, { start, end })) return
     const confidence = explicit ? 0.84 : 0.68
@@ -241,7 +248,7 @@ export function detectContextual(input: string, _purpose: 'education' | 'general
   const gradeSignals = /(?<![\p{L}\p{N}_])(?:obtuvo|alcanz[oó]|logr[oó]|se sac[oó]|le fue|calificaci[oó]n|asistencia|nota|promedio|puntaje|resultado|registra|registr[oó]|aciertos|nivel|promoci[oó]n|aprob[oó]|reprob[oó]|exoner[oó]|desempe[nñ]o|devoluci[oó]n|seguimiento|registro|ficha de avance|evaluaci[oó]n|prueba|r[uú]brica|acta|bolet[ií]n|asigna|figura)(?![\p{L}\p{N}_])/giu
   const gradeOutcome = /\b(?:(?:tiene|qued[oó]|sac[oó])\s+(?:(?:un|con|en)\s+)?|le pusieron\s+|le qued[oó]\s+(?:un\s+)?)\d{1,2}(?:[,.]\d{1,2})?(?:\s*(?:\/|sobre)\s*\d{1,3})?\b/iu
   const academicSubject = /\b(?:ciencias?|matem[aá]tica|lengua|lectura|escritura|idioma|comprensi[oó]n|prueba|control|evaluaci[oó]n|materia|asignatura|promedio|bolet[ií]n|calificaci[oó]n|recuperaci[oó]n|informe de avance|nota)\b/iu
-  const gradeValue = /\b(?:\d{1,2}(?:[,.]\d{1,2})?(?:\s*(?:\/|sobre)\s*\d{1,3})?%?|insuficiente|aprobado|aprobada|bajo|básico|básica|en proceso|inicial|avanzado|pendiente)\b/iu
+  const gradeValue = /(?<![\p{L}\p{N}_/-])(?:\d{1,2}(?:[,.]\d{1,2})?(?:\s*(?:\/|sobre)\s*\d{1,3})?%?|insuficiente|aprobado|aprobada|bajo|básico|básica|en proceso|inicial|avanzado|pendiente)(?![\p{L}\p{N}_/-])/iu
   const gradeHeader = /\b(?:bolet[ií]n|acta|evaluaci[oó]n individual|registro de estudiantes?|planilla de calificaciones|ficha de avance|r[uú]brica individual|devoluci[oó]n)\b/iu
   for (const clauseSpan of clauses(text)) {
     const clauseStart = clauseSpan.start
