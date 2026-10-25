@@ -6,6 +6,12 @@ Esta lista registra condiciones del candidato; no autoriza hacer público el rep
 
 La revisión editorial parte de `origin/main` en `3aa04d6ddd42aa743b27ca3361316e334a3d1446`. La ejecución de GitHub Actions `40000667724` para ese commit figura como exitosa. Esa CI comprueba los pasos definidos en el workflow; no mide eficacia de detección, no valida privacidad con datos reales y no autoriza transmisiones.
 
+## Control de secretos para los próximos cambios
+
+La CI ahora incluye un escaneo de secretos sobre los **archivos versionados del commit** mediante Gitleaks 8.30.1, ejecutado desde una imagen de contenedor fijada por digest y con salida redactada. Hay que verificar el resultado de la CI del PR antes de dar ese control por ejecutado correctamente. Este escaneo no cubre automáticamente credenciales ya expuestas en todo el historial ni demuestra ausencia absoluta de secretos. Antes del lanzamiento, revisar por separado el historial público que se conservará y volver a comprobar el árbol final.
+
+Los acuerdos a recabar antes de cambiar la licencia o la visibilidad están resumidos en [Acuerdos necesarios para publicar](ACUERDOS_Y_LANZAMIENTO.md). Ese documento no reemplaza las confirmaciones escritas.
+
 ## Pendiente antes de una publicación pública
 
 - [ ] Confirmar por escrito quién posee o controla los derechos sobre cada contribución incluida y quién tiene autoridad para autorizar su distribución. El crédito «Chispa — Rodrigo Rodríguez, Belén Viana y Felicia Millán» reconoce al equipo, pero no es un aviso de copyright. Ta! Soluciones Digitales es el nombre comercial bajo el que se desarrollan proyectos; la información disponible no registra una cesión a ese nombre comercial. Revisar cualquier contrato, acuerdo o contribución concreta que identifique otros titulares.
