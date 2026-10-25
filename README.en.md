@@ -8,9 +8,7 @@
 
 ### What information do we share when we use AI?
 
-In October 2026, we took part in **EduIA Conf**, organized by Ceibal. We went to talk about the possibilities of AI in education, but came back thinking about its risks too.
-
-In several conversations, one concern came up: what happens to the information we share when we use AI?
+In October 2026, we began exploring a question about the use of artificial intelligence in education: **what happens to the information we share when we use AI?** We wanted to understand how to better protect data that may appear in school materials.
 
 In school work, documents used to prepare a lesson can include students' names, national ID numbers, or grades. We wondered whether we could detect some of that information before an application sent it to another service. Privacy should not depend only on each person remembering to inspect every file; the tools also need safeguards.
 
@@ -18,7 +16,7 @@ We are Chispa Shield's three creators: Rodrigo Rodríguez, Belén Viana, and Fel
 
 That question led us to research and try ideas. In [How We Built It](HOW_WE_BUILT_IT.md), we describe what worked, what we learned, and what we have not been able to solve.
 
-*Note: Chispa Shield is an independent initiative by the Chispa team. Our participation in EduIA Conf does not imply Ceibal's endorsement or validation.*
+*Note: Chispa Shield is an independent initiative by the Chispa team. Ceibal did not develop or validate the project.*
 
 Chispa Shield is an experimental TypeScript engine that analyzes content locally and, in some cases, creates a modified copy or blocks processing. We want to share what we have learned while being clear about the problems we have not solved yet.
 
