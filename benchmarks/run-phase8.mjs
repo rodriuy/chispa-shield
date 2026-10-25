@@ -15,6 +15,7 @@ assert.equal(fixture.datasetId, 'phase8-synthetic-diagnostic-v1')
 const entityCategories = new Set(['uruguay_id', 'phone', 'email', 'birth_date', 'configured_id', 'address', 'person_name'])
 const expectedCategories = [...new Set(fixture.cases.flatMap((item) => item.entities.map((entity) => entity.category)))].sort()
 const entityCounts = Object.fromEntries(expectedCategories.map((category) => [category, { tp: 0, fp: 0, fn: 0 }]))
+const overlapEntityCounts = Object.fromEntries(expectedCategories.map((category) => [category, { tp: 0, fp: 0, fn: 0 }]))
 const contextualCategories = new Set(['person_name', 'student_record', 'health', 'family_relation', 'indirect_identifier'])
 const contextualCounts = Object.fromEntries([...contextualCategories].map((category) => [category, { tp: 0, fp: 0, fn: 0 }]))
 const actionMatrix = {}
@@ -29,6 +30,7 @@ for (const item of fixture.cases) {
   const result = await analyzeText(item.text, { context: { purpose: 'education' }, identifiers: item.identifiers })
   assert.equal(result.transmittable, false)
   const consumed = new Set()
+  const overlapConsumed = new Set()
   const expectedContextSet = new Set([...item.contextCategories, ...item.entities.map((entity) => entity.category).filter((category) => contextualCategories.has(category))])
   for (const category of contextualCategories) {
     const detected = result.detections.some((detection) => detection.category === category)
@@ -46,10 +48,27 @@ for (const item of fixture.cases) {
       entityCounts[expected.category].tp += 1
       consumed.add(result.detections.indexOf(matches[0]))
     } else entityCounts[expected.category].fn += 1
+
+    const overlapping = result.detections
+      .map((detection, index) => ({ detection, index }))
+      .filter(({ detection, index }) => !overlapConsumed.has(index) && detection.category === expected.category)
+      .map(({ detection, index }) => {
+        const intersection = Math.max(0, Math.min(end, detection.end) - Math.max(start, detection.start))
+        const union = Math.max(end, detection.end) - Math.min(start, detection.start)
+        return { index, iou: union > 0 ? intersection / union : 0 }
+      })
+      .filter(({ iou }) => iou > 0)
+      .sort((a, b) => b.iou - a.iou)
+    if (overlapping.length > 0) {
+      overlapEntityCounts[expected.category].tp += 1
+      overlapConsumed.add(overlapping[0].index)
+    } else overlapEntityCounts[expected.category].fn += 1
   }
   result.detections.forEach((actual, index) => {
     const category = entityCounts[actual.category]
     if (entityCategories.has(actual.category) && category && !consumed.has(index)) category.fp += 1
+    const overlapCategory = overlapEntityCounts[actual.category]
+    if (entityCategories.has(actual.category) && overlapCategory && !overlapConsumed.has(index)) overlapCategory.fp += 1
   })
   const action = result.risk?.action ?? 'block'
   actionMatrix[item.expectedAction] ??= {}
@@ -73,8 +92,12 @@ for (const item of fixture.cases) {
 const metricsFor = (counts) => Object.fromEntries(Object.entries(counts).map(([category, value]) => {
   const precision = value.tp + value.fp === 0 ? null : value.tp / (value.tp + value.fp)
   const recall = value.tp + value.fn === 0 ? null : value.tp / (value.tp + value.fn)
-  return [category, { ...value, precision, recall, f1: precision === null || recall === null || precision + recall === 0 ? null : 2 * precision * recall / (precision + recall) }]
+  const f1Denominator = 2 * value.tp + value.fp + value.fn
+  const f1 = f1Denominator === 0 ? null : 2 * value.tp / f1Denominator
+  return [category, { ...value, precision, recall, f1 }]
 }))
+const prefixedUruguayIdReferences = fixture.cases.flatMap((item) => item.entities)
+  .filter((entity) => entity.category === 'uruguay_id' && /^(?:CI|Documento):\s*/u.test(entity.text)).length
 
 function memorySample() {
   const memory = process.memoryUsage()
@@ -158,7 +181,7 @@ const result = {
     priorReservedEvaluationReused: false, labelsHumanReviewed: false },
   runtime: { shieldVersion: '0.1.0', node: process.version, platform: platform(), release: release(), arch: process.arch,
     cpu: cpus()[0]?.model ?? 'unknown', cpuCount: cpus().length, totalMemoryBytes: totalmem(), browser: 'not applicable to Node timings' },
-  metrics: { exactSpanEntities: metricsFor(entityCounts), contextualCategoryPresence: metricsFor(contextualCounts),
+  metrics: { exactSpanEntities: metricsFor(entityCounts), overlappingSpanEntities: metricsFor(overlapEntityCounts), contextualCategoryPresence: metricsFor(contextualCounts),
     privacyContextConfusion,
     subjectLabelAccuracyOnLabeledCases: { correct: contextsCorrect, total: contextsTotal, accuracy: contextsTotal ? contextsCorrect / contextsTotal : null },
     decisionConfusion: actionMatrix, cases: caseResults },
@@ -172,24 +195,31 @@ const result = {
   limitations: ['Synthetic, engineering-authored labels; no independent human review.', 'Exact span match; contextual correctness is not inferred from detector output.', 'No mobile hardware, WebKit, or browser heap measurement in this Node benchmark.', 'Metrics do not establish real-world recall or transmission approval.']
 }
 
-const outputJson = resolve(root, 'results/phase8-node.json')
+const outputJson = resolve(root, 'results/phase8-node-current.json')
 await mkdir(dirname(outputJson), { recursive: true })
 await writeFile(outputJson, `${JSON.stringify(result, null, 2)}\n`)
 const summary = []
-summary.push('# Fase 8 — Benchmark sintético de diagnóstico', '', `Generado: ${result.generatedAt}`, '',
+summary.push('# Fase 8 — Repetición actual del diagnóstico sintético', '', `Generado: ${result.generatedAt}`, '',
   `Dataset: ${fixture.datasetId} (${fixture.cases.length} casos, SHA-256 ${result.dataset.sha256}). Etiquetas escritas para este benchmark por ingeniería; no hubo revisión humana independiente.`, '',
   '## Detección exacta de entidades', '', '| Categoría | TP | FP | FN | Precisión | Recall | F1 |', '|---|---:|---:|---:|---:|---:|---:|')
 for (const [category, metric] of Object.entries(result.metrics.exactSpanEntities)) summary.push(`| ${category} | ${metric.tp} | ${metric.fp} | ${metric.fn} | ${format(metric.precision)} | ${format(metric.recall)} | ${format(metric.f1)} |`)
+summary.push('', '## Detección de spans con cualquier solapamiento', '', 'Una detección se empareja una sola vez con la referencia de su categoría si comparten al menos un carácter. Esta medida no equivale a una coincidencia exacta y puede ocultar diferencias importantes en los límites. F1 se calcula como 2×TP / (2×TP+FP+FN); se muestra N/A solo cuando el denominador es cero.', '', '| Categoría | TP | FP | FN | Precisión | Recall | F1 |', '|---|---:|---:|---:|---:|---:|---:|')
+for (const [category, metric] of Object.entries(result.metrics.overlappingSpanEntities)) summary.push(`| ${category} | ${metric.tp} | ${metric.fp} | ${metric.fn} | ${format(metric.precision)} | ${format(metric.recall)} | ${format(metric.f1)} |`)
+if (prefixedUruguayIdReferences > 0 && result.metrics.exactSpanEntities.uruguay_id?.tp === 0 && result.metrics.overlappingSpanEntities.uruguay_id?.tp > 0) {
+  summary.push('', `La fixture etiqueta ${prefixedUruguayIdReferences} referencias de cédula incluyendo el prefijo “CI:” o “Documento:”. El detector delimita solo el identificador; por eso la coincidencia exacta no empareja esos spans, aunque el conteo por solapamiento sí lo haga. Esto señala un desacuerdo en los límites de la referencia, no que el número haya pasado inadvertido.`, '')
+}
 summary.push('', '## Presencia de categorías contextuales por caso', '', '| Categoría | TP | FP | FN | Precisión | Recall | F1 |', '|---|---:|---:|---:|---:|---:|---:|')
 for (const [category, metric] of Object.entries(result.metrics.contextualCategoryPresence)) summary.push(`| ${category} | ${metric.tp} | ${metric.fp} | ${metric.fn} | ${format(metric.precision)} | ${format(metric.recall)} | ${format(metric.f1)} |`)
 const missedCases = caseResults.filter((item) => item.missedEntities.length || item.missedContextCategories.length)
-summary.push('', 'Falsos negativos por fixture (solo identificador del caso y categoría):', '')
+summary.push('', 'Spans sin coincidencia exacta por fixture (solo ID y categoría; puede incluir diferencias en los límites anotados):', '')
 for (const item of missedCases) summary.push(`- ${item.id}: ${[...new Set([...item.missedEntities, ...item.missedContextCategories])].join(', ')}`)
 const falsePositiveCases = caseResults.filter((item) => item.falsePositiveEntities.length)
-summary.push('', 'Falsos positivos de entidades por fixture (solo identificador y categoría):', '')
+summary.push('', 'Detecciones sin span de referencia exacto por fixture (solo ID y categoría; no equivale necesariamente a contenido extra detectado):', '')
 for (const item of falsePositiveCases) summary.push(`- ${item.id}: ${[...new Set(item.falsePositiveEntities)].join(', ')}`)
 summary.push('', '## Decisión de política', '', '| Acción esperada | Acción observada | Casos |', '|---|---|---:|')
 for (const [expected, observations] of Object.entries(actionMatrix)) for (const [observed, count] of Object.entries(observations)) summary.push(`| ${expected} | ${observed} | ${count} |`)
+const warnAllowed = actionMatrix.warn?.allow ?? 0
+if (warnAllowed > 0) summary.push('', `${warnAllowed} casos etiquetados para una acción \`warn\` recibieron \`allow\`. La política predeterminada no asigna \`warn\`; esa acción requiere una regla personalizada y no está configurada para las categorías con acción mínima de bloqueo o sanitización. Este resultado documenta una diferencia entre la etiqueta del fixture y la política predeterminada, no una alerta que el motor haya emitido.`, '')
 summary.push('', `Presencia del sujeto esperado entre las detecciones de casos etiquetados: ${contextsCorrect}/${contextsTotal} (${format(result.metrics.subjectLabelAccuracyOnLabeledCases.accuracy)}). Esto no es exactitud multicategoría: solo comprueba si aparece al menos una detección con el sujeto esperado.`, '',
   'Asignación de contexto de privacidad en las detecciones emitidas (cada fila es el contexto sintético esperado; las columnas son valores por detección, no clasificación del documento):', '',
   '| Contexto sintético | fictional | real | ambiguous | sin detección |', '|---|---:|---:|---:|---:|')
@@ -200,17 +230,18 @@ summary.push('', `La política permitió ${missedBlocks.length} de ${caseResults
   '## Documentos', '', `- TXT: ${txtResult.status}; el testigo de correo desapareció del resultado: ${result.documents.txt.witnessAbsentAfterOutput}; conserva salto de línea: ${result.documents.txt.structuralNewlinesPreserved}.`,
   `- CSV de boletín: ${csvRecord.status} (${csvRecord.error?.code ?? 'sin código'}); no genera archivo para compartir.`,
   `- CSV malformado: ${malformed.status} (${malformed.error?.code}).`, `- TXT sobre el límite: ${oversized.status} (${oversized.error?.code}).`,
-  '- Los estados completos por fixture CSV y las latencias están en `phase8-node.json`.', '', '## Rendimiento', '', '| Operación | n | p50 ms | p95 ms | máximo ms |', '|---|---:|---:|---:|---:|')
-for (const timing of timings) if (timing.repeats) summary.push(`| ${timing.name} | ${timing.repeats} | ${timing.p50Ms.toFixed(3)} | ${timing.p95Ms.toFixed(3)} | ${timing.maxMs.toFixed(3)} |`)
-summary.push('', `Importación fría del módulo + primer análisis (sin contar arranque del proceso): ${timings[0].elapsedMs.toFixed(3)} ms. Entorno: ${process.version}, ${platform()} ${process.arch}, ${cpus()[0]?.model ?? 'CPU desconocida'} (${cpus().length} CPU lógicas).`,
-  'RSS/heap son muestras del proceso antes/después, no pico por operación. No se ejecutó en celular físico.', '',
+  '- Los estados completos por fixture CSV y las latencias están en `phase8-node-current.json`.', '', '## Rendimiento', '', '| Operación | n | p50 ms | p95 ms | máximo ms |', '|---|---:|---:|---:|---:|')
+for (const timing of timings) if (timing.repeats) summary.push(`| ${timing.name} | ${timing.repeats} | ${decimal(timing.p50Ms, 3)} | ${decimal(timing.p95Ms, 3)} | ${decimal(timing.maxMs, 3)} |`)
+summary.push('', `Importación fría del módulo + primer análisis (sin contar arranque del proceso): ${decimal(timings[0].elapsedMs, 3)} ms. Entorno: ${process.version}, ${platform()} ${process.arch}, ${cpus()[0]?.model ?? 'CPU desconocida'} (${cpus().length} CPU lógicas).`,
+  'RSS/heap son muestras del proceso antes/después, no pico por operación. Las latencias corresponden a esta ejecución y pueden variar con la carga; no son una comparación controlada ni una medición móvil.', '',
   '## Alcance y advertencias', '', '- Esto es un diagnóstico nuevo y reproducible, pero no una evaluación humana independiente ni una certificación de cobertura.',
   '- Detección de spans, contexto y decisión de política se informan por separado. Coincidencia de entidad requiere categoría y límites exactos.',
   '- TXT/CSV aquí son fixtures sintéticos directos del paquete. PDF se reporta aparte desde los harnesses locales de navegador; los bloqueos por política/incertidumbre no son fallos técnicos.',
   '- `transmittable` sigue siendo `false`; estos resultados no autorizan transmisiones ni cambian `validated: false`.', '',
-  'Reproducir: `npm run benchmark:phase8`. JSON: [phase8-node.json](./results/phase8-node.json).', '')
-await writeFile(resolve(root, 'PHASE8_REPORT.md'), summary.join('\n'))
-process.stdout.write(`${JSON.stringify({ outputJson, report: resolve(root, 'PHASE8_REPORT.md'), dataset: result.dataset, entities: result.metrics.exactSpanEntities,
+  'Esta repetición mide el código actual con los mismos 35 casos. Reproducir: `npm run benchmark:node`. JSON: [phase8-node-current.json](./results/phase8-node-current.json).', '')
+await writeFile(resolve(root, 'PHASE8_CURRENT_REPORT.md'), summary.join('\n'))
+process.stdout.write(`${JSON.stringify({ outputJson, report: resolve(root, 'PHASE8_CURRENT_REPORT.md'), dataset: result.dataset, entities: result.metrics.exactSpanEntities,
   contextual: result.metrics.contextualCategoryPresence, decisionConfusion: actionMatrix, timings: timings.map(({ name, repeats, p50Ms, p95Ms, maxMs, elapsedMs }) => ({ name, repeats, p50Ms, p95Ms, maxMs, elapsedMs })), csvRecord: { status: csvRecord.status, errorCode: csvRecord.error?.code }, malformed: malformed.error?.code }, null, 2)}\n`)
 
-function format(value) { return value === null ? 'N/A' : `${(value * 100).toFixed(1)}%` }
+function format(value) { return value === null ? 'N/A' : `${decimal(value * 100, 1)} %` }
+function decimal(value, digits) { return value.toFixed(digits).replace('.', ',') }
