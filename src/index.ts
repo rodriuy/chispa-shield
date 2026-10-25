@@ -20,13 +20,19 @@ const patternedCategories: Detection['category'][] = ['uruguay_id', 'phone', 'em
 
 export async function analyzeText(text: string, options: AnalysisOptions = {}): Promise<AnalysisResult> {
   if (typeof text !== 'string') return failed('INVALID_INPUT', 'Input must be text.', false)
+  if (options === null || typeof options !== 'object' || Array.isArray(options)) return failed('INVALID_INPUT', 'Invalid analysis options.', true)
   if (text.length > MAX_TEXT_LENGTH) return failed('INVALID_INPUT', `Text exceeds the ${MAX_TEXT_LENGTH} character limit.`, true)
   if (options.timeoutMs !== undefined && (!Number.isFinite(options.timeoutMs) || options.timeoutMs <= 0)) {
     return failed('INVALID_INPUT', 'timeoutMs must be positive.', true)
   }
 
   const policy = options.policy ?? createPolicy()
-  const requiredCategories = policy.contextualRequired ?? []
+  if (!policy || typeof policy !== 'object' || !policy.rules || typeof policy.rules !== 'object' ||
+      (policy.contextualRequired !== undefined && !Array.isArray(policy.contextualRequired))) {
+    return failed('INVALID_INPUT', 'Invalid analysis policy.', true)
+  }
+  // La lista obligatoria no se puede reducir pasando una política construida a mano.
+  const requiredCategories = [...new Set([...(createPolicy().contextualRequired ?? []), ...(policy.contextualRequired ?? [])])]
   if (options.contextual === false && requiredCategories.length > 0) {
     return {
       ...failed('CONTEXTUAL_UNAVAILABLE', 'Required contextual analysis is unavailable.', true),
