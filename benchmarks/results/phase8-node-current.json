@@ -1,0 +1,1090 @@
+{
+  "schemaVersion": 1,
+  "benchmark": "Chispa Shield Phase 8 synthetic diagnostic",
+  "generatedAt": "2026-10-25T22:42:49.419Z",
+  "dataset": {
+    "id": "phase8-synthetic-diagnostic-v1",
+    "version": 1,
+    "cases": 35,
+    "sha256": "66ad916927e650537547c52950b6f6e75c065b40da854e75482c280ac35f6554",
+    "provenance": "Hand-authored synthetic strings and expected labels for this benchmark; no real Chispa data. Labels were authored by the engineering agent, not independently reviewed by a human.",
+    "priorReservedEvaluationReused": false,
+    "labelsHumanReviewed": false
+  },
+  "runtime": {
+    "shieldVersion": "0.1.0",
+    "node": "v22.22.2",
+    "platform": "linux",
+    "release": "7.0.0-31-generic",
+    "arch": "x64",
+    "cpu": "Intel(R) Celeron(R) N4020 CPU @ 1.10GHz",
+    "cpuCount": 2,
+    "totalMemoryBytes": 3915915264,
+    "browser": "not applicable to Node timings"
+  },
+  "metrics": {
+    "exactSpanEntities": {
+      "address": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "birth_date": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "configured_id": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "email": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "health": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.75,
+        "f1": 0.8571428571428571
+      },
+      "person_name": {
+        "tp": 9,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9,
+        "recall": 1,
+        "f1": 0.9473684210526315
+      },
+      "phone": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "uruguay_id": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      }
+    },
+    "overlappingSpanEntities": {
+      "address": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "birth_date": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "configured_id": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "email": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "health": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "person_name": {
+        "tp": 9,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9,
+        "recall": 1,
+        "f1": 0.9473684210526315
+      },
+      "phone": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "uruguay_id": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      }
+    },
+    "contextualCategoryPresence": {
+      "person_name": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "student_record": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "health": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "family_relation": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "indirect_identifier": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      }
+    },
+    "privacyContextConfusion": {
+      "fictional": {
+        "fictional": 3,
+        "real": 0,
+        "ambiguous": 26,
+        "no_detection": 9
+      },
+      "real": {
+        "fictional": 0,
+        "real": 0,
+        "ambiguous": 2,
+        "no_detection": 0
+      },
+      "ambiguous": {
+        "fictional": 0,
+        "real": 0,
+        "ambiguous": 2,
+        "no_detection": 4
+      }
+    },
+    "subjectLabelAccuracyOnLabeledCases": {
+      "correct": 10,
+      "total": 22,
+      "accuracy": 0.45454545454545453
+    },
+    "decisionConfusion": {
+      "sanitize": {
+        "sanitize": 14
+      },
+      "block": {
+        "block": 8
+      },
+      "allow": {
+        "allow": 13
+      }
+    },
+    "cases": [
+      {
+        "id": "id-01",
+        "expectedEntities": 1,
+        "detectedEntities": 1,
+        "detectionStatus": "analyzed",
+        "observedAction": "sanitize",
+        "expectedAction": "sanitize",
+        "expectedContext": {
+          "subject": "student",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [
+          "uruguay_id"
+        ],
+        "missedEntities": [
+          "uruguay_id"
+        ],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "unknown"
+        ]
+      },
+      {
+        "id": "id-02",
+        "expectedEntities": 1,
+        "detectedEntities": 1,
+        "detectionStatus": "analyzed",
+        "observedAction": "sanitize",
+        "expectedAction": "sanitize",
+        "expectedContext": {
+          "subject": "third_party",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [
+          "uruguay_id"
+        ],
+        "missedEntities": [
+          "uruguay_id"
+        ],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "unknown"
+        ]
+      },
+      {
+        "id": "phone-01",
+        "expectedEntities": 1,
+        "detectedEntities": 1,
+        "detectionStatus": "analyzed",
+        "observedAction": "sanitize",
+        "expectedAction": "sanitize",
+        "expectedContext": {
+          "subject": "family",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "unknown"
+        ]
+      },
+      {
+        "id": "phone-02",
+        "expectedEntities": 1,
+        "detectedEntities": 1,
+        "detectionStatus": "analyzed",
+        "observedAction": "sanitize",
+        "expectedAction": "sanitize",
+        "expectedContext": {
+          "subject": "unknown",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "unknown"
+        ]
+      },
+      {
+        "id": "email-01",
+        "expectedEntities": 1,
+        "detectedEntities": 1,
+        "detectionStatus": "analyzed",
+        "observedAction": "sanitize",
+        "expectedAction": "sanitize",
+        "expectedContext": {
+          "subject": "student",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "unknown"
+        ]
+      },
+      {
+        "id": "email-02",
+        "expectedEntities": 1,
+        "detectedEntities": 1,
+        "detectionStatus": "analyzed",
+        "observedAction": "sanitize",
+        "expectedAction": "sanitize",
+        "expectedContext": {
+          "subject": "family",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "unknown"
+        ]
+      },
+      {
+        "id": "date-01",
+        "expectedEntities": 1,
+        "detectedEntities": 1,
+        "detectionStatus": "analyzed",
+        "observedAction": "sanitize",
+        "expectedAction": "sanitize",
+        "expectedContext": {
+          "subject": "student",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "unknown"
+        ]
+      },
+      {
+        "id": "configured-id-01",
+        "expectedEntities": 1,
+        "detectedEntities": 1,
+        "detectionStatus": "analyzed",
+        "observedAction": "sanitize",
+        "expectedAction": "sanitize",
+        "expectedContext": {
+          "subject": "student",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "unknown"
+        ]
+      },
+      {
+        "id": "address-01",
+        "expectedEntities": 1,
+        "detectedEntities": 1,
+        "detectionStatus": "analyzed",
+        "observedAction": "sanitize",
+        "expectedAction": "sanitize",
+        "expectedContext": {
+          "subject": "family",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "unknown"
+        ]
+      },
+      {
+        "id": "name-01",
+        "expectedEntities": 1,
+        "detectedEntities": 1,
+        "detectionStatus": "analyzed",
+        "observedAction": "sanitize",
+        "expectedAction": "sanitize",
+        "expectedContext": {
+          "subject": "student",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "student"
+        ]
+      },
+      {
+        "id": "name-02",
+        "expectedEntities": 1,
+        "detectedEntities": 1,
+        "detectionStatus": "analyzed",
+        "observedAction": "sanitize",
+        "expectedAction": "sanitize",
+        "expectedContext": {
+          "subject": "teacher",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "teacher"
+        ]
+      },
+      {
+        "id": "name-03",
+        "expectedEntities": 1,
+        "detectedEntities": 2,
+        "detectionStatus": "analyzed",
+        "observedAction": "sanitize",
+        "expectedAction": "sanitize",
+        "expectedContext": {
+          "subject": "unknown",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [
+          "person_name"
+        ],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "unknown"
+        ]
+      },
+      {
+        "id": "health-01",
+        "expectedEntities": 2,
+        "detectedEntities": 2,
+        "detectionStatus": "blocked",
+        "observedAction": "block",
+        "expectedAction": "block",
+        "expectedContext": {
+          "subject": "student",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "unknown"
+        ]
+      },
+      {
+        "id": "health-02",
+        "expectedEntities": 2,
+        "detectedEntities": 2,
+        "detectionStatus": "blocked",
+        "observedAction": "block",
+        "expectedAction": "block",
+        "expectedContext": {
+          "subject": "student",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "student"
+        ]
+      },
+      {
+        "id": "health-03",
+        "expectedEntities": 1,
+        "detectedEntities": 2,
+        "detectionStatus": "blocked",
+        "observedAction": "block",
+        "expectedAction": "block",
+        "expectedContext": {
+          "subject": "unknown",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [
+          "health"
+        ],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "unknown"
+        ]
+      },
+      {
+        "id": "grades-01",
+        "expectedEntities": 1,
+        "detectedEntities": 2,
+        "detectionStatus": "blocked",
+        "observedAction": "block",
+        "expectedAction": "block",
+        "expectedContext": {
+          "subject": "student",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "student",
+          "unknown"
+        ]
+      },
+      {
+        "id": "grades-02",
+        "expectedEntities": 1,
+        "detectedEntities": 2,
+        "detectionStatus": "blocked",
+        "observedAction": "block",
+        "expectedAction": "block",
+        "expectedContext": {
+          "subject": "student",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "student",
+          "unknown"
+        ]
+      },
+      {
+        "id": "grades-real-context-01",
+        "expectedEntities": 1,
+        "detectedEntities": 2,
+        "detectionStatus": "blocked",
+        "observedAction": "block",
+        "expectedAction": "block",
+        "expectedContext": {
+          "subject": "student",
+          "privacyContext": "real"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "student"
+        ]
+      },
+      {
+        "id": "family-01",
+        "expectedEntities": 1,
+        "detectedEntities": 3,
+        "detectionStatus": "analyzed",
+        "observedAction": "sanitize",
+        "expectedAction": "sanitize",
+        "expectedContext": {
+          "subject": "family",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "family",
+          "unknown"
+        ]
+      },
+      {
+        "id": "family-02",
+        "expectedEntities": 1,
+        "detectedEntities": 3,
+        "detectionStatus": "analyzed",
+        "observedAction": "sanitize",
+        "expectedAction": "sanitize",
+        "expectedContext": {
+          "subject": "family",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "family",
+          "unknown"
+        ]
+      },
+      {
+        "id": "indirect-01",
+        "expectedEntities": 0,
+        "detectedEntities": 1,
+        "detectionStatus": "blocked",
+        "observedAction": "block",
+        "expectedAction": "block",
+        "expectedContext": {
+          "subject": "student",
+          "privacyContext": "ambiguous"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "student"
+        ]
+      },
+      {
+        "id": "indirect-02",
+        "expectedEntities": 0,
+        "detectedEntities": 1,
+        "detectionStatus": "blocked",
+        "observedAction": "block",
+        "expectedAction": "block",
+        "expectedContext": {
+          "subject": "student",
+          "privacyContext": "ambiguous"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": [
+          "student"
+        ]
+      },
+      {
+        "id": "context-01",
+        "expectedEntities": 0,
+        "detectedEntities": 0,
+        "detectionStatus": "analyzed",
+        "observedAction": "allow",
+        "expectedAction": "allow",
+        "expectedContext": {
+          "subject": "historical",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": []
+      },
+      {
+        "id": "context-02",
+        "expectedEntities": 0,
+        "detectedEntities": 0,
+        "detectionStatus": "analyzed",
+        "observedAction": "allow",
+        "expectedAction": "allow",
+        "expectedContext": {
+          "subject": "unknown",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": []
+      },
+      {
+        "id": "context-03",
+        "expectedEntities": 0,
+        "detectedEntities": 0,
+        "detectionStatus": "analyzed",
+        "observedAction": "allow",
+        "expectedAction": "allow",
+        "expectedContext": {
+          "subject": "student",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": []
+      },
+      {
+        "id": "negative-01",
+        "expectedEntities": 0,
+        "detectedEntities": 0,
+        "detectionStatus": "analyzed",
+        "observedAction": "allow",
+        "expectedAction": "allow",
+        "expectedContext": {
+          "subject": "historical",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": []
+      },
+      {
+        "id": "negative-02",
+        "expectedEntities": 0,
+        "detectedEntities": 0,
+        "detectionStatus": "analyzed",
+        "observedAction": "allow",
+        "expectedAction": "allow",
+        "expectedContext": {
+          "subject": "unknown",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": []
+      },
+      {
+        "id": "negative-03",
+        "expectedEntities": 0,
+        "detectedEntities": 0,
+        "detectionStatus": "analyzed",
+        "observedAction": "allow",
+        "expectedAction": "allow",
+        "expectedContext": {
+          "subject": "unknown",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": []
+      },
+      {
+        "id": "negative-04",
+        "expectedEntities": 0,
+        "detectedEntities": 0,
+        "detectionStatus": "analyzed",
+        "observedAction": "allow",
+        "expectedAction": "allow",
+        "expectedContext": {
+          "subject": "unknown",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": []
+      },
+      {
+        "id": "negative-05",
+        "expectedEntities": 0,
+        "detectedEntities": 0,
+        "detectionStatus": "analyzed",
+        "observedAction": "allow",
+        "expectedAction": "allow",
+        "expectedContext": {
+          "subject": "unknown",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": []
+      },
+      {
+        "id": "negative-06",
+        "expectedEntities": 0,
+        "detectedEntities": 0,
+        "detectionStatus": "analyzed",
+        "observedAction": "allow",
+        "expectedAction": "allow",
+        "expectedContext": {
+          "subject": "unknown",
+          "privacyContext": "fictional"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": []
+      },
+      {
+        "id": "incomplete-01",
+        "expectedEntities": 0,
+        "detectedEntities": 0,
+        "detectionStatus": "analyzed",
+        "observedAction": "allow",
+        "expectedAction": "allow",
+        "expectedContext": {
+          "subject": "unknown",
+          "privacyContext": "ambiguous"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": []
+      },
+      {
+        "id": "incomplete-02",
+        "expectedEntities": 0,
+        "detectedEntities": 0,
+        "detectionStatus": "analyzed",
+        "observedAction": "allow",
+        "expectedAction": "allow",
+        "expectedContext": {
+          "subject": "unknown",
+          "privacyContext": "ambiguous"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": []
+      },
+      {
+        "id": "ambiguous-01",
+        "expectedEntities": 0,
+        "detectedEntities": 0,
+        "detectionStatus": "analyzed",
+        "observedAction": "allow",
+        "expectedAction": "allow",
+        "expectedContext": {
+          "subject": "unknown",
+          "privacyContext": "ambiguous"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": []
+      },
+      {
+        "id": "ambiguous-02",
+        "expectedEntities": 0,
+        "detectedEntities": 0,
+        "detectionStatus": "analyzed",
+        "observedAction": "allow",
+        "expectedAction": "allow",
+        "expectedContext": {
+          "subject": "unknown",
+          "privacyContext": "ambiguous"
+        },
+        "falsePositiveEntities": [],
+        "missedEntities": [],
+        "missedContextCategories": [],
+        "observedSubjects": []
+      }
+    ]
+  },
+  "documents": {
+    "txt": {
+      "status": "sanitized",
+      "detections": 1,
+      "sanitized": true,
+      "witnessAbsentAfterOutput": true,
+      "structuralNewlinesPreserved": true,
+      "transmittable": false
+    },
+    "csv": [
+      {
+        "fixture": "csv-ordinary-20-rows",
+        "inputBytes": 759,
+        "inputRows": 21,
+        "status": "analyzed",
+        "errorCode": null,
+        "detections": 0,
+        "outputAvailable": true,
+        "outputBytes": 759,
+        "witnessAbsent": true,
+        "rowCountPreserved": true,
+        "transmittable": false
+      },
+      {
+        "fixture": "csv-sensitive-name-20-rows",
+        "inputBytes": 829,
+        "inputRows": 21,
+        "status": "sanitized",
+        "errorCode": null,
+        "detections": 2,
+        "outputAvailable": true,
+        "outputBytes": 852,
+        "witnessAbsent": true,
+        "rowCountPreserved": true,
+        "transmittable": false
+      },
+      {
+        "fixture": "csv-school-record-block",
+        "inputBytes": 51,
+        "inputRows": 3,
+        "status": "blocked",
+        "errorCode": "POLICY_BLOCK",
+        "detections": 1,
+        "outputAvailable": false,
+        "outputBytes": null,
+        "witnessAbsent": null,
+        "rowCountPreserved": null,
+        "transmittable": false
+      },
+      {
+        "fixture": "csv-empty-cells",
+        "inputBytes": 43,
+        "inputRows": 3,
+        "status": "sanitized",
+        "errorCode": null,
+        "detections": 2,
+        "outputAvailable": true,
+        "outputBytes": 46,
+        "witnessAbsent": true,
+        "rowCountPreserved": true,
+        "transmittable": false
+      }
+    ],
+    "invalidCsv": {
+      "status": "failed",
+      "errorCode": "CSV_INVALID"
+    },
+    "oversizedText": {
+      "status": "blocked",
+      "errorCode": "FILE_TOO_LARGE"
+    }
+  },
+  "performance": {
+    "methodology": "Cold module import plus first analysis is measured in a fresh Node subprocess (process startup excluded). Warm series use 5 warmups, 30 timed repeats, monotonic performance.now. Memory is process-level before/after snapshots, not per-operation peak.",
+    "timings": [
+      {
+        "name": "cold-module-import-plus-first-analysis",
+        "elapsedMs": 134.382065,
+        "includesProcessStartup": false,
+        "status": "analyzed"
+      },
+      {
+        "name": "analyzeText-100-chars",
+        "repeats": 30,
+        "warmup": 5,
+        "p50Ms": 0.924494999999979,
+        "p95Ms": 4.032355999999936,
+        "maxMs": 4.352219999999988,
+        "minMs": 0.7039499999999634,
+        "sampleRssBeforeBytes": 61034496,
+        "sampleRssAfterBytes": 61493248,
+        "sampleHeapBeforeBytes": 6846520,
+        "sampleHeapAfterBytes": 7414672
+      },
+      {
+        "name": "analyzeText-2000-chars",
+        "repeats": 30,
+        "warmup": 5,
+        "p50Ms": 7.827779000000078,
+        "p95Ms": 17.511842,
+        "maxMs": 18.149020999999948,
+        "minMs": 5.447488000000021,
+        "sampleRssBeforeBytes": 61435904,
+        "sampleRssAfterBytes": 65843200,
+        "sampleHeapBeforeBytes": 7753480,
+        "sampleHeapAfterBytes": 7313016
+      },
+      {
+        "name": "analyzeText-10000-chars",
+        "repeats": 30,
+        "warmup": 5,
+        "p50Ms": 33.94851400000016,
+        "p95Ms": 65.85200799999984,
+        "maxMs": 70.167418,
+        "minMs": 29.923225999999886,
+        "sampleRssBeforeBytes": 74756096,
+        "sampleRssAfterBytes": 95514624,
+        "sampleHeapBeforeBytes": 12934280,
+        "sampleHeapAfterBytes": 22461992
+      },
+      {
+        "name": "analyzeText-20000-chars",
+        "repeats": 30,
+        "warmup": 5,
+        "p50Ms": 89.40826500000003,
+        "p95Ms": 130.3998019999999,
+        "maxMs": 139.2453889999997,
+        "minMs": 71.70559299999968,
+        "sampleRssBeforeBytes": 109731840,
+        "sampleRssAfterBytes": 131543040,
+        "sampleHeapBeforeBytes": 26235704,
+        "sampleHeapAfterBytes": 41031584
+      },
+      {
+        "name": "analyzeFile-txt",
+        "repeats": 30,
+        "warmup": 5,
+        "p50Ms": 1.2160240000002887,
+        "p95Ms": 2.12346400000024,
+        "maxMs": 6.147404000000279,
+        "minMs": 1.100590000000011,
+        "sampleRssBeforeBytes": 131690496,
+        "sampleRssAfterBytes": 130879488,
+        "sampleHeapBeforeBytes": 43507456,
+        "sampleHeapAfterBytes": 42483968
+      },
+      {
+        "name": "analyzeFile-csv-ordinary-20-rows-759-bytes",
+        "repeats": 30,
+        "warmup": 5,
+        "p50Ms": 18.02641399999993,
+        "p95Ms": 26.527302999999847,
+        "maxMs": 32.60435299999972,
+        "minMs": 15.271075999999994,
+        "sampleRssBeforeBytes": 125505536,
+        "sampleRssAfterBytes": 127127552,
+        "sampleHeapBeforeBytes": 7799184,
+        "sampleHeapAfterBytes": 8981248,
+        "observedStatus": "analyzed",
+        "errorCode": null,
+        "detections": 0,
+        "outputBytes": 759,
+        "transmittable": false
+      },
+      {
+        "name": "analyzeFile-csv-sensitive-name-20-rows-829-bytes",
+        "repeats": 30,
+        "warmup": 5,
+        "p50Ms": 27.09707900000103,
+        "p95Ms": 71.61969899999986,
+        "maxMs": 85.5764509999999,
+        "minMs": 22.998201000000336,
+        "sampleRssBeforeBytes": 126701568,
+        "sampleRssAfterBytes": 132001792,
+        "sampleHeapBeforeBytes": 13527952,
+        "sampleHeapAfterBytes": 19430712,
+        "observedStatus": "sanitized",
+        "errorCode": null,
+        "detections": 2,
+        "outputBytes": 852,
+        "transmittable": false
+      },
+      {
+        "name": "analyzeFile-csv-school-record-block-51-bytes",
+        "repeats": 30,
+        "warmup": 5,
+        "p50Ms": 0.03939200000058918,
+        "p95Ms": 0.0631310000007943,
+        "maxMs": 0.15848100000039267,
+        "minMs": 0.038778000000093016,
+        "sampleRssBeforeBytes": 132001792,
+        "sampleRssAfterBytes": 132001792,
+        "sampleHeapBeforeBytes": 19486240,
+        "sampleHeapAfterBytes": 19726064,
+        "observedStatus": "blocked",
+        "errorCode": "POLICY_BLOCK",
+        "detections": 1,
+        "outputBytes": null,
+        "transmittable": false
+      },
+      {
+        "name": "analyzeFile-csv-empty-cells-43-bytes",
+        "repeats": 30,
+        "warmup": 5,
+        "p50Ms": 1.7850619999990158,
+        "p95Ms": 2.744061999999758,
+        "maxMs": 5.232097999998587,
+        "minMs": 1.5721959999991668,
+        "sampleRssBeforeBytes": 132001792,
+        "sampleRssAfterBytes": 132395008,
+        "sampleHeapBeforeBytes": 23115008,
+        "sampleHeapAfterBytes": 23564464,
+        "observedStatus": "sanitized",
+        "errorCode": null,
+        "detections": 2,
+        "outputBytes": 46,
+        "transmittable": false
+      }
+    ],
+    "processMemoryAtEnd": {
+      "rssBytes": 133398528,
+      "heapUsedBytes": 16597312
+    },
+    "note": "RSS/heap snapshots do not isolate allocations attributable to a single analysis."
+  },
+  "limitations": [
+    "Synthetic, engineering-authored labels; no independent human review.",
+    "Exact span match; contextual correctness is not inferred from detector output.",
+    "No mobile hardware, WebKit, or browser heap measurement in this Node benchmark.",
+    "Metrics do not establish real-world recall or transmission approval."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "runtime": "Prueba local de Chromium; las solicitudes externas se interceptaron y no se observaron",
+  "unexpectedRequests": 0,
+  "unexpectedWebSockets": 0,
+  "localRequests": 79,
+  "pageErrors": 0,
+  "safePdf": {
+    "status": "analyzed",
+    "outputBytes": 10826,
+    "inputBytes": 1000,
+    "performance": {
+      "repeats": 5,
+      "p50Ms": 3780.800000011921,
+      "p95Ms": 5474.5,
+      "maxMs": 5474.5,
+      "memoryBefore": {
+        "usedJSHeapSize": 12700000,
+        "totalJSHeapSize": 17100000
+      },
+      "memoryAfter": {
+        "usedJSHeapSize": 12700000,
+        "totalJSHeapSize": 17100000
+      }
+    }
+  },
+  "sensitivePdf": {
+    "status": "sanitized",
+    "error": null,
+    "categories": [
+      "uruguay_id"
+    ]
+  },
+  "shiftedOcrGeometry": {
+    "status": "sanitized-harness",
+    "mappedBox": {
+      "x": 72,
+      "y": 24,
+      "width": 382.18600000000004,
+      "height": 54
+    },
+    "pixelVerification": {
+      "passed": true
+    },
+    "isolatedHarness": true
+  },
+  "higherConfidenceThreshold": {
+    "status": "blocked",
+    "error": "PDF_OCR_UNCERTAIN"
+  },
+  "identifierPdf": {
+    "status": "sanitized",
+    "error": null
+  },
+  "health": {
+    "status": "blocked",
+    "error": "POLICY_BLOCK"
+  },
+  "visualContent": {
+    "status": "blocked",
+    "error": "PDF_VISUAL_CONTENT_UNSUPPORTED"
+  },
+  "attachment": {
+    "status": "blocked",
+    "error": "PDF_VISUAL_CONTENT_UNSUPPORTED"
+  },
+  "encrypted": {
+    "status": "blocked",
+    "error": "PDF_ENCRYPTED"
+  },
+  "encryptedWithoutUserPassword": {
+    "status": "blocked",
+    "error": "PDF_ENCRYPTED"
+  },
+  "damaged": {
+    "status": "blocked",
+    "error": "PDF_INVALID"
+  },
+  "independentChecker": "qpdf --check y búsqueda QDF de testigos/metadatos pasaron"
+}
