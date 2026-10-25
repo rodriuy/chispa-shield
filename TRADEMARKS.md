@@ -1,19 +1,15 @@
-# Nombres y marcas
+# Nombres, marcas y recursos gráficos
 
-Este documento registra el tratamiento que el equipo propone para los nombres y las marcas. Es independiente de la licencia del software. **Los permisos que siguen son propuestas y no constituyen autorizaciones de marca vigentes hasta que la persona titular correspondiente confirme que tiene autoridad y las apruebe.**
+Chispa Shield es un proyecto creado por **Rodrigo Rodríguez, Belén Viana y Felicia Millán**. Los tres autorizan la distribución del **software y la documentación originales** bajo la [Apache License 2.0](LICENSE). Esta licencia permite estudiar, usar, modificar y redistribuir el software conforme a sus condiciones.
 
-## Chispa
+## Marcas y nombres
 
-La política que propone el equipo es que el nombre, el logo, la identidad y las demás marcas de Chispa no quedan licenciados por Apache-2.0, y que terceros no pueden usarlos como marca propia. Las referencias informativas al origen de Chispa Shield no deben sugerir que Chispa respalda un producto modificado. Esta declaración no concede ni revoca derechos de una persona titular cuya identidad aún no se haya confirmado.
+La licencia del código **no concede permisos de marca** sobre los nombres, logotipos o identidades visuales «Chispa» y «Chispa Shield». Mencionar el nombre real de la biblioteca y atribuir su procedencia está permitido en el sentido descriptivo; las versiones modificadas deben identificarse como tales y no pueden hacerse pasar por versiones oficiales ni sugerir respaldo del equipo.
 
-## Chispa Shield
+Esta reserva de derechos de marca no limita las libertades otorgadas por Apache 2.0 sobre el código.
 
-Si la persona titular correspondiente lo aprueba, el equipo propone permitir que desarrolladores usen el nombre «Chispa Shield» para identificar y mencionar esta biblioteca, y para reconocer su origen con la atribución del proyecto. Ese permiso propuesto es para identificación y atribución: no implica que las versiones modificadas sean oficiales, estén respaldadas o sean mantenidas por el equipo de Chispa. Las versiones modificadas deberían indicar sus cambios y no presentarse como versiones oficiales de Chispa Shield.
+## Recursos incluidos
 
-El logo y la identidad visual elegidos para Chispa Shield son recursos separados del proyecto. La licencia del software no concede permiso para usarlos. El permiso para usar los recursos del proyecto tampoco implica una reivindicación de derechos exclusivos sobre una obra creada con generación asistida por IA y reconstrucción vectorial.
+Los logos, materiales visuales de identidad y fotografías o ilustraciones conservan sus derechos aplicables y **no están automáticamente sublicenciados como marcas ni como recursos gráficos reutilizables** por la licencia del software. Su procedencia y alcance están descritos en [branding/ASSETS.md](branding/ASSETS.md), [lab/public/ASSETS.md](lab/public/ASSETS.md) y [screenshots/README.md](screenshots/README.md). Los materiales de terceros siguen sujetos a las licencias identificadas en [LICENSES.md](LICENSES.md).
 
-Esta política no agrega restricciones a los derechos que concede la licencia del software. Una vez autorizada, Apache-2.0 rige el software. Si alguien considera que un uso propuesto entra en conflicto con derechos de Chispa o del proyecto Chispa Shield, puede contactar al equipo responsable mediante el canal privado de reportes indicado para asuntos de seguridad, o usar las conversaciones habituales del repositorio para otros temas.
-
-## Estado de la autorización
-
-El equipo eligió esta política, pero todavía no se documentaron la identidad ni la aprobación de quien tiene autoridad sobre las marcas Chispa y Chispa Shield. Hasta confirmarlo, este texto expresa la intención del proyecto; no demuestra titularidad ni constituye una autorización de una persona titular no verificada.
+No se presume que exista una marca registrada ni que una obra generada con asistencia de IA conceda derechos exclusivos sobre cualquier elemento visual. Para propuestas de uso oficial de los logos o una identidad derivada, contactar al equipo a través de los canales públicos del repositorio, sin subir datos sensibles.
