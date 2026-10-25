@@ -1,6 +1,6 @@
 # Capturas de Chispa Shield Lab
 
-Las capturas del Lab son PNG tomados con Playwright y ejemplos sintéticos; muestran la interfaz en funcionamiento, no maquetas. `classroom-ai-generated.png` es la imagen ilustrativa usada por el Lab y no es una captura. Los recursos usan la identidad vectorial elegida para Chispa Shield y documentada en [`branding/ASSETS.md`](../branding/ASSETS.md); no incluyen un logo copiado de Chispa. Los permisos sobre las marcas Chispa y Chispa Shield siguen pendientes de confirmación por parte de quienes tengan los derechos.
+Las capturas del Lab son PNG tomados con Playwright y ejemplos sintéticos; muestran la interfaz en funcionamiento, no maquetas. `classroom-ai-generated.png` es una imagen ilustrativa generada con IA, no una captura. El equipo confirma que no representa personas reales. El Lab la usa solo como entrada local y Shield bloquea la imagen sin producir una copia protegida. Los recursos de marca y su procedencia están descritos en [`branding/ASSETS.md`](../branding/ASSETS.md). La licencia del código no concede derechos sobre las marcas ni una licencia general de reutilización de los logos.
 
 ## Capturas
 
@@ -20,6 +20,4 @@ Las capturas se tomaron el 2026-10-22 en Chromium, en el host local de desarroll
 
 La captura del PDF solo demuestra que este archivo sintético produjo un candidato visualmente legible y que no se encontró su identificador sintético en la salida QDF inspeccionada. No demuestra que el detector cubra todo el contenido ni que procese de forma segura cualquier PDF. Las capturas de texto y CSV también muestran ejemplos concretos; no implican que se detecten todos los datos sensibles.
 
-No reutilices estas imágenes como prueba de precisión general, cumplimiento, anonimización completa o autorización para transmitir. Los derechos para redistribuir el logo y las capturas del proyecto deben confirmarse antes de una publicación pública.
-
-La escena de aula mostrada en `photo-blocked.png` está generada con IA y el equipo confirma que no representa personas reales. Se usa solo como ejemplo visual; Shield la bloquea y no crea una versión sanitizada.
+Estas capturas documentan ejecuciones concretas. No prueban precisión general, cumplimiento, anonimización completa ni autorización para transmitir. La escena del aula es sintética y el bloqueo visible no demuestra que Shield detecte o proteja rostros.

@@ -8,21 +8,15 @@ Chispa Shield is an experimental package. `validated: false` remains in effect, 
 
 No private security-reporting email is designated. Do not put personal data, credentials, or confidential exploit details in public issues.
 
-## Private reporting and maintainer assignment
+## Private reporting
 
-GitHub Private Vulnerability Reporting should be enabled **immediately after making the repository public**. A repository administrator should:
+Once GitHub Private Vulnerability Reporting is enabled, use **Security → Advisories → Report a vulnerability**. Do not post details of an undisclosed vulnerability in a public issue. The repository remains private until the team authorizes publication.
 
-1. The team confirmed **Rodrigo Rodríguez**, GitHub user `rodriuy`, as the primary security maintainer and holder of the GitHub account hosting this repository.
-2. The team has not yet designated a backup maintainer. A backup should be designated when available; it is not a prerequisite imposed by GitHub to publish an experimental repository. When chosen, confirm their username. Then give both people only the access needed to receive and handle private reports.
-3. Open the repository **Settings → Security and quality → Advanced Security** and enable **Private vulnerability reporting**.
-4. Once a backup is designated, confirm that both maintainers receive security-alert notifications. GitHub sends these to repository administrators and security managers who watch all activity or subscribe to **Security alerts**, and who have notifications enabled. Have both maintainers set **Watch → Custom → Security alerts** (or All Activity) and enable the relevant account notification channel; then test delivery.
-5. Confirm that the repository's **Security → Advisories** page exposes **Report a vulnerability**. Before launch, verify that two maintainers can reliably receive reports. If that is not possible, do not announce the project until the team approves and documents another monitored private channel.
+The confirmed primary security contact is Rodrigo Rodríguez (`rodriuy`). The team has not designated a backup. There is no alternate reporting email or committed response time.
 
-GitHub instructions: [configure private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository). Public issues are not an appropriate channel for undisclosed security problems.
+The primary contact will triage reports privately, try to reproduce them with synthetic data, and coordinate a fix and disclosure with the reporter. The team does not request real student records, production credentials, or private Chispa content. If GitHub Private Vulnerability Reporting is unavailable for the public repository, the team must agree on and document another monitored private channel before announcing the project.
 
-The primary account `rodriuy` is confirmed. No backup maintainer has been designated. Do not invent an email address or account; agree on the backup with the team before public launch.
-
-Maintainers should acknowledge and triage reports privately, reproduce them only with synthetic fixtures or isolated local environments, coordinate a fix and disclosure with the reporter, and publish an advisory when appropriate. Do not request or accept real student records, production credentials, or private Chispa content. No response-time commitment is established. If GitHub Private Vulnerability Reporting cannot be enabled for the eventual repository, do not publish until the project approves and documents another monitored private channel here.
+Official instructions: [configure private vulnerability reporting on GitHub](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository).
 
 ## Scope
 
@@ -41,7 +35,3 @@ Reports must use synthetic data. Do not test against production Chispa, real acc
 The text/context baseline has measured false negatives, including names, health details, family relations, and indirect identifiers. The Phase 8 policy diagnostic allowed cases labeled for sanitization or blocking. Image protection is not validated and images remain blocked. PDF is experimental and blocks many structures, including scans and low-confidence or mismatched OCR. TXT/CSV/PDF candidate generation does not prove complete detection. A modified client can bypass local checks; an integrating backend must independently verify content before storage or provider calls.
 
 See [THREAT_MODEL.en.md](THREAT_MODEL.en.md), [LIMITATIONS.en.md](LIMITATIONS.en.md), and [Phase 8 report (Spanish)](benchmarks/PHASE8_REPORT.md).
-
-## Response
-
-Once a maintainer contact and private channel are confirmed, reports will be triaged, reproduced with synthetic fixtures, fixed with regression coverage where feasible, and documented. No response-time commitment is established yet.

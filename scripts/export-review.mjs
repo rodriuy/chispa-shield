@@ -8,18 +8,12 @@ import { fileURLToPath } from 'node:url'
 import { assertPngHasNoMetadata, assertReviewExportDestination, assertSafeExportText, assertSupportedScreenshotPath } from './export-safety.mjs'
 
 const packageRoot = resolve(fileURLToPath(new URL('..', import.meta.url)))
-const monorepoRoot = resolve(packageRoot, '../..')
 const outputArgument = process.argv.find((argument) => argument.startsWith('--output='))?.slice('--output='.length)
 const temporaryRoot = await realpath(tmpdir())
 const outputRoot = outputArgument ? resolve(outputArgument) : join(temporaryRoot, `chispa-shield-review-export-${randomUUID()}`)
 const gitleaksBinary = process.env.GITLEAKS_BIN ?? 'gitleaks'
 const excludedDirectories = new Set(['node_modules', 'dist', '.git', 'coverage', 'public/assets', 'lab/public/assets'])
 const excludedSubtrees = new Set(['test/fixtures/image-phase6'])
-const excludedFiles = new Set([
-  'test/image-pipeline.browser.mjs', 'test/image-pipeline.browser.html',
-  'test/yunet-runtime-comparison.browser.mjs', 'test/yunet-runtime-comparison.browser.html',
-  'test/prepare-yunet-comparison.py'
-])
 const includedRoots = [
   'src', 'test', 'docs', 'examples', 'benchmarks', 'lab', 'licenses', 'training/src', 'training/test', '.github/workflows', 'branding'
 ]
@@ -42,6 +36,7 @@ const includedTrainingFiles = new Set([
   'training/context-sprint/generated/development.jsonl',
   'training/context-sprint/generated/validation.jsonl',
   'training/context-sprint/results/baseline-comparison.json',
+  'training/context-sprint/results/development-current.json',
   'training/context-sprint/results/sealed-final-result.json',
   'training/context-sprint/results/validation-comparison.json',
 ])
@@ -65,7 +60,7 @@ async function collect(directory, prefix = '') {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const relativePath = prefix ? `${prefix}/${entry.name}` : entry.name
     if (entry.isFile()) assertSupportedScreenshotPath(relativePath)
-    if (excludedSubtrees.has(relativePath) || excludedFiles.has(relativePath)) continue
+    if (excludedSubtrees.has(relativePath)) continue
     if (excludedDirectories.has(relativePath) || excludedDirectories.has(entry.name)) continue
     if (entry.isDirectory()) result.push(...await collect(join(directory, entry.name), relativePath))
     else if (entry.isFile() && included(relativePath) && !forbiddenPath.test(relativePath) && !forbiddenExtension.test(relativePath)) result.push(relativePath)
@@ -106,9 +101,6 @@ try {
 
   const files = await collect(outputRoot)
   assert.deepEqual(files, paths, 'Export content changed while copying.')
-  const rootFiles = await readdir(outputRoot)
-  assert.equal(rootFiles.includes('LICENSE'), false, 'Do not invent or synthesize a project license.')
-
   for (const path of paths) {
     const bytes = await readFile(join(outputRoot, path))
     if (extname(path).toLocaleLowerCase('en') === '.png') assertPngHasNoMetadata(bytes, path)
@@ -127,7 +119,7 @@ try {
   const manifest = {
     exportType: 'private-review-snapshot',
     publicReleaseReady: false,
-    reason: 'This export is a private review snapshot, not a public distribution. Source licensing is Apache-2.0; repository visibility, branding permissions and production privacy validation must be checked separately before public release.',
+    reason: 'This is a private review export, not a public distribution. Apache-2.0 covers the original software; it does not grant trademark or general graphics reuse rights. The project is not validated for real personal data.',
     digestFormat: 'SHA-256 lowercase hex, displayed in 8-character groups separated by colons; remove colons to verify.',
     includedFiles: paths,
     fileSha256,
@@ -135,10 +127,6 @@ try {
     exclusions: ['private Chispa audit/progress documents', 'text test/challenge splits', 'visual training materials and experimental YuNet test harnesses', 'model weights', 'node_modules', 'generated build output']
   }
   await writeFile(join(outputRoot, 'REVIEW_ONLY.json'), `${JSON.stringify(manifest, null, 2)}\n`)
-
-  run('git', ['init', '-b', 'main'], { cwd: outputRoot })
-  run('git', ['add', '.'], { cwd: outputRoot })
-  run('git', ['-c', 'commit.gpgsign=false', '-c', 'user.name=Chispa Shield Review Snapshot', '-c', 'user.email=review-snapshot@invalid', 'commit', '-m', 'Create private review snapshot'], { cwd: outputRoot })
 
   const help = run(gitleaksBinary, ['--help'], { encoding: 'utf8' }).toString()
   const secretReportDirectory = await mkdtemp(join(temporaryRoot, 'chispa-shield-secret-report-'))
@@ -154,7 +142,7 @@ try {
     await rm(secretReportDirectory, { recursive: true, force: true })
   }
 
-  process.stdout.write(`${JSON.stringify({ output: outputRoot, files: paths.length, initializedHistory: true, secrets: 'none detected', license: 'pending; export explicitly marked review-only', publicReleaseReady: false }, null, 2)}\n`)
+  process.stdout.write(`${JSON.stringify({ output: outputRoot, files: paths.length, initializedHistory: false, secrets: 'none detected', license: 'Apache-2.0 for original software; marks and third-party assets excluded', publicReleaseReady: false }, null, 2)}\n`)
 } catch (error) {
   if (outputCreated) await rm(outputRoot, { recursive: true, force: true }).catch(() => {})
   process.stderr.write(`${error instanceof Error ? error.message : 'REVIEW_EXPORT_FAILED'}\n`)

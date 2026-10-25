@@ -23,7 +23,7 @@ npm run benchmark:node
 npm run verify:clean-install
 ```
 
-Las comprobaciones locales del Lab requieren Chromium de Playwright y preparan recursos locales de PDF/OCR a partir de dependencias fijadas. Ejecutá `npm run lab:test` para verificar sus flujos y el control de red. La suite de integración del monorepositorio privado no está incluida en esta copia independiente. Si el entorno no permite ejecutar una comprobación, decilo expresamente; no la informes como aprobada.
+Las comprobaciones locales del Lab requieren Chromium de Playwright y preparan recursos locales de PDF/OCR a partir de dependencias fijadas. Ejecutá `npm run lab:test` para revisar sus recorridos y el control de red. Las pruebas de integración de la aplicación Chispa no forman parte de este paquete. Si el entorno no permite ejecutar una comprobación, decilo expresamente; no la informes como aprobada.
 
 ## Idioma y nombres en el código
 

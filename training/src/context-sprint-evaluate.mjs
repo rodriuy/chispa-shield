@@ -19,6 +19,7 @@ const privateEvaluationRoot = process.env.CHISPA_SHIELD_PRIVATE_EVAL_DIR ?? reso
 const finalFile = process.env.CHISPA_SHIELD_FINAL_SET ?? resolve(privateEvaluationRoot, 'sealed-final.jsonl')
 const finalUsed = resolve(privateEvaluationRoot, '.final-evaluation-consumed')
 const expectedFinalHash = (await readFile(resolve(generated, 'sealed-final.sha256'), 'utf8')).trim().split(/\s+/u)[0]
+const baselineCommitSha = '2f101ed91f5f1192f7a590e699db4555ec028a1a'
 const runGit = promisify(execFile)
 let candidateCommit = null
 let finalPayload = null
@@ -245,7 +246,7 @@ if (phase === 'development') {
   if (baselineModulePath) {
     const baselineModule = await import(pathToFileURL(resolve(baselineModulePath)).href)
     assert.equal(typeof baselineModule.analyzeText, 'function', 'Baseline module must export analyzeText')
-    result.baselineCommit = (await runGit('git', ['rev-parse', 'chore/publication-readiness'], { cwd: root })).stdout.trim()
+    result.baselineCommit = (await runGit('git', ['rev-parse', baselineCommitSha], { cwd: root })).stdout.trim()
     const baselineDevelopment = await evaluateRows(development, async (row) => baselineModule.analyzeText(row.text), { runSanitizerApi: false })
     result.candidates.pr5DeterministicBaseline = await evaluateRows(validation, async (row) => baselineModule.analyzeText(row.text), { runSanitizerApi: false })
     await writeFile(resolve(resultsRoot, 'baseline-comparison.json'), `${JSON.stringify({ dataset: result.dataset, baselineCommit: result.baselineCommit, developmentSha256: createHash('sha256').update(await readFile(resolve(generated, 'development.jsonl'))).digest('hex'), validationSha256: createHash('sha256').update(await readFile(resolve(generated, 'validation.jsonl'))).digest('hex'), development: baselineDevelopment, validation: result.candidates.pr5DeterministicBaseline }, null, 2)}\n`)
@@ -289,7 +290,7 @@ if (phase === 'development') {
   }
   result.finalSplitLeakageAudit = { comparedAgainst: { train: rowsBySplit.get('train').length, development: rowsBySplit.get('development').length, validation: rowsBySplit.get('validation').length }, overlaps, passed: Object.values(overlaps).every((count) => count === 0), method: 'Exact normalized text, template skeleton after replacing annotated spans, repeated person-name spans and place names following common location terms; heuristic synthetic-data leakage audit.' }
   assert.equal(result.finalSplitLeakageAudit.passed, true, 'Reserved final data overlaps development families or entities; final metrics were not computed.')
-  result.baselineCommit = (await runGit('git', ['rev-parse', 'chore/publication-readiness'], { cwd: root })).stdout.trim()
+  result.baselineCommit = (await runGit('git', ['rev-parse', baselineCommitSha], { cwd: root })).stdout.trim()
   result.candidates.pr5DeterministicBaseline = await evaluateRows(rows, async (row) => baselineModule.analyzeText(row.text), { runSanitizerApi: false })
   result.candidates.deterministicCandidate = await evaluateRows(rows, async (row) => analyzeText(row.text))
   const scratchModel = makeScratchPredictor(rowsBySplit.get('train'), rowsBySplit.get('development'))
@@ -304,6 +305,6 @@ if (phase === 'development') {
 
 await mkdir(resultsRoot, { recursive: true })
 result.evaluationSplit = phase === 'development' ? 'validation' : 'sealed-final'
-const output = resolve(resultsRoot, phase === 'development' ? 'validation-comparison.json' : 'sealed-final-result.json')
+const output = resolve(resultsRoot, phase === 'development' ? 'development-current.json' : 'sealed-final-result.json')
 await writeFile(output, `${JSON.stringify(result, null, 2)}\n`)
 process.stdout.write(`${JSON.stringify({ phase, evaluationSplit: result.evaluationSplit, output, splitCounts: result.splitCounts, candidates: Object.fromEntries(Object.entries(result.candidates).map(([key, value]) => [key, { criticalBlockMisses: value.criticalBlockMisses, clearlyInnocuous: value.clearlyInnocuous, detectorPolicyRedaction: value.detectorPolicyRedaction, sanitizerApi: value.sanitizerApi }])) }, null, 2)}\n`)

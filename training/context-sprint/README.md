@@ -25,7 +25,7 @@ Desde la raíz del paquete:
 npm run benchmark:context-sprint
 ```
 
-El comando regenera entrenamiento, desarrollo y validación, compila el motor y guarda los resultados en `results/`. Para recalcular la comparación con PR #5, el evaluador acepta `--baseline-module=<ruta absoluta al dist/index.js compilado desde chore/publication-readiness>`.
+El comando regenera entrenamiento, desarrollo y validación, compila el motor y escribe una nueva ejecución en `results/development-current.json`. No sobrescribe los resultados archivados en `results/validation-comparison.json`. El baseline corresponde al commit `2f101ed91f5f1192f7a590e699db4555ec028a1a`, que está en la historia actual de `main`. Para comparar contra ese estado, el evaluador acepta `--baseline-module=<ruta absoluta al dist/index.js compilado desde ese commit>`; la comparación solo funciona si el objeto Git sigue disponible en la historia clonada. El candidato evaluado (`7f149ab`) se integró por squash en `main` como `9eca1ce`, por lo que el SHA original del candidato no forma parte de la historia actual.
 
 El benchmark mantiene separadas estas medidas:
 
@@ -39,7 +39,7 @@ El clasificador scratch no genera offsets. Por eso no se le atribuye precisión 
 
 ## Evaluación reservada
 
-La única ejecución reservada requiere un commit congelado y el módulo compilado del baseline de PR #5:
+La única ejecución reservada requería un commit congelado y el módulo compilado del baseline:
 
 ```sh
 node training/src/context-sprint-evaluate.mjs final \

@@ -2,9 +2,9 @@
 
 **Licencia elegida:** [Apache License, Version 2.0](../LICENSE), para el software original y la documentación original del proyecto.
 
-**Titulares de los derechos compartidos:** Rodrigo Rodríguez, Belén Viana y Felicia Millán, según confirmación de los tres creadores. El aviso está en [NOTICE](../NOTICE) y la atribución del equipo, en [CREDITS](../CREDITS.md). Publicar el código no significa que el detector sea seguro para datos reales.
+**Titulares del software original:** Rodrigo Rodríguez, Belén Viana y Felicia Millán confirmaron que comparten los derechos. El aviso está en [NOTICE](../NOTICE) y la atribución del equipo, en [CREDITS](../CREDITS.md). Publicar el código no significa que el detector sea seguro para datos reales.
 
-Apache 2.0 permite el uso, la modificación y la distribución del software conforme a la licencia. Incluye disposiciones sobre copyright y patentes. Los autores conservan sus derechos sobre los aportes originales; no se atribuye la titularidad a Ta! Soluciones Digitales únicamente por ser un nombre comercial.
+Apache 2.0 permite usar, modificar y redistribuir el software conforme a sus condiciones. Incluye disposiciones sobre copyright y patentes. Ta! Soluciones Digitales es el nombre comercial bajo el que trabaja el equipo; el aviso de copyright identifica a los tres creadores, no al nombre comercial.
 
 ## Qué no cubre esta licencia
 

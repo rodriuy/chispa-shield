@@ -14,11 +14,11 @@ En varias conversaciones apareció una preocupación: ¿qué pasa con la informa
 
 En las tareas escolares, los documentos que se usan para preparar una clase pueden incluir nombres, cédulas o calificaciones de estudiantes. Nos preguntamos si podíamos detectar parte de esa información antes de que una aplicación la enviara a otro servicio. La privacidad no debería depender solo de que cada persona recuerde revisar cada archivo: las herramientas también necesitan barreras.
 
-Somos tres creadores de Chispa Shield: Rodrigo Rodríguez, Belén Viana y Felicia Millán, estudiantes de Artigas, Uruguay. Rodrigo trabajó principalmente en la implementación en código; Belén y Felicia, en la ideación, la investigación, la ejecución y el desarrollo. Son responsabilidades distintas dentro del mismo proyecto.
+Somos tres creadores de Chispa Shield: Rodrigo Rodríguez, Belén Viana y Felicia Millán, estudiantes de 17 años de Artigas, Uruguay. Rodrigo trabajó principalmente en la implementación en código; Belén y Felicia, en la ideación, la investigación, la ejecución y el desarrollo. Son responsabilidades distintas dentro del mismo proyecto.
 
 A partir de esa pregunta empezamos a investigar y a probar ideas. Contamos el proceso, lo que nos funcionó y lo que todavía no pudimos resolver en [Cómo lo hicimos](COMO_LO_HICIMOS.md).
 
-*Aclaración: Chispa Shield es una iniciativa independiente del equipo de Chispa. Nuestra participación en EduIA Conf no implica respaldo ni validación de Ceibal.*
+*Chispa Shield es un proyecto del equipo de Chispa. Participar en EduIA Conf no implica respaldo ni validación de Ceibal.*
 
 Chispa Shield es un motor experimental en TypeScript que analiza contenido localmente y, en algunos casos, produce una copia modificada o bloquea el procesamiento. Queremos compartir lo que aprendimos y también dejar claros los problemas que todavía no resolvimos.
 
@@ -89,15 +89,11 @@ La [arquitectura](docs/ARCHITECTURE.md), la [API](docs/API.md) y el [modelo de a
 
 ## Lo que medimos y lo que falta
 
-**25 de octubre — nueva evaluación contextual.** En el mismo conjunto reservado de 110 textos sintéticos, el motor basado en el PR #5 cubrió **24 de 80 casos sensibles (30 %)** y el candidato del PR #6 cubrió **69 de 80 (86,25 %)**, según el criterio de detección y política del experimento. La mejora no elimina los errores: el candidato **no bloqueó 5 de 30 casos críticos**, y las relaciones familiares siguen siendo difíciles (4 de 10 reconocidas). Las etiquetas no tuvieron revisión humana independiente y estas cifras **no prueban protección de datos reales**. Guardamos el método, los resultados desfavorables, el costo en tiempo de ejecución y las versiones comparadas en **[Cómo fue mejorando Chispa Shield](docs/PROGRESO.md)**.
+El sprint contextual comparó dos versiones del motor con textos sintéticos reservados. La candidata cubrió más casos sensibles según el criterio de esa evaluación, pero dejó pasar ejemplos que debían bloquearse. Las etiquetas las generó el equipo y la evaluación no se puede repetir exactamente desde este repositorio. Los conteos y límites están en [resultados del sprint](training/context-sprint/RESULTS.md).
 
-El siguiente párrafo corresponde a un **experimento distinto y anterior**; sus porcentajes no son directamente comparables con el sprint del 25 de octubre.
+El informe histórico de Fase 8 registra omisiones de nombres, salud, relaciones familiares e identificadores indirectos, además de casos que la política permitió. El [informe histórico](benchmarks/PHASE8_REPORT.md) conserva esos resultados; una [repetición con el código actual](benchmarks/PHASE8_CURRENT_REPORT.md) usa los mismos 35 casos, no una evaluación independiente. Ambos conjuntos son sintéticos y no estiman resultados con documentos reales.
 
-La evaluación de Fase 8 usó un conjunto diagnóstico sintético de 35 casos preparado por el equipo para esa evaluación; no tuvo revisión humana independiente. En esa muestra, el detector exacto de nombres obtuvo 4 verdaderos positivos y 5 falsos negativos (recall 44,4 %); salud obtuvo 1 verdadero positivo y 3 falsos negativos (recall 25 %). Las comprobaciones contextuales omitieron las dos relaciones familiares y los dos identificadores indirectos. La política permitió 4 de 8 casos etiquetados para bloqueo y 3 de 14 etiquetados para sanitización.
-
-Son resultados de ese conjunto pequeño, no estimaciones de rendimiento en documentos reales. No construimos una cifra única de “efectividad”. El [informe de benchmarks](benchmarks/PHASE8_REPORT.md) explica el método, los conteos y sus límites.
-
-La protección visual tampoco está validada: las pruebas de YuNet, MODNet y HOG no establecen cobertura de caras o cabezas en fotos reales. El soporte PDF es estrecho y la incertidumbre de OCR bloquea. Además, la aplicación Chispa tiene rutas como Portafolio y Corrector que no están cubiertas integralmente por Shield. El [modelo de amenazas](THREAT_MODEL.md) enumera también riesgos como clientes manipulados, extensiones del navegador y reidentificación por contexto.
+Las pruebas visuales de YuNet, MODNet y HOG son antecedentes experimentales, pero sus imágenes, anotaciones y scripts no están en este repositorio, así que las cifras no se pueden reproducir desde este árbol. No demuestran cobertura de caras o cabezas. Las fotografías siguen bloqueadas, el soporte PDF es acotado y la incertidumbre de OCR bloquea. Rutas de Chispa como Portafolio y Corrector tampoco tienen cobertura integral de Shield. Ver [limitaciones](LIMITATIONS.md) y el [modelo de amenazas](THREAT_MODEL.md).
 
 ## Documentación
 
@@ -112,8 +108,6 @@ La protección visual tampoco está validada: las pruebas de YuNet, MODNet y HOG
 
 ## Equipo y atribución
 
-La atribución pública elegida es **Chispa — Rodrigo Rodríguez, Belén Viana y Felicia Millán.** El detalle de contribuciones y la diferencia entre crédito y titularidad legal están en [Créditos](CREDITS.md).
+La atribución pública elegida es **Chispa — Rodrigo Rodríguez, Belén Viana y Felicia Millán.** Los tres compartimos los derechos sobre el software original. Ta! Soluciones Digitales es el nombre comercial bajo el que desarrollamos proyectos. Más información en [Créditos](CREDITS.md).
 
-Ta! Soluciones Digitales es el nombre comercial bajo el que desarrollamos proyectos ([tahecho.uy](https://tahecho.uy)); no lo presentamos por ese solo hecho como titular jurídico del código. La información disponible no registra una cesión de derechos a ese nombre comercial. Los tres autores declararon compartir los derechos del software en igualdad de condiciones. Los detalles están en [atribución y derechos](docs/ATTRIBUTION_REVIEW.md).
-
-**Licencia:** el código y la documentación originales de Chispa Shield se distribuyen bajo [Apache License 2.0](LICENSE), con los derechos compartidos por Rodrigo Rodríguez, Belén Viana y Felicia Millán. La licencia del software no concede derechos sobre las marcas ni los logos: consultá [NOTICE](NOTICE), [marcas](TRADEMARKS.md) e [inventario de terceros](LICENSES.md). La publicación del código para estudiar y contribuir **no** significa que Shield esté listo para proteger datos personales reales. Sigue con `validated: false` y `transmittable: false`. El campo `private: true` evita publicar accidentalmente el paquete en npm; no controla la visibilidad de GitHub.
+**Licencia:** el software original está bajo [Apache License 2.0](LICENSE), con derechos compartidos por Rodrigo Rodríguez, Belén Viana y Felicia Millán. La licencia no concede derechos sobre las marcas ni los logos: consultá [NOTICE](NOTICE), [marcas](TRADEMARKS.md) e [inventario de terceros](LICENSES.md). El paquete sigue con `private: true` para evitar publicar accidentalmente en npm; eso no cambia la licencia ni la visibilidad del repositorio.
