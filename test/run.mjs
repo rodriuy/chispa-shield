@@ -62,6 +62,12 @@ const nameText = 'La estudiante Ana Pérez necesita una propuesta de lectura.'
 const nameResult = await analyzeText(nameText)
 const name = nameResult.detections.find((d) => d.category === 'person_name')
 assert.ok(name)
+const callerSuppliedOverlaps = await sanitize(nameText, [
+  { category: 'health', start: 0, end: 10 },
+  { category: 'uruguay_id', start: 5, end: 14 }
+], createPolicy(), { mode: 'marker' })
+assert.equal(callerSuppliedOverlaps.status, 'sanitized', 'sanitize must reanalyze instead of trusting or rejecting overlapping caller detections')
+assert.equal(callerSuppliedOverlaps.text?.includes('Ana Pérez'), false)
 const nameWithUnicodePrefix = '🙂 Hoy Aitana Rocha presentó su cuaderno.'
 const unicodeName = (await analyzeText(nameWithUnicodePrefix)).detections.find((detection) => detection.category === 'person_name')
 assert.ok(unicodeName)
@@ -153,6 +159,15 @@ const blocked = await sanitize(healthText, [healthDetection], forcedPolicy)
 assert.equal(blocked.status, 'blocked')
 assert.equal(blocked.transmittable, false)
 assert.equal(JSON.stringify(blocked).includes('texto sensible sintético'), false)
+const criticalWithoutCallerDetections = await sanitize(healthText, [], createPolicy())
+assert.equal(criticalWithoutCallerDetections.status, 'blocked', 'sanitize must reanalyze critical content even when the caller supplies no detections')
+assert.equal(criticalWithoutCallerDetections.transmittable, false)
+const weakRule = createPolicy({ rules: { person_name: { action: 'warn' } } })
+const mediumTeacherName = { category: 'person_name', start: 0, end: 4, confidence: 0.7, severity: 'medium', source: 'heuristic', subject: 'teacher', reasons: [] }
+assert.equal(evaluateRisk([mediumTeacherName], {}, weakRule).action, 'warn')
+assert.equal(evaluateRisk([mediumTeacherName], { userConfirmedFictional: true }, weakRule).action, 'allow')
+const criticalId = { category: 'uruguay_id', start: 0, end: 1, confidence: 1, severity: 'critical', source: 'pattern', subject: 'unknown', reasons: [] }
+assert.equal(evaluateRisk([criticalId], { userConfirmedFictional: true }, weakRule).action, 'sanitize', 'fiction confirmation must not reduce a direct identifier action')
 const noContext = await analyzeText('La estudiante Ana Pérez.', { contextual: false })
 assert.equal(noContext.status, 'failed')
 assert.equal(noContext.blocked, true)

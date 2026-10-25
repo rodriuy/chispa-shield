@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { analyzeText, createPolicy, sanitize } from '../dist/index.js'
 
-const cases = JSON.parse(await readFile(new URL('./independent-cases.json', import.meta.url), 'utf8'))
+const cases = JSON.parse(await readFile(new URL('./reference-cases.json', import.meta.url), 'utf8'))
 const categories = new Map()
 let negativeCases = 0
 let negativeFalsePositives = 0
@@ -20,7 +20,7 @@ for (const item of cases) {
     continue
   }
 
-  assert.equal(typeof item.expectedText, 'string', `Missing independent span annotation: ${item.id}`)
+  assert.equal(typeof item.expectedText, 'string', `Missing reference span annotation: ${item.id}`)
   const row = categories.get(item.expected) ?? { positive: 0, detected: 0, falseNegative: 0 }
   row.positive += 1
   const spanStart = item.text.indexOf(item.expectedText)

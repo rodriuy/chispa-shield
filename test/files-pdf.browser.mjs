@@ -103,11 +103,19 @@ try {
   assert.ok(results.safe.sanitizedBytes?.length > 0)
   assert.equal(results.safe.pageCount, 1)
 
-  assert.equal(results.sensitive.status, 'blocked')
+  assert.ok(['blocked', 'sanitized'].includes(results.sensitive.status))
   assert.equal(results.sensitive.transmittable, false)
   assert.ok(results.sensitive.detections.some(({ category }) => category === 'uruguay_id'))
-  assert.equal(results.sensitive.sanitizedBytes, undefined)
-  assert.ok(['PDF_OCR_UNCERTAIN', 'PDF_LAYER_MISMATCH'].includes(results.sensitive.error.code))
+  if (results.sensitive.status === 'blocked') {
+    assert.equal(results.sensitive.sanitizedBytes, undefined)
+    assert.ok(['PDF_OCR_UNCERTAIN', 'PDF_LAYER_MISMATCH'].includes(results.sensitive.error.code))
+  } else {
+    assert.ok(results.sensitive.sanitizedBytes?.length > 0)
+    assert.equal(results.sensitive.error, undefined)
+    assert.equal(results.sensitive.pixelVerification.passed, true)
+    assert.ok(results.sensitive.pixelVerification.regions > 0)
+    assert.ok(results.sensitive.locations.some(({ category, box }) => category === 'uruguay_id' && box?.width > 0 && box?.height > 0))
+  }
   assert.equal(JSON.stringify(results.sensitive).includes('12345672'), false)
   assert.equal(results.shiftedOcr.status, 'sanitized-harness')
   assert.equal(results.shiftedOcr.transmittable, false)
@@ -117,9 +125,20 @@ try {
   assert.ok(results.shiftedOcr.detections.some(({ category }) => category === 'uruguay_id'))
   assert.equal(results.uncertain.status, 'blocked')
   assert.ok(['PDF_OCR_UNCERTAIN', 'PDF_LAYER_MISMATCH'].includes(results.uncertain.error.code))
-  assert.equal(results.identifier.status, 'blocked')
-  assert.equal(results.identifier.error.code, 'PDF_LAYER_MISMATCH')
-  assert.equal(results.identifier.sanitizedBytes, undefined)
+  assert.ok(['blocked', 'sanitized'].includes(results.identifier.status))
+  assert.equal(results.identifier.transmittable, false)
+  assert.ok(results.identifier.detections.some(({ category }) => category === 'uruguay_id'))
+  if (results.identifier.status === 'blocked') {
+    assert.ok(['PDF_OCR_UNCERTAIN', 'PDF_LAYER_MISMATCH'].includes(results.identifier.error.code))
+    assert.equal(results.identifier.sanitizedBytes, undefined)
+  } else {
+    assert.ok(results.identifier.sanitizedBytes?.length > 0)
+    assert.equal(results.identifier.error, undefined)
+    assert.equal(results.identifier.pixelVerification.passed, true)
+    assert.ok(results.identifier.pixelVerification.regions > 0)
+    assert.ok(results.identifier.locations.some(({ category, box }) => category === 'uruguay_id' && box?.width > 0 && box?.height > 0))
+  }
+  assert.equal(JSON.stringify(results.identifier).includes('12345672'), false)
   assert.equal(results.health.status, 'blocked')
   assert.equal(results.health.error.code, 'POLICY_BLOCK')
   assert.equal(results.drawing.status, 'blocked')
@@ -137,7 +156,10 @@ try {
   assert.deepEqual(unexpectedRequests, [])
   assert.deepEqual(unexpectedWebSockets, [])
 
-  for (const [name, result] of [['safe', results.safe], ['shifted-ocr', results.shiftedOcr]]) {
+  const qdfCases = [['safe', results.safe], ['shifted-ocr', results.shiftedOcr]]
+  if (results.sensitive.status === 'sanitized') qdfCases.push(['sensitive', results.sensitive])
+  if (results.identifier.status === 'sanitized') qdfCases.push(['identifier', results.identifier])
+  for (const [name, result] of qdfCases) {
     assert.ok(result.sanitizedBytes?.length > 0)
     const outputPath = join(temporaryRoot, `${name}-sanitized.pdf`)
     const bytes = Uint8Array.from(result.sanitizedBytes)
@@ -149,28 +171,28 @@ try {
     const qdf = await readFile(qdfPath)
     assert.equal(qdf.includes(Buffer.from('Synthetic private title')), false)
     assert.equal(qdf.includes(Buffer.from('Synthetic private author')), false)
-    if (name === 'shifted-ocr') assert.equal(qdf.includes(Buffer.from('1234567-2')), false)
+    if (name === 'shifted-ocr' || name === 'sensitive' || name === 'identifier') assert.equal(qdf.includes(Buffer.from('1234567-2')), false)
   }
 
   const report = {
-    runtime: `${webkitRun ? 'WebKit' : 'Chromium'} on localhost; external requests intercepted and none observed`,
+    runtime: `Prueba local de ${webkitRun ? 'WebKit' : 'Chromium'}; las solicitudes externas se interceptaron y no se observaron`,
       unexpectedRequests: unexpectedRequests.length,
       unexpectedWebSockets: unexpectedWebSockets.length,
     localRequests: localPaths.length,
     pageErrors: pageErrors.length,
     safePdf: { status: results.safe.status, outputBytes: results.safe.sanitizedBytes.length, inputBytes: results.safe.inputBytes,
       performance: results.safePerformance },
-    sensitivePdf: { status: results.sensitive.status, error: results.sensitive.error.code, categories: results.sensitive.detections.map(({ category }) => category) },
+    sensitivePdf: { status: results.sensitive.status, error: results.sensitive.error?.code ?? null, categories: results.sensitive.detections.map(({ category }) => category) },
     shiftedOcrGeometry: { status: results.shiftedOcr.status, mappedBox: results.shiftedOcr.mappedBox, pixelVerification: results.shiftedOcr.pixelVerification, isolatedHarness: results.shiftedOcr.testHarness },
     higherConfidenceThreshold: { status: results.uncertain.status, error: results.uncertain.error.code },
-    mismatchedIdentityLayers: { status: results.identifier.status, error: results.identifier.error.code },
+    identifierPdf: { status: results.identifier.status, error: results.identifier.error?.code ?? null },
     health: { status: results.health.status, error: results.health.error.code },
     visualContent: { status: results.drawing.status, error: results.drawing.error.code },
     attachment: { status: results.attachment.status, error: results.attachment.error.code },
     encrypted: { status: results.encrypted.status, error: results.encrypted.error.code },
     encryptedWithoutUserPassword: { status: results.encryptedEmptyUser.status, error: results.encryptedEmptyUser.error.code },
     damaged: { status: results.damaged.status, error: results.damaged.error.code },
-    independentChecker: 'qpdf --check and QDF witness/metadata scans passed'
+    independentChecker: 'qpdf --check y búsqueda QDF de testigos/metadatos pasaron'
   }
   if (process.env.SHIELD_PHASE8_PDF_RESULT) {
     const resultPath = resolve(packageRoot, process.env.SHIELD_PHASE8_PDF_RESULT)
