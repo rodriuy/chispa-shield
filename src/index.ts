@@ -31,7 +31,8 @@ export async function analyzeText(text: string, options: AnalysisOptions = {}): 
       (policy.contextualRequired !== undefined && !Array.isArray(policy.contextualRequired))) {
     return failed('INVALID_INPUT', 'Invalid analysis policy.', true)
   }
-  const requiredCategories = policy.contextualRequired ?? []
+  // La lista obligatoria no se puede reducir pasando una política construida a mano.
+  const requiredCategories = [...new Set([...(createPolicy().contextualRequired ?? []), ...(policy.contextualRequired ?? [])])]
   if (options.contextual === false && requiredCategories.length > 0) {
     return {
       ...failed('CONTEXTUAL_UNAVAILABLE', 'Required contextual analysis is unavailable.', true),
