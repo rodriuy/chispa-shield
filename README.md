@@ -8,9 +8,7 @@
 
 ### ¿Qué información compartimos cuando usamos inteligencia artificial?
 
-En octubre de 2026 participamos en **EduIA Conf**, organizado por Ceibal. Fuimos a conversar sobre las posibilidades de la inteligencia artificial en la educación, pero volvimos pensando también en sus riesgos.
-
-En varias conversaciones apareció una preocupación: ¿qué pasa con la información que compartimos cuando usamos IA?
+En octubre de 2026 empezamos a investigar una pregunta relacionada con el uso de inteligencia artificial en educación: **¿qué pasa con la información que compartimos cuando usamos IA?** Queríamos entender cómo proteger mejor los datos que aparecen en los materiales escolares.
 
 En las tareas escolares, los documentos que se usan para preparar una clase pueden incluir nombres, cédulas o calificaciones de estudiantes. Nos preguntamos si podíamos detectar parte de esa información antes de que una aplicación la enviara a otro servicio. La privacidad no debería depender solo de que cada persona recuerde revisar cada archivo: las herramientas también necesitan barreras.
 
@@ -18,7 +16,7 @@ Somos tres creadores de Chispa Shield: Rodrigo Rodríguez, Belén Viana y Felici
 
 A partir de esa pregunta empezamos a investigar y a probar ideas. Contamos el proceso, lo que nos funcionó y lo que todavía no pudimos resolver en [Cómo lo hicimos](COMO_LO_HICIMOS.md).
 
-*Aclaración: Chispa Shield es una iniciativa independiente del equipo de Chispa. Nuestra participación en EduIA Conf no implica respaldo ni validación de Ceibal.*
+*Aclaración: Chispa Shield es una iniciativa independiente del equipo de Chispa. Ceibal no desarrolló ni validó el proyecto.*
 
 Chispa Shield es un motor experimental en TypeScript que analiza contenido localmente y, en algunos casos, produce una copia modificada o bloquea el procesamiento. Queremos compartir lo que aprendimos y también dejar claros los problemas que todavía no resolvimos.
 
