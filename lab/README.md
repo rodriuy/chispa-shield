@@ -33,7 +33,7 @@ La suite registra el tráfico HTTP y WebSocket, comprueba los resultados reales 
 
 - Texto: usa `analyzeText` y `sanitize` reales; el mapa de seudónimos queda en memoria y se destruye al reiniciar la sesión.
 - TXT, CSV y PDF: usa `analyzeFile` real. La descarga aparece solo si el resultado contiene una copia sanitizada que generó el motor.
-- Fotografías: usa `analyzeImage` real; la política actual las bloquea. La ilustración del aula es un SVG sintético local, no una salida del detector.
+- Fotografías: usa `analyzeImage` real; la política actual las bloquea. El ejemplo del aula es una imagen generada con IA, confirmada por el equipo como no representativa de personas reales. Se copia localmente desde `screenshots/classroom-ai-generated.png` a `lab/public/assets` al preparar el Lab. No es una salida de un detector visual.
 - El laboratorio no importa Firebase ni proveedores de IA, y no guarda archivos ni texto.
 - Los resultados experimentales no autorizan a compartir datos sensibles ni demuestran cobertura completa.
 

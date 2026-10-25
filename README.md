@@ -12,9 +12,11 @@ En octubre de 2026 participamos en **EduIA Conf**, organizado por Ceibal. Fuimos
 
 En varias conversaciones apareció una preocupación: ¿qué pasa con la información que compartimos cuando usamos IA?
 
-Pensemos en algo cotidiano. Un docente adjunta un documento para preparar una clase, pero ese archivo puede incluir nombres, cédulas o calificaciones de estudiantes. ¿Podríamos detectar parte de esa información antes de enviarla a otro servicio?
+En las tareas escolares, los documentos que se usan para preparar una clase pueden incluir nombres, cédulas o calificaciones de estudiantes. Nos preguntamos si podíamos detectar parte de esa información antes de que una aplicación la enviara a otro servicio. La privacidad no debería depender solo de que cada persona recuerde revisar cada archivo: las herramientas también necesitan barreras.
 
-Somos Rodrigo, Belén y Felicia, estudiantes de Artigas, Uruguay. A partir de esa pregunta empezamos a desarrollar Chispa Shield.
+Somos tres creadores de Chispa Shield: Rodrigo Rodríguez, Belén Viana y Felicia Millán, estudiantes de Artigas, Uruguay. Rodrigo trabajó principalmente en la implementación en código; Belén y Felicia, en la ideación, la investigación, la ejecución y el desarrollo. Son responsabilidades distintas dentro del mismo proyecto.
+
+A partir de esa pregunta empezamos a investigar y a probar ideas. Contamos el proceso, lo que nos funcionó y lo que todavía no pudimos resolver en [Cómo lo hicimos](COMO_LO_HICIMOS.md).
 
 *Aclaración: Chispa Shield es una iniciativa independiente del equipo de Chispa. Nuestra participación en EduIA Conf no implica respaldo ni validación de Ceibal.*
 
@@ -22,21 +24,13 @@ Chispa Shield es un motor experimental en TypeScript que analiza contenido local
 
 > **Estado experimental:** `validated: false` · `transmittable: false`. Puede omitir datos sensibles y todavía no está validado para procesar datos personales reales ni autorizar transmisiones. Ningún resultado —original o procesado— autoriza a enviar o almacenar el contenido. Las fotografías siguen bloqueadas.
 
-## Una escena de aula de ejemplo
-
-<p align="center">
-  <img src="screenshots/classroom-ai-generated.png" alt="Escena de aula generada con IA, con estudiantes ficticios conversando durante una clase" width="800" />
-</p>
-
-*La imagen fue generada con IA y compartida por el equipo. No representa estudiantes reales ni fue analizada por Chispa Shield; es una ilustración, no una demostración de protección visual. Las fotografías siguen bloqueadas.*
-
-## Una comparación real del Lab
+## Una prueba real en el Lab
 
 La siguiente captura muestra una ejecución local de las APIs reales con texto ficticio. El resultado es experimental; no demuestra que el motor detecte todos los datos sensibles ni que sea seguro compartir el texto procesado.
 
 ![Comparación real en Chispa Shield Lab: texto ficticio antes del análisis y resultado experimental después](screenshots/text-before-after.png)
 
-Otras salidas reales del Lab: un registro escolar bloqueado, un PDF médico bloqueado y una fotografía bloqueada. No son simulaciones de protección visual.
+Otras salidas reales del Lab: un registro escolar bloqueado, un PDF médico bloqueado y una fotografía bloqueada. La captura de fotografía usa una escena de aula generada con IA —el equipo confirma que no representa personas reales— como entrada local de ejemplo. El motor no ejecuta detección visual: la API aplica la política de bloqueo. La imagen no es una demostración de protección facial.
 
 <p>
   <img src="screenshots/csv-blocked.png" alt="Chispa Shield Lab bloquea un CSV ficticio con calificaciones escolares" width="600" />
@@ -95,7 +89,7 @@ La [arquitectura](docs/ARCHITECTURE.md), la [API](docs/API.md) y el [modelo de a
 
 ## Lo que medimos y lo que falta
 
-La evaluación de Fase 8 usó un conjunto diagnóstico sintético de 35 casos redactados por ingeniería; no tuvo revisión humana independiente. En esa muestra, el detector exacto de nombres obtuvo 4 verdaderos positivos y 5 falsos negativos (recall 44,4 %); salud obtuvo 1 verdadero positivo y 3 falsos negativos (recall 25 %). Las comprobaciones contextuales omitieron las dos relaciones familiares y los dos identificadores indirectos. La política permitió 4 de 8 casos etiquetados para bloqueo y 3 de 14 etiquetados para sanitización.
+La evaluación de Fase 8 usó un conjunto diagnóstico sintético de 35 casos preparado por el equipo para esa evaluación; no tuvo revisión humana independiente. En esa muestra, el detector exacto de nombres obtuvo 4 verdaderos positivos y 5 falsos negativos (recall 44,4 %); salud obtuvo 1 verdadero positivo y 3 falsos negativos (recall 25 %). Las comprobaciones contextuales omitieron las dos relaciones familiares y los dos identificadores indirectos. La política permitió 4 de 8 casos etiquetados para bloqueo y 3 de 14 etiquetados para sanitización.
 
 Son resultados de ese conjunto pequeño, no estimaciones de rendimiento en documentos reales. No construimos una cifra única de “efectividad”. El [informe de benchmarks](benchmarks/PHASE8_REPORT.md) explica el método, los conteos y sus límites.
 
@@ -106,14 +100,15 @@ La protección visual tampoco está validada: las pruebas de YuNet, MODNet y HOG
 - [API](docs/API.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Modelo de amenazas](THREAT_MODEL.md)
 - [Limitaciones conocidas](LIMITATIONS.md) · [Benchmarks de Fase 8](benchmarks/PHASE8_REPORT.md)
 - [Lab y capturas](lab/README.md) · [Procedencia de capturas](screenshots/README.md)
+- [Cómo lo hicimos](COMO_LO_HICIMOS.md) · [Créditos en inglés](CREDITS.en.md) · [How We Built It](HOW_WE_BUILT_IT.md)
 - [Inventario de licencias y recursos](LICENSES.md) · [Decisión de licencia](docs/LICENSE_REVIEW.md)
 - [Créditos](CREDITS.md) · [Marcas](TRADEMARKS.md) · [Identidad visual](branding/ASSETS.md)
 - [Contribuir](CONTRIBUTING.md) · [Seguridad](SECURITY.md)
 - [English README](README.en.md)
 
-## Equipo y nombres
+## Equipo y atribución
 
-**Chispa — Rodrigo Rodríguez, Belén Viana y Felicia Millán.** Rodrigo estuvo principalmente a cargo de la programación; Belén y Felicia participaron en ideación, investigación, ejecución y desarrollo. Es el crédito del proyecto, no una declaración de titularidad jurídica.
+La atribución pública elegida es **Chispa — Rodrigo Rodríguez, Belén Viana y Felicia Millán.** El detalle de contribuciones y la diferencia entre crédito y titularidad legal están en [Créditos](CREDITS.md).
 
 Ta! Soluciones Digitales es el nombre comercial bajo el que desarrollamos proyectos ([tahecho.uy](https://tahecho.uy)); no lo presentamos por ese solo hecho como titular jurídico del código. La información disponible no registra una cesión de derechos a ese nombre comercial. El estado de titularidad y licencia se describe en [la revisión de derechos](docs/ATTRIBUTION_REVIEW.md).
 
