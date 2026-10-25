@@ -8,7 +8,7 @@
 
 ### ¿Qué información compartimos cuando usamos inteligencia artificial?
 
-En octubre de 2026 participamos en **EduIA Conf**, organizado por Ceibal. Fuimos a conversar sobre las posibilidades de la inteligencia artificial en la educación, pero volvimos pensando también en sus riesgos.
+El 14 y 15 de octubre de 2026 participamos en **EduIA Conf**, organizado por Ceibal. Fuimos a conversar sobre las posibilidades de la inteligencia artificial en la educación, pero volvimos pensando también en sus riesgos.
 
 En varias conversaciones apareció una preocupación: ¿qué pasa con la información que compartimos cuando usamos IA?
 
