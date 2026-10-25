@@ -2,15 +2,15 @@
 
 # How We Built It: Questions, Tests, and Limits
 
-## From a conversation to a question
+## From a question to our first tests
 
-In October 2026, we attended EduIA Conf, organized by Ceibal. We went to discuss what artificial intelligence could bring to education. But another concern came up in several conversations: **what happens to the information we share when we use it?**
+In October 2026, we began investigating a potential problem when using artificial intelligence tools in education: **what happens to the information we share when we use them?**
 
 Imagine a teacher using an AI tool to prepare a lesson. Their document might contain students' names, national ID numbers, grades, or other personal information. Keeping that information private should not depend only on someone remembering to check every file. Our tools should help, too.
 
 That led us to a question: **could we recognize some of that information on the device, before it reaches another service?** We started researching, trying different approaches, and building an engine that others could study and reuse. Along the way, we ran into problems we could not solve and chose to document them rather than hide them.
 
-Chispa Shield is an independent initiative by the Chispa team. Ceibal organized the event where these conversations took place, but did not develop or validate the project.
+Chispa Shield is an independent initiative by the Chispa team. Ceibal did not develop or validate the project.
 
 ## Three things we learned from testing
 
