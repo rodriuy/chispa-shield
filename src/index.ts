@@ -20,6 +20,7 @@ const patternedCategories: Detection['category'][] = ['uruguay_id', 'phone', 'em
 
 export async function analyzeText(text: string, options: AnalysisOptions = {}): Promise<AnalysisResult> {
   if (typeof text !== 'string') return failed('INVALID_INPUT', 'Input must be text.', false)
+  if (options === null || typeof options !== 'object' || Array.isArray(options)) return failed('INVALID_INPUT', 'Invalid analysis options.', true)
   if (text.length > MAX_TEXT_LENGTH) return failed('INVALID_INPUT', `Text exceeds the ${MAX_TEXT_LENGTH} character limit.`, true)
   if (options.timeoutMs !== undefined && (!Number.isFinite(options.timeoutMs) || options.timeoutMs <= 0)) {
     return failed('INVALID_INPUT', 'timeoutMs must be positive.', true)
