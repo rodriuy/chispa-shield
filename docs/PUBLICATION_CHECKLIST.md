@@ -1,40 +1,44 @@
 # Lista de preparación para publicar — aún no aprobada
 
-Esta lista prepara una revisión futura. No autoriza publicar el repositorio, el paquete, un despliegue ni un anuncio. Los metadatos actuales del paquete son `private: true` y `UNLICENSED`; se mantiene `validated: false` y ningún contenido procesado está autorizado para transmitirse.
+Esta lista registra condiciones del candidato; no autoriza hacer público el repositorio, publicar un paquete, desplegar ni anunciar el proyecto. El árbol revisado conserva `private: true`, `UNLICENSED`, `validated: false` y `transmittable: false`.
 
-## Resolver antes de hacer público el repositorio
+## Estado técnico de la base revisada
 
-- [ ] Confirmar quién posee o controla los derechos del árbol completo y obtener la autorización Apache-2.0 necesaria. Ta! Soluciones Digitales es el nombre comercial del equipo ([tahecho.uy](https://tahecho.uy)); por sí solo no demuestra quién tiene los derechos de autor, y la información disponible no registra una cesión a ese nombre comercial. Revisar cualquier acuerdo, contribución u otra evidencia concreta que identifique a otra persona titular. El crédito «Chispa — Rodrigo Rodríguez, Belén Viana y Felicia Millán» reconoce contribuciones, pero no es un aviso de copyright. El texto Apache existe únicamente en `LICENSE-APACHE-2.0.proposed` y no está vigente.
-- [ ] Obtener la autorización de quien tenga las marcas para el uso propuesto de Chispa y Chispa Shield y de la identidad vectorial creada con asistencia de IA. Consultar `TRADEMARKS.md` y `branding/ASSETS.md`.
-- [x] Designar a Rodrigo Rodríguez como responsable principal de seguridad; el perfil público `rodriuy` coincide con su nombre visible y la identidad de autor de los commits del repositorio. Confirmar el acceso antes de otorgarlo.
-- [ ] Designar a una persona suplente para la seguridad en GitHub y confirmar su cuenta.
-- [ ] Cuando el repositorio sea público, habilitar y verificar Private Vulnerability Reporting y sus notificaciones, según `SECURITY.md`.
-- [ ] Decidir qué artefactos de las fases, materiales de entrenamiento, fixtures de imágenes, resultados del navegador y recursos del Lab pueden redistribuirse después de revisar sus licencias y procedencia.
-- [x] Generar un nuevo snapshot privado de revisión con un historial de un solo commit; inspeccionar el árbol allowlist de 118 archivos, sus hashes, rutas y contenido, las URLs, los bloques/CRC de PNG y las exclusiones. No subir el historial `.git` sintético del snapshot.
-- [x] Ejecutar Gitleaks 8.30.1 sobre el snapshot exacto. Se verificó el SHA-256 del archivo oficial de la versión; no encontró secretos. El escáner temporal no es una dependencia del proyecto.
-- [x] Instalar sin conexión con npm, desde el lockfile, el snapshot completo exacto en `/dev/shm`. `npm ci --offline --no-audit --no-fund` instaló 62 paquetes; `npm run check` pasó las comprobaciones de imports, compilación, pruebas principales y 32 subpruebas de Node. No se afirma que GitHub Actions se haya ejecutado.
-- [x] Revisar el inventario de licencias del lockfile: 96 entradas, ninguna sin metadatos de licencia y coincidencia exacta con el lock. Una ejecución anterior de `npm audit --audit-level=high` encontró 0 avisos; los archivos de dependencias no cambiaron durante esta revisión.
-- [x] Instalar, compilar y probar el tarball del paquete en un consumidor temporal vacío con npm sin conexión; importar la API pública y ejecutar el ejemplo. Contenía 76 archivos (1,501,660 bytes comprimidos; 1,774,503 bytes descomprimidos), conservó `private: true` y `UNLICENSED`, y no incluía los borradores de licencia propuestos.
-- [x] Ejecutar pruebas del navegador del Lab desde el snapshot exacto en Chromium con recursos locales: 0 solicitudes HTTP externas, 0 intentos de WebSocket externos, 0 errores de página y 53 solicitudes locales. Esto no equivale a una prueba en un dispositivo físico.
-- [x] Actualizar las capturas auténticas del Lab con contenido sintético y la identidad vectorial de Chispa Shield proporcionada. El PDF candidato es un resultado experimental; los ejemplos de imágenes y PDF médico muestran bloqueos reales.
-- [x] Alinear las afirmaciones del README con el comportamiento actual de la API, las limitaciones y el informe de Fase 8.
-- [x] La CI pasó en un checkout limpio del repositorio privado de GitHub `rodriuy/chispa-shield`, en el commit `e0e672e` (ejecución de Actions `39889075359`). El workflow completó la instalación bloqueada por lockfile, `npm audit`, inventario de licencias, pruebas de TypeScript/imports/unidad, diagnósticos de Node, instalación de un consumidor limpio, instalación de Chromium, instalación de qpdf, compilación del Lab y pruebas del navegador. La primera ejecución detectó que faltaba una herramienta de sistema para CI (`qpdf`); se corrigió el workflow y la ejecución completa pasó. No hay un workflow para publicar paquetes. La ejecución mostró avisos de GitHub sobre los metadatos del runtime Node 20 heredado en `actions/checkout@v4` y `actions/setup-node@v4`, y sobre la próxima migración de la imagen `ubuntu-latest`; no hicieron fallar la ejecución y conviene revisarlos en el mantenimiento habitual del workflow.
-- [ ] Revisar `LICENSES.md` y los avisos de terceros, incluidas las tipografías, recursos de OCR, artefactos de modelos y capturas. Los SVG de Chispa Shield se documentan como asistidos por IA y reconstruidos como vectores; no se afirma que tengan derechos exclusivos ni que estén cubiertos por Apache-2.0.
-- [ ] Obtener autorización expresa antes de hacer público el repositorio, publicar un paquete o anunciar el proyecto. La autorización actual se limita a crear y subir un repositorio privado después de resolver los derechos y el destino.
+La revisión editorial parte de `origin/main` en `3aa04d6ddd42aa743b27ca3361316e334a3d1446`. La ejecución de GitHub Actions `40000667724` para ese commit figura como exitosa. Esa CI comprueba los pasos definidos en el workflow; no mide eficacia de detección, no valida privacidad con datos reales y no autoriza transmisiones.
 
-## Afirmaciones que deben seguir explícitas
+## Pendiente antes de una publicación pública
+
+- [ ] Confirmar por escrito quién posee o controla los derechos sobre cada contribución incluida y quién tiene autoridad para autorizar su distribución. El crédito «Chispa — Rodrigo Rodríguez, Belén Viana y Felicia Millán» reconoce al equipo, pero no es un aviso de copyright. Ta! Soluciones Digitales es el nombre comercial bajo el que se desarrollan proyectos; la información disponible no registra una cesión a ese nombre comercial. Revisar cualquier contrato, acuerdo o contribución concreta que identifique otros titulares.
+- [ ] Registrar que todas las personas titulares pertinentes autorizan la distribución del código bajo Apache License 2.0. La licencia oficial y `NOTICE.proposed` siguen siendo borradores; no están vigentes.
+- [ ] Confirmar los permisos de uso público para los nombres, las marcas y los recursos visuales incluidos. La licencia del código no concede derechos sobre las marcas Chispa o Chispa Shield.
+- [ ] Designar una persona suplente de seguridad. La cuenta principal confirmada es `rodriuy`.
+- [ ] Cuando el repositorio sea público, habilitar GitHub Private Vulnerability Reporting, revisar quién recibe los avisos y comprobar el canal según `SECURITY.md`.
+- [ ] Completar la revisión de avisos de dependencias y recursos de terceros para el árbol exacto que se vaya a publicar, incluidos recursos opcionales de OCR/PDF y materiales gráficos.
+- [ ] Obtener autorización expresa para hacer público el repositorio, publicar un paquete o anunciar el proyecto. La subida privada y la ejecución de CI no otorgan esa autorización.
+
+## Límites que deben seguir visibles
 
 - El detector contextual no está validado y presenta omisiones importantes en el benchmark sintético de diagnóstico.
-- En el fixture de 35 casos de Fase 8, etiquetado por ingeniería, la política permitió 4/8 casos marcados para bloquear y 3/14 marcados para sanitizar. Las etiquetas no tuvieron revisión humana independiente.
+- En el fixture de 35 casos de Fase 8, etiquetado por ingeniería, la política permitió 4/8 casos marcados para bloqueo y 3/14 marcados para sanitización. Las etiquetas no tuvieron revisión humana independiente.
 - Las imágenes están bloqueadas para transmisión; los detectores visuales son experimentales y no están validados.
-- El procesamiento PDF es experimental y admite un conjunto limitado; bloquea el contenido visual no compatible y los casos con OCR incierto.
+- El procesamiento PDF es experimental y admite un conjunto limitado; bloquea contenido visual no compatible y casos con OCR incierto.
 - Las pruebas del navegador no cubren dispositivos físicos iPhone/Android, todas las rutas del backend de Chispa ni todos los transportes de Firestore/Storage.
-- Los resultados sintéticos no garantizan el desempeño con datos educativos reales. No hay evidencia para afirmar anonimización completa, cumplimiento legal ni ausencia de fugas.
+- Los resultados sintéticos no garantizan desempeño con datos educativos reales. No hay evidencia para afirmar anonimización completa, cumplimiento legal ni ausencia de fugas.
 
-## Materiales preparados
+## Registro histórico: snapshot inicial de revisión
 
-- `README.md` en español como idioma principal y la versión equivalente `README.en.md`.
-- Documentación de API, arquitectura, modelo de amenazas, limitaciones y benchmark de Fase 8.
-- Esta lista, además de los borradores `CONTRIBUTING.md` y `SECURITY.md`.
+Los siguientes resultados pertenecen al snapshot privado inicial de revisión, no al árbol ni a la CI actuales. Se conservan para explicar qué se comprobó entonces; no deben citarse como una ejecución del `main` revisado arriba.
 
-El candidato inicial de revisión privada y su inventario de 118 archivos están registrados en `REVIEW_ONLY.json`; el árbol subido difiere únicamente por el requisito de CI documentado para qpdf. GitHub Actions se ejecutó correctamente en el repositorio privado después de esa corrección. El alojamiento privado no establece la titularidad de los derechos de autor ni la autoridad para licenciar públicamente. Siguen pendientes la autorización Apache, el permiso de uso de marcas, la designación de una persona suplente de seguridad, la futura configuración de GitHub Private Vulnerability Reporting, la revisión final de avisos de terceros y la aprobación humana del lanzamiento. El paquete conserva `private: true`, `UNLICENSED`, `validated: false` y `transmittable: false`.
+- El snapshot inicial tenía un inventario allowlist de 118 archivos y un historial Git sintético de un solo commit. Ese historial y su inventario eran artefactos de revisión, no el historial del repositorio actual.
+- Gitleaks 8.30.1 no encontró secretos en aquel snapshot. Se comprobó el SHA-256 del binario oficial utilizado.
+- `npm ci --offline --no-audit --no-fund` instaló 62 paquetes en `/dev/shm`; `npm run check` pasó la compilación y las pruebas entonces incluidas.
+- La prueba del tarball de aquel snapshot instaló 76 archivos (1,501,660 bytes comprimidos; 1,774,503 descomprimidos) en un consumidor temporal.
+- La captura del navegador de aquel snapshot observó cero solicitudes HTTP externas, cero intentos de WebSocket externo, cero errores de página y 53 solicitudes locales. No fue una prueba en dispositivo móvil físico ni cubrió todas las integraciones de Chispa.
+- La CI de GitHub Actions para el commit antiguo `e0e672e` (ejecución `39889075359`) pasó después de corregir la falta de `qpdf` en el workflow. Sus resultados no sustituyen la ejecución actual `40000667724`.
+- El inventario de 118 archivos, los hashes y exclusiones de aquel snapshot describen esa exportación histórica. No se debe inferir que `REVIEW_ONLY.json` ni el historial sintético formen parte del árbol actual.
+
+## Materiales de referencia
+
+- README en español e inglés, API, arquitectura, modelo de amenazas, limitaciones y benchmark de Fase 8.
+- Esta lista, `CONTRIBUTING.md` y `SECURITY.md` describen preparación y límites; no formalizan una licencia ni una titularidad.
+- `LICENSE-APACHE-2.0.proposed` y `NOTICE.proposed` permanecen como borradores. El paquete conserva `private: true` y `UNLICENSED` hasta que se autorice formalmente la distribución.
