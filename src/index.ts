@@ -27,6 +27,10 @@ export async function analyzeText(text: string, options: AnalysisOptions = {}): 
   }
 
   const policy = options.policy ?? createPolicy()
+  if (!policy || typeof policy !== 'object' || !policy.rules || typeof policy.rules !== 'object' ||
+      (policy.contextualRequired !== undefined && !Array.isArray(policy.contextualRequired))) {
+    return failed('INVALID_INPUT', 'Invalid analysis policy.', true)
+  }
   const requiredCategories = policy.contextualRequired ?? []
   if (options.contextual === false && requiredCategories.length > 0) {
     return {
