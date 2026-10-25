@@ -94,6 +94,10 @@ export async function sanitize(input: string, detections: Detection[], policyCon
   if (typeof input !== 'string' || !Array.isArray(detections) || detections.some((d) => !d || !Number.isInteger(d.start) || !Number.isInteger(d.end) || d.start < 0 || d.end <= d.start || d.end > input.length)) {
     return { status: 'failed', blocked: true, transmittable: false, detections: [], error: { code: 'INVALID_OFFSETS', message: 'Detection offsets do not match the input.' } }
   }
+  if (options === null || typeof options !== 'object' || Array.isArray(options) ||
+      (policyConfig != null && (typeof policyConfig !== 'object' || Array.isArray(policyConfig)))) {
+    return { status: 'failed', blocked: true, transmittable: false, detections: [], error: { code: 'POLICY_BLOCK', message: 'Invalid sanitization options.' } }
+  }
   const policy = policyConfig ?? createPolicy()
   const observed = await analyzeText(input, { ...options, policy, contextual: true })
   if (observed.status === 'failed' || observed.status === 'unsupported') {
