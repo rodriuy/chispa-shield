@@ -8,7 +8,7 @@
 
 ### What information do we share when we use AI?
 
-In October 2026, we took part in **EduIA Conf**, organized by Ceibal. We went to talk about the possibilities of AI in education, but came back thinking about its risks too.
+On October 14 and 15, 2026, we took part in **EduIA Conf**, organized by Ceibal. We went to talk about the possibilities of AI in education, but came back thinking about its risks too.
 
 In several conversations, one concern came up: what happens to the information we share when we use AI?
 
