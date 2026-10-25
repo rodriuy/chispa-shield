@@ -14,11 +14,11 @@ In several conversations, one concern came up: what happens to the information w
 
 In school work, documents used to prepare a lesson can include students' names, national ID numbers, or grades. We wondered whether we could detect some of that information before an application sent it to another service. Privacy should not depend only on each person remembering to inspect every file; the tools also need safeguards.
 
-We are Chispa Shield's three creators: Rodrigo Rodríguez, Belén Viana, and Felicia Millán, students from Artigas, Uruguay. Rodrigo focused mainly on code implementation; Belén and Felicia worked on ideation, research, execution, and development. These are different responsibilities within the same project.
+We are Chispa Shield's three creators: Rodrigo Rodríguez, Belén Viana, and Felicia Millán, 17-year-old students from Artigas, Uruguay. Rodrigo focused mainly on code implementation; Belén and Felicia worked on ideation, research, execution, and development. These are different responsibilities within the same project.
 
 That question led us to research and try ideas. In [How We Built It](HOW_WE_BUILT_IT.md), we describe what worked, what we learned, and what we have not been able to solve.
 
-*Note: Chispa Shield is an independent initiative by the Chispa team. Our participation in EduIA Conf does not imply Ceibal's endorsement or validation.*
+*Chispa Shield is a project by the Chispa team. Our participation in EduIA Conf does not imply Ceibal's endorsement or validation.*
 
 Chispa Shield is an experimental TypeScript engine that analyzes content locally and, in some cases, creates a modified copy or blocks processing. We want to share what we have learned while being clear about the problems we have not solved yet.
 
@@ -89,15 +89,11 @@ See the [architecture](docs/ARCHITECTURE.en.md), [API](docs/API.en.md), and [thr
 
 ## What we measured and what remains
 
-**October 25 — new contextual evaluation.** On the same reserved set of 110 synthetic texts, the PR #5-based engine covered **24 of 80 sensitive cases (30%)**, while the PR #6 candidate covered **69 of 80 (86.25%)**, according to this experiment's detector-and-policy criteria. This improvement does not eliminate errors: the candidate **failed to block 5 of 30 critical cases**, and family relationships remained difficult (4 of 10 identified). The labels were not independently reviewed by people, and these figures **do not establish protection for real personal data**. We recorded the method, failures, runtime trade-offs, and compared versions in **[How Chispa Shield has evolved (Spanish)](docs/PROGRESO.md)**.
+The contextual sprint compared two engine versions on reserved synthetic texts. The candidate covered more sensitive cases under that evaluation's criterion, but allowed examples labelled for blocking. The team generated the labels, and the exact evaluation cannot be rerun from this repository. See the [sprint results (Spanish)](training/context-sprint/RESULTS.md) for counts and limits.
 
-The following paragraph covers a **different, earlier experiment**; its percentages are not directly comparable to the October 25 sprint.
+The historical Phase 8 report records missed names, health information, family relationships, and indirect identifiers, as well as examples the policy allowed. The [historical report (Spanish)](benchmarks/PHASE8_REPORT.md) preserves those results; a [rerun with the current code (Spanish)](benchmarks/PHASE8_CURRENT_REPORT.md) uses the same 35 cases and is not an independent evaluation. Both datasets are synthetic and do not estimate performance on real documents.
 
-The Phase 8 evaluation used a 35-case synthetic diagnostic set prepared by the team for that evaluation; it was not independently reviewed by people. On that set, exact-span name detection had 4 true positives and 5 false negatives (44.4% recall); health detection had 1 true positive and 3 false negatives (25% recall). Contextual checks missed both family-relation and both indirect-identifier cases. Policy allowed 4 of 8 cases labelled for blocking and 3 of 14 labelled for sanitization.
-
-These are results from one small set, not estimates of performance on real documents. We do not provide a single “effectiveness” score. The [benchmark report (Spanish)](benchmarks/PHASE8_REPORT.md) explains the method, counts, and limitations.
-
-Visual protection is also unvalidated: YuNet, MODNet, and HOG experiments do not establish face or head coverage in real photos. PDF support is narrow, and OCR uncertainty blocks. Chispa also has routes such as Portfolio and Corrector that are not comprehensively covered by Shield. The [threat model](THREAT_MODEL.en.md) also lists risks such as modified clients, browser extensions, and contextual re-identification.
+YuNet, MODNet, and HOG image tests are historical experiments, but their images, annotations, and scripts are not in this repository, so their metrics cannot be reproduced from this tree. They do not establish face or head coverage. Photographs remain blocked, PDF support is narrow, and OCR uncertainty blocks. Chispa routes such as Portfolio and Corrector are not comprehensively covered by Shield. See [limitations (Spanish)](LIMITATIONS.md) and the [threat model](THREAT_MODEL.en.md).
 
 ## Documentation
 
@@ -112,8 +108,6 @@ Visual protection is also unvalidated: YuNet, MODNet, and HOG experiments do not
 
 ## Team and attribution
 
-Our chosen public attribution is **Chispa — Rodrigo Rodríguez, Belén Viana y Felicia Millán.** See [Credits](CREDITS.en.md) for the contribution description and the distinction between project credit and legal ownership.
+Our chosen public attribution is **Chispa — Rodrigo Rodríguez, Belén Viana y Felicia Millán.** The three of us share the rights to the original software. Ta! Soluciones Digitales is the trade name under which we develop projects. See [Credits](CREDITS.en.md).
 
-Ta! Soluciones Digitales is the commercial name under which we develop projects ([tahecho.uy](https://tahecho.uy)); we do not present it as the legal owner of the code on that basis alone. The information available to us does not record an assignment of rights to that trade name. All three creators confirmed joint ownership of the project software; see the [attribution review (Spanish)](docs/ATTRIBUTION_REVIEW.md).
-
-**License:** original Chispa Shield source code and original documentation are released under [Apache License 2.0](LICENSE), with rights jointly held by Rodrigo Rodríguez, Belén Viana, and Felicia Millán. The software license does not grant rights to the names or logos: see [NOTICE](NOTICE), [trademarks](TRADEMARKS.md), and the [third-party inventory](LICENSES.md). Publishing the source code for study and contributions **does not** mean Shield is ready to protect real personal data. `validated: false` and `transmittable: false` remain in force. `private: true` prevents accidental npm publishing; it does not control GitHub repository visibility.
+**License:** original Chispa Shield software is under [Apache License 2.0](LICENSE), with rights shared by Rodrigo Rodríguez, Belén Viana, and Felicia Millán. The license does not grant rights to names or logos: see [NOTICE](NOTICE), [trademarks](TRADEMARKS.md), and the [third-party inventory](LICENSES.md). The package remains `private: true` to prevent accidental npm publishing; this does not change its license or the repository's visibility.
