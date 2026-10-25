@@ -26,7 +26,7 @@ const includedRoots = [
 const includedRootFiles = new Set([
   '.gitignore', 'package.json', 'package-lock.json', 'tsconfig.json', 'README.md', 'README.en.md',
   'LICENSES.md', 'LIMITATIONS.md', 'THREAT_MODEL.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CHANGELOG.md', 'CREDITS.md', 'CREDITS.en.md', 'TRADEMARKS.md', 'COMO_LO_HICIMOS.md', 'HOW_WE_BUILT_IT.md',
-  'LICENSE-APACHE-2.0.proposed', 'NOTICE.proposed'
+  'LICENSE', 'NOTICE'
 ])
 const includedScripts = new Set([
   'check-import-boundary.mjs', 'stage-document-assets.mjs', 'stage-image-assets.mjs',
@@ -127,7 +127,7 @@ try {
   const manifest = {
     exportType: 'private-review-snapshot',
     publicReleaseReady: false,
-    reason: 'Copyright authority for every contribution, brand-holder authorization, and backup security maintainer remain unconfirmed. The package stays private and unlicensed.',
+    reason: 'This export is a private review snapshot, not a public distribution. Source licensing is Apache-2.0; repository visibility, branding permissions and production privacy validation must be checked separately before public release.',
     digestFormat: 'SHA-256 lowercase hex, displayed in 8-character groups separated by colons; remove colons to verify.',
     includedFiles: paths,
     fileSha256,
