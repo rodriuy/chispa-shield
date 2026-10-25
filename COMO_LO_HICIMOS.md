@@ -4,7 +4,7 @@
 
 ## De una conversación a una pregunta
 
-En octubre de 2026 participamos en EduIA Conf, organizado por Ceibal. Fuimos a hablar sobre lo que la inteligencia artificial puede aportar a la educación y, en varias conversaciones, apareció también una preocupación: **¿qué pasa con la información que compartimos al usarla?**
+El 14 y 15 de octubre de 2026 participamos en EduIA Conf, organizado por Ceibal. Fuimos a hablar sobre lo que la inteligencia artificial puede aportar a la educación y, en varias conversaciones, apareció también una preocupación: **¿qué pasa con la información que compartimos al usarla?**
 
 Pensemos en un docente que prepara una clase con ayuda de una herramienta de IA. El documento que utiliza puede contener nombres, cédulas, calificaciones u otros datos de estudiantes. No debería depender únicamente de que cada persona recuerde revisar todos los archivos: las herramientas también tendrían que ayudar a cuidar esa información.
 
