@@ -1,2 +1,6 @@
 dist/
 node_modules/
+
+# Reserved synthetic evaluation data stays outside the candidate repository
+training/context-sprint/generated/sealed-final.jsonl
+training/context-sprint/generated/.final-evaluation-consumed

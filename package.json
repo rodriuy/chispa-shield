@@ -41,7 +41,8 @@
     "benchmarks/PHASE8_REPORT.md",
     "examples",
     "scripts/stage-image-assets.mjs",
-    "scripts/stage-document-assets.mjs"
+    "scripts/stage-document-assets.mjs",
+    "docs/PROGRESO.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -56,6 +57,7 @@
     "stage:lab-assets": "node lab/scripts/stage-assets.mjs",
     "verify:clean-install": "npm run build && node scripts/verify-clean-install.mjs",
     "benchmark:node": "npm run build && node benchmarks/run-phase8.mjs",
+    "benchmark:context-sprint": "npm run build && node training/src/context-sprint-dataset.mjs && node training/src/context-sprint-evaluate.mjs development",
     "licenses:update": "node scripts/update-license-manifest.mjs",
     "licenses:check": "node scripts/check-license-inventory.mjs",
     "test:files-browser": "npm run build && node test/files-pdf.browser.mjs",

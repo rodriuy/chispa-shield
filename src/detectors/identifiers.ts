@@ -11,15 +11,17 @@ function matchesFor(text: string): Match[] {
       found.push({ category, start, end: start + match[0].length, confidence, severity, subject, reason })
     }
   }
-  const ci = /\b(?:CI|c[eé]dula|documento)\s*(?:de identidad\s*)?(?:es\s*)?(?:n(?:ro|úm(?:ero)?)?\.?\s*)?[:#-]?\s*(\d(?:[.\s]?\d){0,6})\s*-?\s*(\d)\b/giu
+  const ci = /\b(?:CI|c[eé]dula|documento)\s*(?:de identidad\s*)?(?:es\s*)?(?:n(?:ro|úm(?:ero)?)?\.?\s*)?[:#-]?\s*(\d(?:[.\s]?\d){0,6}\s*-?\s*\d)\b/giu
   for (const match of text.matchAll(ci)) {
-    const digits = (match[1] ?? '').replace(/\D/gu, '')
-    const check = Number(match[2])
-    const start = match.index ?? 0
-    if (digits.length < 1 || digits.length > 7) continue
-    if (validUruguayCheckDigit(digits, check)) found.push({ category: 'uruguay_id', start, end: start + match[0].length, confidence: 0.98, severity: 'critical', subject: 'unknown', reason: 'Dígito de control coincide con algoritmo documentado; no acredita existencia del documento' })
+    const value = match[1] ?? ''
+    const digits = value.replace(/\D/gu, '')
+    const body = digits.slice(0, -1)
+    const check = Number(digits.at(-1))
+    const start = (match.index ?? 0) + match[0].lastIndexOf(value)
+    if (body.length < 1 || body.length > 7) continue
+    if (validUruguayCheckDigit(body, check)) found.push({ category: 'uruguay_id', start, end: start + value.length, confidence: 0.98, severity: 'critical', subject: 'unknown', reason: 'Dígito de control coincide con algoritmo documentado; no acredita existencia del documento' })
   }
-  const bareCi = /(?<!\d)(\d(?:[.\s]?\d){6})\s*(\d)(?!\d)/gu
+  const bareCi = /(?<!\d)(\d(?:[.\s]?\d){6})\s*-?\s*(\d)(?!\d)/gu
   for (const match of text.matchAll(bareCi)) {
     const body = (match[1] ?? '').replace(/\D/gu, '')
     const check = Number(match[2])
@@ -45,7 +47,21 @@ function matchesFor(text: string): Match[] {
     const precedingClause = text.slice(Math.max(boundary + 1, start - 100), start)
     if (dateContext.test(precedingClause)) found.push({ category: 'birth_date', start, end: start + match[0].length, confidence: 0.86, severity: 'high', subject: 'unknown', reason: 'Fecha escrita precedida por contexto explícito de nacimiento' })
   }
-  return found.filter((item) => item.category !== 'phone' || !found.some((other) => other.category === 'uruguay_id' && item.start < other.end && other.start < item.end))
+  const phoneMatches = found.filter((item) => item.category === 'phone')
+  const withoutPhoneOverlaps = found.filter((item) => {
+    if (item.category === 'phone') return true
+    if (item.category === 'uruguay_id' && item.reason.startsWith('Secuencia de ocho dígitos')) {
+      return !phoneMatches.some((phone) => item.start < phone.end && phone.start < item.end)
+    }
+    return true
+  })
+  const ordered = [...withoutPhoneOverlaps].sort((a, b) => (b.end - b.start) - (a.end - a.start) || b.confidence - a.confidence)
+  const deduplicated: Match[] = []
+  for (const item of ordered) {
+    if (deduplicated.some((other) => other.category === item.category && item.start >= other.start && item.end <= other.end)) continue
+    deduplicated.push(item)
+  }
+  return deduplicated
 }
 
 function isSafeConfiguredPattern(pattern: string): boolean {

@@ -25,6 +25,10 @@ npm run verify:clean-install
 
 The local Lab checks require the Playwright Chromium browser and stage local PDF/OCR assets from the pinned dependencies. Run `npm run lab:test` to verify its flows and network guard. The private monorepository integration suite is not included in this standalone checkout. If an environment cannot run a check, state that explicitly; do not report it as passing.
 
+## Language and code identifiers
+
+Spanish is the project's primary language for explanations and documentation. Internal variable names and comments may be in Spanish when that makes the logic clearer; renaming code simply to appear more authentic is not necessary. Public exported functions, types, JSON properties, and status codes remain in English because they are part of the existing TypeScript library contract. Any future public API rename must be a versioned compatibility migration, not a cosmetic refactor.
+
 ## Security and privacy requirements
 
 - A detector result or sanitized candidate is not a transmission approval. Keep `transmittable: false` and preserve the package's blocking behavior.

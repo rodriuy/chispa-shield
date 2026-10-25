@@ -4,7 +4,7 @@
 
 ## From a conversation to a question
 
-In October 2026, we attended EduIA Conf, organized by Ceibal. We went to discuss what artificial intelligence could bring to education. But another concern came up in several conversations: **what happens to the information we share when we use it?**
+On October 14 and 15, 2026, we attended EduIA Conf, organized by Ceibal. We went to discuss what artificial intelligence could bring to education. But another concern came up in several conversations: **what happens to the information we share when we use it?**
 
 Imagine a teacher using an AI tool to prepare a lesson. Their document might contain students' names, national ID numbers, grades, or other personal information. Keeping that information private should not depend only on someone remembering to check every file. Our tools should help, too.
 

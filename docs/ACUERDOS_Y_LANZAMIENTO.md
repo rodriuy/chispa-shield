@@ -12,6 +12,8 @@
 
 ## Confirmaciones pendientes
 
+Para recoger las autorizaciones sin exponer datos personales en GitHub, usar la [plantilla de autorizaciones](RELEASE_AUTHORIZATIONS.md) y guardar las declaraciones firmadas fuera del repositorio público. La plantilla está vacía y **no representa una aprobación**.
+
 | Decisión | Quién debe confirmarla | Evidencia y cierre |
 |---|---|---|
 | Derechos sobre el código, documentación, pruebas y materiales propios | Rodrigo, Belén, Felicia y cualquier otra persona titular que se identifique | Cada persona con derechos confirma que puede autorizar la distribución de **sus** aportes bajo Apache 2.0 o señala concretamente los archivos que no puede autorizar. Revisar acuerdos externos, si los hubiera. |

@@ -4,7 +4,9 @@ Esta lista registra condiciones del candidato; no autoriza hacer público el rep
 
 ## Estado técnico de la base revisada
 
-La revisión editorial parte de `origin/main` en `3aa04d6ddd42aa743b27ca3361316e334a3d1446`. La ejecución de GitHub Actions `40000667724` para ese commit figura como exitosa. Esa CI comprueba los pasos definidos en el workflow; no mide eficacia de detección, no valida privacidad con datos reales y no autoriza transmisiones.
+El candidato técnico contiene el endurecimiento de entradas inválidas y políticas contextuales del PR #5, más las mejoras experimentales de detección del PR #6. Las dos ejecuciones de CI sobre `1de5b57e0a7e07e498caf58f55afa1ac852cf6c4` terminaron correctamente ([PR](https://github.com/rodriuy/chispa-shield/actions/runs/40204986777) y [push](https://github.com/rodriuy/chispa-shield/actions/runs/40204981598)). **Las nuevas correcciones de preparación para publicar requieren su propia CI aprobada** antes de considerarse listas.
+
+El sprint contextual cubrió **69/80** casos sensibles sintéticos bajo el criterio de detección/política del experimento, frente a **24/80** del baseline comparado. **Cinco de 30 casos etiquetados para bloqueo no se bloquearon**. Las etiquetas no tuvieron revisión humana independiente. [Método, resultados y límites](PROGRESO.md). La CI comprueba los pasos definidos en el workflow; no valida la protección de datos reales ni autoriza transmisiones.
 
 ## Control de secretos para los próximos cambios
 
@@ -20,6 +22,9 @@ Los acuerdos a recabar antes de cambiar la licencia o la visibilidad están resu
 - [ ] Designar una persona suplente de seguridad. La cuenta principal confirmada es `rodriuy`.
 - [ ] Cuando el repositorio sea público, habilitar GitHub Private Vulnerability Reporting, revisar quién recibe los avisos y comprobar el canal según `SECURITY.md`.
 - [ ] Completar la revisión de avisos de dependencias y recursos de terceros para el árbol exacto que se vaya a publicar, incluidos recursos opcionales de OCR/PDF y materiales gráficos.
+- [ ] Verificar el historial completo de Git que quedaría visible al hacer público este repositorio; el paso de Gitleaks en CI solo inspecciona los archivos actuales. Considerar una exportación revisada con historial nuevo si no se puede auditar el historial existente.
+- [ ] Completar la [plantilla de autorizaciones](RELEASE_AUTHORIZATIONS.md) por cada titular pertinente, sin subir datos personales ni firmas a GitHub.
+- [ ] Cerrar los PR técnicos en orden, comprobar el SHA exacto de `main`, repetir CI y comprobar el inventario de exportación antes de cambiar licencia o visibilidad.
 - [ ] Obtener autorización expresa para hacer público el repositorio, publicar un paquete o anunciar el proyecto. La subida privada y la ejecución de CI no otorgan esa autorización.
 
 ## Límites que deben seguir visibles

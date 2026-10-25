@@ -44,7 +44,7 @@ for (const item of cases) {
   categories.set(item.expected, row)
 }
 
-assert.deepEqual(knownMisses.sort(), ['name_without_role'])
+assert.deepEqual(knownMisses.sort(), [])
 const categoryReport = Object.fromEntries([...categories.entries()].map(([category, row]) => [category, {
   ...row,
   recall: `${row.detected}/${row.positive} (${(100 * row.detected / row.positive).toFixed(1)}%)`
