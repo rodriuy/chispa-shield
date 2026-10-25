@@ -8,21 +8,15 @@ Chispa Shield es un paquete experimental. `validated: false` sigue vigente y nin
 
 No hay una dirección de correo privado designada para reportes de seguridad. No incluyas datos personales, credenciales ni detalles confidenciales de una vulnerabilidad en issues públicos.
 
-## Reportes privados y responsables
+## Reportes privados
 
-GitHub Private Vulnerability Reporting debe habilitarse **inmediatamente después de hacer público el repositorio**. Una persona administradora debe:
+Cuando GitHub Private Vulnerability Reporting esté habilitado, usá **Security → Advisories → Report a vulnerability**. No publiques en un issue los detalles de una vulnerabilidad que todavía no se divulgó. El repositorio permanece privado hasta que el equipo autorice su publicación.
 
-1. La persona responsable principal confirmada por el equipo es **Rodrigo Rodríguez**, usuario de GitHub `rodriuy`, titular de la cuenta que aloja este repositorio.
-2. El equipo todavía no designó una persona suplente. Es recomendable elegirla en cuanto sea posible; GitHub no la exige como condición para publicar un repositorio experimental. Cuando se designe, confirmar su usuario. Después, dar a ambas personas solo el nivel de acceso necesario para recibir y atender reportes privados.
-3. Abrir **Settings → Security and quality → Advanced Security** del repositorio y habilitar **Private vulnerability reporting**.
-4. Cuando exista una suplencia designada, comprobar que la persona principal y la suplente reciban las notificaciones de alertas de seguridad. GitHub las envía a administradores y responsables de seguridad que siguen toda la actividad o se suscriben a **Security alerts**, y que tienen habilitadas las notificaciones. Ambas personas deben configurar **Watch → Custom → Security alerts** (o All Activity) y habilitar el canal de notificaciones correspondiente en su cuenta. Después, probar que lleguen.
-5. Confirmar que **Security → Advisories** muestre **Report a vulnerability**. Antes del lanzamiento, comprobar que dos personas responsables puedan recibir los reportes de forma confiable. Si eso no es posible, no anunciar el proyecto hasta que el equipo apruebe y documente otro canal privado supervisado.
+El responsable principal confirmado es Rodrigo Rodríguez (`rodriuy`). El equipo todavía no designó un suplente. No hay una dirección de correo alternativa ni un plazo de respuesta comprometido.
 
-Instrucciones de GitHub: [configurar los reportes privados de vulnerabilidades](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository). Los issues públicos no son un canal apropiado para informar problemas de seguridad que todavía no se divulgaron.
+La persona responsable clasificará los reportes en privado, intentará reproducirlos con datos sintéticos y coordinará una corrección y su divulgación con quien los reportó. El equipo no solicita registros reales de estudiantes, credenciales de producción ni contenido privado de Chispa. Si GitHub Private Vulnerability Reporting no está disponible para el repositorio público, deberá acordarse y documentarse otro canal privado supervisado antes de anunciar el proyecto.
 
-La cuenta principal ya está confirmada como `rodriuy`. La persona suplente todavía no está designada. No inventes un correo ni un usuario; acordá la suplencia con el equipo antes del lanzamiento público.
-
-Las personas responsables deben recibir y clasificar los reportes en privado, reproducirlos solo con fixtures sintéticos o en entornos locales aislados, coordinar una corrección y su divulgación con quien reportó el problema, y publicar un aviso cuando corresponda. No pidan ni acepten registros reales de estudiantes, credenciales de producción ni contenido privado de Chispa. Todavía no hay un compromiso de plazo de respuesta. Si GitHub Private Vulnerability Reporting no está disponible, documentar una alternativa privada supervisada. No pedir detalles sensibles en issues públicos.
+Instrucciones oficiales: [configurar los reportes privados de vulnerabilidades en GitHub](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository).
 
 ## Alcance
 
@@ -41,7 +35,3 @@ Usá datos sintéticos en los reportes. No pruebes contra Chispa en producción,
 El baseline textual y contextual tiene falsos negativos medidos, incluidos nombres, datos de salud, vínculos familiares e identificadores indirectos. En el diagnóstico de políticas de la Fase 8 se permitieron casos etiquetados para sanitización o bloqueo. La protección de imágenes no está validada y las imágenes siguen bloqueadas. El procesamiento de PDF es experimental y bloquea muchas estructuras, incluidos escaneos y resultados de OCR con baja confianza o capas que no coinciden. La generación de candidatos TXT/CSV/PDF no demuestra que la detección sea completa. Un cliente modificado puede saltarse los controles locales; el backend de la aplicación debe verificar el contenido por separado antes de almacenarlo o enviarlo a un proveedor.
 
 Consultá el [modelo de amenazas](THREAT_MODEL.md), las [limitaciones](LIMITATIONS.md) y el [informe de la Fase 8](benchmarks/PHASE8_REPORT.md).
-
-## Respuesta
-
-Cuando se confirmen una persona de contacto responsable y un canal privado, los reportes se clasificarán, se reproducirán con fixtures sintéticos, se corregirán con pruebas de regresión cuando sea posible y se documentarán. Todavía no hay un plazo de respuesta comprometido.

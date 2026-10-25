@@ -4,7 +4,7 @@
 
 ## `analyzeText(text, options?)`
 
-Asynchronously analyzes a string. `AnalysisResult.status` is `analyzed`, `blocked`, or `failed`; unsupported media uses `unsupported`. `supported`, `analyzed`, and `blocked` are explicit booleans. `transmittable` is always the literal `false`: this package has no API that authorizes transmission. `status: "analyzed"` means only that the selected detectors completed; `risk.action: "allow"` means only that no emitted detection requested a stronger action. Neither result establishes absence of sensitive information or grants permission to send the input anywhere. Detection coverage is currently unvalidated.
+Asynchronously analyzes a string. `AnalysisResult.status` is `analyzed`, `blocked`, or `failed`; unsupported media uses `unsupported`. `supported`, `analyzed`, and `blocked` are explicit booleans. The type has no top-level `validated` field: each reported category in `coverage` has `validated: false`. `transmittable` is always the literal `false`: this package has no API that authorizes transmission. `status: "analyzed"` means only that the selected detectors completed; `risk.action: "allow"` means only that no emitted detection requested a stronger action. Neither result establishes absence of sensitive information or grants permission to send the input anywhere.
 
 Detection offsets use UTF-16 indices into the original JavaScript string, and detections contain category, confidence, severity, source, subject, and reason codes/text without the matched value.
 
@@ -65,7 +65,7 @@ Same-origin is only a check on the entry module URL. It does not prove that the 
 
 ## `sanitize(input, detections, policy, options?)`
 
-Supports marker replacement by default, pseudonym mode when a caller supplies an in-memory map, removal, and year generalization for detected birth dates. Invalid or overlapping offsets and blocking policy rules fail closed. The output is analyzed again; critical residual detections block the result.
+Supports marker replacement by default, pseudonym mode when a caller supplies an in-memory map, removal, and year generalization for detected birth dates. `sanitize` only checks that each supplied item has integer offsets within `input`; it does not validate the rest of the `Detection` shape. It then ignores that list as its source of truth and reruns `analyzeText` on `input` using the supplied policy and options. An empty, incomplete, or fabricated caller list does not change the analysis that is applied. Overlaps among effective detections emitted by the engine and pseudonym-map references fail closed. The output is analyzed again; critical residual detections block the result.
 
 Every `SanitizationResult` includes the literal `transmittable: false`, even when `status` is `sanitized`. A sanitized candidate is a local processing result, not permission or evidence sufficient to send it to a server.
 
@@ -73,7 +73,7 @@ The pseudonym map is in-memory only and is never serialized by this package. The
 
 ## `evaluateRisk(detections, context?)` / `createPolicy(config?)`
 
-Risk reports severity, category-based reasons, and an action. A policy can mark a rule `nonOverridable`; the current defaults do so for Uruguay identity-number matches, health information, and student records. Fiction confirmation cannot reduce those categories.
+Risk reports severity, category-based reasons, and an action. Default actions are `sanitize` or `block`; `warn` is not assigned by default and appears only when a configurable policy requests it for a category that permits that action. `createPolicy` forces `uruguay_id` to `sanitize`, and `health` and `student_record` to non-overridable `block` rules. `indirect_identifier` is always blocked by `actionFor`, even if the caller's policy requests another action. Minimum sanitization actions also remain in effect for other personal identifiers. `fictionalConfirmationMayReduceRisk` defaults to `true`. When the caller sets `context.userConfirmedFictional: true`—a context assertion the package does not verify—it can reduce only a `medium`-level `warn` assessment to `allow`, and only when no non-overridable or critical category is present. It does not remove detections or turn `block` or `sanitize` into `allow`. The [context sprint results](../training/context-sprint/RESULTS.md) describe the observed difference between labelled actions and the default policy.
 # Experimental image candidate API
 
 `createLocalImageCandidate(input, options)` runs bounded local Spanish OCR and local face-box detection, merges the detected regions, and may return a freshly encoded PNG candidate. Its result is always `blocked: true` and `transmittable: false`. It is not an approval token and cannot be passed to `analyzeImage` as a protected artifact. `analyzeImage` continues to block image input. YuNet's training-data rights remain unresolved and weights are not included in this package. The current eight-panel human references label full heads, not visible-face boxes, so they support only a synthetic head-coverage experiment; they cannot establish face-detection precision or recall.

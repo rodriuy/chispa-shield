@@ -1,51 +1,38 @@
 <p><span>Español</span> · <a href="HOW_WE_BUILT_IT.md">English</a></p>
 
-# Cómo lo hicimos: preguntas, pruebas y límites
+# Cómo lo hicimos
 
 ## De una conversación a una pregunta
 
-El 14 y 15 de octubre de 2026 participamos en EduIA Conf, organizado por Ceibal. Fuimos a hablar sobre lo que la inteligencia artificial puede aportar a la educación y, en varias conversaciones, apareció también una preocupación: **¿qué pasa con la información que compartimos al usarla?**
+El 14 y 15 de octubre de 2026 participamos en EduIA Conf, organizado por Ceibal. Fuimos a conversar sobre las posibilidades de la inteligencia artificial en la educación y volvimos pensando también en la información que compartimos al usarla.
 
-Pensemos en un docente que prepara una clase con ayuda de una herramienta de IA. El documento que utiliza puede contener nombres, cédulas, calificaciones u otros datos de estudiantes. No debería depender únicamente de que cada persona recuerde revisar todos los archivos: las herramientas también tendrían que ayudar a cuidar esa información.
+Un documento para preparar una clase puede incluir nombres, cédulas o calificaciones de estudiantes. Nos preguntamos si podíamos detectar parte de esos datos en el propio dispositivo, antes de que llegaran a otro servicio. Chispa Shield nació de esa pregunta. Ceibal organizó el encuentro, pero no desarrolló ni validó el proyecto.
 
-De ahí salió nuestra pregunta: **¿podríamos reconocer parte de esos datos en el propio dispositivo, antes de que lleguen a otro servicio?** Empezamos a investigar, probar alternativas y construir un motor que otras personas pudieran estudiar y reutilizar. En el camino encontramos situaciones que no sabíamos resolver y decidimos documentarlas, no esconderlas.
+## Lo que aprendimos al probar
 
-Chispa Shield es una iniciativa independiente del equipo de Chispa. Ceibal organizó el encuentro que dio lugar a esas conversaciones, pero no desarrolló ni validó el proyecto.
+### Detectar un formato no alcanza para entender el contexto
 
-## Tres cosas que aprendimos al probar
+Las cédulas con un formato reconocible fueron más fáciles de detectar que nombres, información de salud, vínculos familiares o detalles que identifican a alguien solo al combinarse. En el diagnóstico de 35 textos sintéticos, la política permitió 4 de 8 ejemplos que el equipo había etiquetado para bloqueo. Los falsos negativos y el método están en el [informe de Fase 8](benchmarks/PHASE8_REPORT.md).
 
-Lo que sigue reúne resultados de experimentos con datos ficticios. No es una evaluación independiente ni demuestra que Shield pueda proteger información personal real.
+Después comparamos dos versiones del motor en otro conjunto sintético reservado. La candidata cubrió más casos sensibles según el criterio del experimento, pero también dejó pasar casos que debían bloquearse. Las etiquetas las generó el equipo y el conjunto reservado no está en este repositorio. Los resultados completos están en [el informe del sprint contextual](training/context-sprint/RESULTS.md).
 
-### El contexto deja huecos que una regla no ve
+### Sanitizar un archivo no valida su detección
 
-Reconocer una cédula con un formato conocido es distinto de darse cuenta de que una frase sobre la familia o varios detalles juntos podrían identificar a un estudiante. Para entender mejor esa diferencia, pusimos a prueba nuestras reglas con ejemplos sintéticos. Encontramos omisiones importantes.
+TXT y CSV reutilizan el motor textual. El PDF aceptado se reconstruye desde páginas rasterizadas, y el verificador busca restos estructurales y cadenas testigo. Eso sirve para comprobar un archivo de prueba, pero no descubre texto que el OCR o el reconocedor nunca encontraron. Por eso el PDF admite pocos casos y bloquea escaneos, OCR incierto y estructuras que no puede procesar. Los límites están en [Limitaciones](LIMITATIONS.md).
 
-El benchmark de Fase 8 reunió 35 casos sintéticos preparados por el equipo para esa evaluación; nadie los revisó de forma independiente. El detector exacto de nombres obtuvo 4 verdaderos positivos, 1 falso positivo y 5 falsos negativos: recall de 44,4 %. Para información de salud obtuvo 1 verdadero positivo y 3 falsos negativos: recall de 25 %. Las reglas contextuales omitieron los dos casos de parentesco y los dos de identificadores indirectos. La política permitió 4 de 8 casos etiquetados para bloqueo y 3 de 14 etiquetados para sanitización.
+### Dos detectores pueden coincidir y aun así omitir caras
 
-Al revisar esos casos, vimos que las señales contextuales necesarias no habían llegado al evaluador de riesgo; la política no puede bloquear una categoría que el detector no emitió. Es una explicación de esta muestra, no una conclusión sobre todo tipo de texto. Por eso `transmittable: false` sigue vigente y los falsos negativos permanecen publicados en el [informe de Fase 8](benchmarks/PHASE8_REPORT.md).
+Comparamos YuNet en ONNX Runtime Web y OpenCV sobre los mismos píxeles. Que ambas implementaciones devolvieran cajas parecidas solo comprobó que ejecutaban el mismo modelo de forma equivalente; no midió cuántas caras encontraba frente a una referencia independiente. Otros experimentos con MODNet y HOG tampoco dieron una base para habilitar fotos. Sus imágenes, anotaciones y scripts no están en el árbol actual, así que los resultados visuales históricos no se pueden repetir desde este repositorio. La API sigue bloqueando imágenes. Más detalle en [Limitaciones](LIMITATIONS.md) y [Benchmarks](benchmarks/PHASE8_REPORT.md).
 
-También investigamos un clasificador contextual entrenado desde cero y un NER preentrenado en español. El primero sigue siendo experimental y los resultados de validación sintética fueron insuficientes. El modelo preentrenado no se descargó ni ejecutó porque no pudimos verificar la procedencia y los derechos de los datos que lo entrenaron. La comparación completa está en [Resultados de entrenamiento](training/RESULTS.md); ningún modelo exploratorio se presenta como parte validada del motor.
+## Herramientas y decisiones
 
-### Las columnas importan, pero no resuelven toda la interpretación
+Usamos asistentes de IA como apoyo en programación y documentación, y generamos con IA algunos recursos visuales, incluida la escena de aula del Lab. No medimos porcentajes de código escrito por personas o herramientas. Las decisiones sobre alcance, pruebas y bloqueos fueron del equipo; el uso de asistentes no equivale a revisión humana independiente.
 
-En CSV, analizar encabezados y filas permite que el mismo motor textual use el contexto de columnas como “Estudiante” y “Nota”. Los tests sintéticos comprueban algunos bloqueos de tablas escolares y casos donde el contexto de la fila descubre un nombre que el análisis aislado de una celda omite. Eso demuestra esos recorridos de prueba, no que cualquier planilla real quede cubierta.
+Mantenemos `validated: false` en las categorías de cobertura y `transmittable: false` en los resultados. Una prueba automatizada puede comprobar un recorrido; no demuestra que el motor detecte todos los datos sensibles.
 
-En PDF probamos una ruta más acotada. Compara texto extraíble con OCR y reconstruye ciertos documentos aceptados desde páginas rasterizadas. Escaneos, gráficos, estructuras no compatibles, OCR incierto y desacuerdos entre capas se bloquean. Una reconstrucción puede quitar objetos ocultos del original, pero no puede reparar un dato que el detector no reconoció. Las [limitaciones](LIMITATIONS.md) explican los casos exactos y por qué una salida local no autoriza a compartir el archivo.
+## Para revisar el trabajo
 
-### Cubrir más área no siempre protege mejor
-
-Probamos detección facial local con YuNet y comparamos la ejecución ONNX Runtime Web con OpenCV sobre los mismos píxeles. La equivalencia entre implementaciones no mide cuántas caras encuentran frente a una referencia independiente. En los ocho paneles de desarrollo había cajas de cabeza completa, pero no cajas faciales revisadas por separado.
-
-Una expansión de 5,15× cubrió las 18 cajas de cabeza de esos paneles, pero ocultó en promedio el 72,32 % de los píxeles. Ese costo visual no era aceptable y los paneles ya se habían reutilizado para desarrollo. Los experimentos no demuestran cobertura en fotos reales. Por eso la API de imágenes sigue bloqueando y no entrega una copia “protegida”. Los conteos y demás límites están en [Limitaciones](LIMITATIONS.md).
-
-## Herramientas y decisiones humanas
-
-Usamos asistentes de inteligencia artificial como apoyo en tareas de programación y documentación. También generamos con IA algunos recursos gráficos, incluida la escena de aula del Lab. El equipo definió el problema y el alcance, eligió qué caminos probar y decidió conservar los bloqueos cuando las pruebas no daban evidencia suficiente. No medimos porcentajes de código escrito por personas o por herramientas, y el uso de asistentes no cuenta como revisión humana independiente.
-
-Las pruebas automatizadas ayudan a comprobar recorridos concretos. Una CI en verde no demuestra detección completa, privacidad en datos reales ni autorización para transmitir. El paquete sigue con `validated: false` y `transmittable: false`.
-
-## Dónde consultar el detalle
-
-- [Créditos](CREDITS.md) y [revisión de derechos](docs/ATTRIBUTION_REVIEW.md)
-- [Arquitectura](docs/ARCHITECTURE.md), [API](docs/API.md) y [modelo de amenazas](THREAT_MODEL.md)
-- [Benchmark de Fase 8](benchmarks/PHASE8_REPORT.md), [resultados de entrenamiento](training/RESULTS.md) y [limitaciones](LIMITATIONS.md)
+- [Benchmark de Fase 8](benchmarks/PHASE8_REPORT.md).
+- [Resultados del sprint contextual](training/context-sprint/RESULTS.md) y [método](training/context-sprint/README.md).
+- [API](docs/API.md), [arquitectura](docs/ARCHITECTURE.md) y [modelo de amenazas](THREAT_MODEL.md).
+- [Créditos](CREDITS.md) y [limitaciones](LIMITATIONS.md).
