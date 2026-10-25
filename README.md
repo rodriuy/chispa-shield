@@ -89,6 +89,10 @@ La [arquitectura](docs/ARCHITECTURE.md), la [API](docs/API.md) y el [modelo de a
 
 ## Lo que medimos y lo que falta
 
+**25 de octubre — nueva evaluación contextual.** En el mismo conjunto reservado de 110 textos sintéticos, el motor basado en el PR #5 cubrió **24 de 80 casos sensibles (30 %)** y el candidato del PR #6 cubrió **69 de 80 (86,25 %)**, según el criterio de detección y política del experimento. La mejora no elimina los errores: el candidato **no bloqueó 5 de 30 casos críticos**, y las relaciones familiares siguen siendo difíciles (4 de 10 reconocidas). Las etiquetas no tuvieron revisión humana independiente y estas cifras **no prueban protección de datos reales**. Guardamos el método, los resultados desfavorables, el costo en tiempo de ejecución y las versiones comparadas en **[Cómo fue mejorando Chispa Shield](docs/PROGRESO.md)**.
+
+El siguiente párrafo corresponde a un **experimento distinto y anterior**; sus porcentajes no son directamente comparables con el sprint del 25 de octubre.
+
 La evaluación de Fase 8 usó un conjunto diagnóstico sintético de 35 casos preparado por el equipo para esa evaluación; no tuvo revisión humana independiente. En esa muestra, el detector exacto de nombres obtuvo 4 verdaderos positivos y 5 falsos negativos (recall 44,4 %); salud obtuvo 1 verdadero positivo y 3 falsos negativos (recall 25 %). Las comprobaciones contextuales omitieron las dos relaciones familiares y los dos identificadores indirectos. La política permitió 4 de 8 casos etiquetados para bloqueo y 3 de 14 etiquetados para sanitización.
 
 Son resultados de ese conjunto pequeño, no estimaciones de rendimiento en documentos reales. No construimos una cifra única de “efectividad”. El [informe de benchmarks](benchmarks/PHASE8_REPORT.md) explica el método, los conteos y sus límites.
@@ -98,7 +102,7 @@ La protección visual tampoco está validada: las pruebas de YuNet, MODNet y HOG
 ## Documentación
 
 - [API](docs/API.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Modelo de amenazas](THREAT_MODEL.md)
-- [Limitaciones conocidas](LIMITATIONS.md) · [Benchmarks de Fase 8](benchmarks/PHASE8_REPORT.md)
+- [Limitaciones conocidas](LIMITATIONS.md) · [Evolución y resultados](docs/PROGRESO.md) · [Benchmarks de Fase 8](benchmarks/PHASE8_REPORT.md)
 - [Lab y capturas](lab/README.md) · [Procedencia de capturas](screenshots/README.md)
 - [Cómo lo hicimos](COMO_LO_HICIMOS.md) · [Créditos en inglés](CREDITS.en.md) · [How We Built It](HOW_WE_BUILT_IT.md)
 - [Inventario de licencias y recursos](LICENSES.md) · [Decisión de licencia](docs/LICENSE_REVIEW.md)
