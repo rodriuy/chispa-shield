@@ -206,12 +206,12 @@
     "runtime": {
       "measuredCalls": 1250,
       "repetitionsPerCase": 5,
-      "p50Milliseconds": 0.17714999999998327,
-      "p95Milliseconds": 0.6164700000000494,
+      "p50Milliseconds": 0.17802399999993668,
+      "p95Milliseconds": 0.6179710000000114,
       "detectionsPerCase": 0.188,
-      "heapStartBytes": 7576096,
-      "heapPeakObservedBytes": 12084552,
-      "heapDeltaBytes": 4508456,
+      "heapStartBytes": 7554752,
+      "heapPeakObservedBytes": 12095760,
+      "heapDeltaBytes": 4541008,
       "memoryMethod": "Node process heap snapshots during sequential synthetic-case loop; approximate process-local diagnostic, not an isolated peak-memory profiler"
     },
     "examplesOfFailures": [
@@ -481,12 +481,12 @@
     "runtime": {
       "measuredCalls": 550,
       "repetitionsPerCase": 5,
-      "p50Milliseconds": 0.15953000000001794,
-      "p95Milliseconds": 0.31171500000004926,
+      "p50Milliseconds": 0.16039699999998902,
+      "p95Milliseconds": 0.27580699999998615,
       "detectionsPerCase": 0.2727272727272727,
-      "heapStartBytes": 8162224,
-      "heapPeakObservedBytes": 12177576,
-      "heapDeltaBytes": 4015352,
+      "heapStartBytes": 11490016,
+      "heapPeakObservedBytes": 12174528,
+      "heapDeltaBytes": 684512,
       "memoryMethod": "Node process heap snapshots during sequential synthetic-case loop; approximate process-local diagnostic, not an isolated peak-memory profiler"
     },
     "examplesOfFailures": [
