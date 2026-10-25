@@ -2,15 +2,15 @@
 
 # Cómo lo hicimos: preguntas, pruebas y límites
 
-## De una conversación a una pregunta
+## De una pregunta a las primeras pruebas
 
-En octubre de 2026 participamos en EduIA Conf, organizado por Ceibal. Fuimos a hablar sobre lo que la inteligencia artificial puede aportar a la educación y, en varias conversaciones, apareció también una preocupación: **¿qué pasa con la información que compartimos al usarla?**
+En octubre de 2026 empezamos a investigar un problema que veíamos posible al utilizar herramientas de inteligencia artificial en educación: **¿qué pasa con la información que compartimos al usarlas?**
 
 Pensemos en un docente que prepara una clase con ayuda de una herramienta de IA. El documento que utiliza puede contener nombres, cédulas, calificaciones u otros datos de estudiantes. No debería depender únicamente de que cada persona recuerde revisar todos los archivos: las herramientas también tendrían que ayudar a cuidar esa información.
 
 De ahí salió nuestra pregunta: **¿podríamos reconocer parte de esos datos en el propio dispositivo, antes de que lleguen a otro servicio?** Empezamos a investigar, probar alternativas y construir un motor que otras personas pudieran estudiar y reutilizar. En el camino encontramos situaciones que no sabíamos resolver y decidimos documentarlas, no esconderlas.
 
-Chispa Shield es una iniciativa independiente del equipo de Chispa. Ceibal organizó el encuentro que dio lugar a esas conversaciones, pero no desarrolló ni validó el proyecto.
+Chispa Shield es una iniciativa independiente del equipo de Chispa. Ceibal no desarrolló ni validó el proyecto.
 
 ## Tres cosas que aprendimos al probar
 
