@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { analyzeText, analyzeImage, analyzeFile, createMemoryPseudonymMap, createPolicy, normalizeText, sanitize, evaluateRisk } from '../dist/index.js'
+import { analyzeText, analyzeImage, analyzeFile, analyzeTextWithLocalModel, createMemoryPseudonymMap, createPolicy, normalizeText, sanitize, evaluateRisk } from '../dist/index.js'
 import { validUruguayCheckDigit } from '../dist/detectors/identifiers.js'
 import { classifyOcrResult } from '../dist/image/imageCandidatePipeline.js'
 
@@ -186,6 +186,36 @@ assert.equal(shortCi.detections.some((d) => d.category === 'uruguay_id'), true)
 const invalidInput = await analyzeText(null)
 assert.equal(invalidInput.status, 'failed')
 assert.equal(invalidInput.transmittable, false)
+
+// JS callers may supply null or malformed options despite TypeScript types.
+// The privacy-facing API must return a blocked result instead of throwing.
+for (const badOptions of [null, false, [], 'unexpected']) {
+  const invalidTextOptions = await analyzeText('Texto ficticio de prueba', badOptions)
+  assert.equal(invalidTextOptions.status, 'failed')
+  assert.equal(invalidTextOptions.blocked, true)
+  assert.equal(invalidTextOptions.transmittable, false)
+  const invalidFileOptions = await analyzeFile(new TextEncoder().encode('Texto de prueba'), badOptions)
+  assert.equal(invalidFileOptions.status, 'failed')
+  assert.equal(invalidFileOptions.blocked, true)
+  assert.equal(invalidFileOptions.transmittable, false)
+  const invalidSanitizeOptions = await sanitize('La estudiante Ana Pérez.', [], createPolicy(), badOptions)
+  assert.equal(invalidSanitizeOptions.status, 'failed')
+  assert.equal(invalidSanitizeOptions.blocked, true)
+  assert.equal(invalidSanitizeOptions.transmittable, false)
+}
+const invalidSanitizePolicy = await sanitize('La estudiante Ana Pérez.', [], 'invalid')
+assert.equal(invalidSanitizePolicy.status, 'failed')
+assert.equal(invalidSanitizePolicy.blocked, true)
+const malformedModel = await analyzeTextWithLocalModel('Texto ficticio de prueba', null)
+assert.equal(malformedModel.status, 'failed')
+assert.equal(malformedModel.blocked, true)
+assert.equal(malformedModel.transmittable, false)
+const emptyModelUrl = await analyzeTextWithLocalModel('Texto ficticio de prueba', { modelUrl: '' })
+assert.equal(emptyModelUrl.status, 'failed')
+assert.equal(emptyModelUrl.blocked, true)
+const invalidModelOptions = await analyzeTextWithLocalModel('Texto ficticio de prueba', { modelUrl: './local-model.js' }, null)
+assert.equal(invalidModelOptions.status, 'failed')
+assert.equal(invalidModelOptions.blocked, true)
 const tooLong = await analyzeText('x'.repeat(20_001))
 assert.equal(tooLong.status, 'failed')
 const invalidPattern = await analyzeText('código', { identifiers: [{ name: 'code', pattern: '[' }] })
