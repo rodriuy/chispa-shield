@@ -25,6 +25,10 @@ npm run verify:clean-install
 
 Las comprobaciones locales del Lab requieren Chromium de Playwright y preparan recursos locales de PDF/OCR a partir de dependencias fijadas. Ejecutá `npm run lab:test` para verificar sus flujos y el control de red. La suite de integración del monorepositorio privado no está incluida en esta copia independiente. Si el entorno no permite ejecutar una comprobación, decilo expresamente; no la informes como aprobada.
 
+## Idioma y nombres en el código
+
+El proyecto se documenta y explica primero en español. Los comentarios y los nombres de variables **internas** pueden escribirse en español cuando ayuden a entender mejor el algoritmo; no hace falta traducir identificadores por apariencia. Conservamos los nombres públicos de las funciones, tipos, propiedades JSON y códigos de estado en inglés porque ya forman parte del contrato de la biblioteca TypeScript y su cambio podría romper integraciones o pruebas. Si alguna vez se modifica esa API, debe tratarse como una migración versionada con compatibilidad, no como un simple cambio de estilo.
+
 ## Requisitos de seguridad y privacidad
 
 - El resultado de un detector o un candidato sanitizado no autoriza una transmisión. Mantené `transmittable: false` y el comportamiento de bloqueo del paquete.

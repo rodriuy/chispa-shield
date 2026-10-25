@@ -8,7 +8,7 @@
 
 ### What information do we share when we use AI?
 
-In October 2026, we took part in **EduIA Conf**, organized by Ceibal. We went to talk about the possibilities of AI in education, but came back thinking about its risks too.
+On October 14 and 15, 2026, we took part in **EduIA Conf**, organized by Ceibal. We went to talk about the possibilities of AI in education, but came back thinking about its risks too.
 
 In several conversations, one concern came up: what happens to the information we share when we use AI?
 
@@ -89,6 +89,10 @@ See the [architecture](docs/ARCHITECTURE.en.md), [API](docs/API.en.md), and [thr
 
 ## What we measured and what remains
 
+**October 25 — new contextual evaluation.** On the same reserved set of 110 synthetic texts, the PR #5-based engine covered **24 of 80 sensitive cases (30%)**, while the PR #6 candidate covered **69 of 80 (86.25%)**, according to this experiment's detector-and-policy criteria. This improvement does not eliminate errors: the candidate **failed to block 5 of 30 critical cases**, and family relationships remained difficult (4 of 10 identified). The labels were not independently reviewed by people, and these figures **do not establish protection for real personal data**. We recorded the method, failures, runtime trade-offs, and compared versions in **[How Chispa Shield has evolved (Spanish)](docs/PROGRESO.md)**.
+
+The following paragraph covers a **different, earlier experiment**; its percentages are not directly comparable to the October 25 sprint.
+
 The Phase 8 evaluation used a 35-case synthetic diagnostic set prepared by the team for that evaluation; it was not independently reviewed by people. On that set, exact-span name detection had 4 true positives and 5 false negatives (44.4% recall); health detection had 1 true positive and 3 false negatives (25% recall). Contextual checks missed both family-relation and both indirect-identifier cases. Policy allowed 4 of 8 cases labelled for blocking and 3 of 14 labelled for sanitization.
 
 These are results from one small set, not estimates of performance on real documents. We do not provide a single “effectiveness” score. The [benchmark report (Spanish)](benchmarks/PHASE8_REPORT.md) explains the method, counts, and limitations.
@@ -98,7 +102,7 @@ Visual protection is also unvalidated: YuNet, MODNet, and HOG experiments do not
 ## Documentation
 
 - [API](docs/API.en.md) · [Architecture](docs/ARCHITECTURE.en.md) · [Threat model](THREAT_MODEL.en.md)
-- [Known limitations](LIMITATIONS.en.md) · [Phase 8 benchmarks](benchmarks/PHASE8_REPORT.md)
+- [Known limitations](LIMITATIONS.en.md) · [Progress and results (Spanish)](docs/PROGRESO.md) · [Phase 8 benchmarks](benchmarks/PHASE8_REPORT.md)
 - [Lab and captures (Spanish)](lab/README.md) · [Capture provenance (Spanish)](screenshots/README.md)
 - [How We Built It](HOW_WE_BUILT_IT.md) · [Credits in English](CREDITS.en.md)
 - [License and asset inventory (Spanish)](LICENSES.md) · [License decision (Spanish)](docs/LICENSE_REVIEW.md)

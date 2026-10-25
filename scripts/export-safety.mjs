@@ -1,8 +1,8 @@
 import { basename, dirname, extname } from 'node:path'
 
 const allowedPublicHosts = new Set([
-  '127.0.0.1', '[::1]', 'bne.es', 'docs.github.com', 'example.invalid', 'github.com', 'huggingface.co', 'localhost', 'onnxruntime.ai',
-  'odml.pa.googleapis.com', 'opencollective.com', 'plantl.digital.gob.es', 'registry.npmjs.org', 'shuoyang1213.me', 'storage.googleapis.com', 'tahecho.uy', 'tfhub.dev', 'tidelift.com', 'www.apache.org', 'www.w3.org'
+  '127.0.0.1', '[::1]', 'bne.es', 'docs.github.com', 'example.invalid', 'github.com', 'huggingface.co', 'localhost', 'microsoft.github.io', 'onnxruntime.ai',
+  'odml.pa.googleapis.com', 'opencollective.com', 'plantl.digital.gob.es', 'registry.npmjs.org', 'shuoyang1213.me', 'storage.googleapis.com', 'tahecho.uy', 'tfhub.dev', 'tidelift.com', 'www.apache.org', 'www.w3.org', 'youtu.be'
 ])
 const fileSuffixes = new Set(['csv', 'css', 'html', 'js', 'json', 'jsonl', 'md', 'mjs', 'pdf', 'png', 'ts', 'tsx'])
 

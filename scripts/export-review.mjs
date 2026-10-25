@@ -32,7 +32,19 @@ const includedScripts = new Set([
   'check-import-boundary.mjs', 'stage-document-assets.mjs', 'stage-image-assets.mjs',
   'verify-clean-install.mjs', 'export-review.mjs', 'export-safety.mjs', 'check-license-inventory.mjs', 'update-license-manifest.mjs', 'review-export-files.json'
 ])
-const includedTrainingFiles = new Set(['training/LABELS.md', 'training/README.md', 'training/RESULTS.md'])
+const includedTrainingFiles = new Set([
+  'training/LABELS.md', 'training/README.md', 'training/RESULTS.md',
+  'training/context-sprint/README.md',
+  'training/context-sprint/RESULTS.md',
+  'training/context-sprint/generated/manifest.json',
+  'training/context-sprint/generated/sealed-final.sha256',
+  'training/context-sprint/generated/train.jsonl',
+  'training/context-sprint/generated/development.jsonl',
+  'training/context-sprint/generated/validation.jsonl',
+  'training/context-sprint/results/baseline-comparison.json',
+  'training/context-sprint/results/sealed-final-result.json',
+  'training/context-sprint/results/validation-comparison.json',
+])
 const forbiddenPath = /(?:^|\/)(?:\.env(?:\..*)?|service[-_]?account[^/]*|credentials?[^/]*|secrets?[^/]*|privacy-audit\.md|shield-progress\.md|test\.jsonl|challenge\.jsonl)(?:$|\/)/iu
 const forbiddenExtension = /\.(?:onnx|pt|pth|ckpt|pem|key|p12|pfx)$/iu
 
