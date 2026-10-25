@@ -14,6 +14,10 @@ export async function analyzeTextWithLocalModel(
   options: AnalysisOptions = {}
 ): Promise<AnalysisResult> {
   if (typeof text !== 'string') return failure('INVALID_INPUT', false)
+  if (options === null || typeof options !== 'object' || Array.isArray(options)) return failure('INVALID_INPUT', true)
+  if (!model || typeof model !== 'object' || Array.isArray(model)) return failure('INVALID_INPUT', true)
+  if (!(typeof model.modelUrl === 'string' || model.modelUrl instanceof URL) ||
+      (typeof model.modelUrl === 'string' && model.modelUrl.trim() === '')) return failure('INVALID_INPUT', true)
   if (!Number.isInteger(model.timeoutMs ?? 5_000) || (model.timeoutMs ?? 5_000) <= 0) return failure('INVALID_INPUT', true)
 
   const basePolicy = options.policy ? { ...options.policy, contextualRequired: [] } : createPolicy({ contextualRequired: [] })
