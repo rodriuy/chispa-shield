@@ -6,6 +6,11 @@ import { analyzeTextFile } from './textFile.js'
 
 /** Analiza localmente bytes de documentos dentro de límites. Los resultados y archivos nunca autorizan la transmisión. / Analyzes bounded document bytes locally. Results and artifacts are never transmission approval. */
 export async function analyzeFile(input: unknown, options: FileAnalysisOptions = {}): Promise<FileAnalysisResult> {
+  if (options === null || typeof options !== 'object' || Array.isArray(options)) {
+    return { status: 'failed', supported: false, analyzed: false, blocked: true, transmittable: false, format: 'unknown',
+      detections: [], locations: [], remainingDetections: [], coverage: [],
+      error: { code: 'INVALID_INPUT', message: 'Invalid file analysis options.' } }
+  }
   if (options.format !== undefined && !['txt', 'csv', 'pdf'].includes(options.format)) return unknownFile(0)
   if (options.maximumBytes !== undefined && (!Number.isSafeInteger(options.maximumBytes) || options.maximumBytes <= 0)) {
     return { status: 'failed', supported: false, analyzed: false, blocked: true, transmittable: false, format: 'unknown',
