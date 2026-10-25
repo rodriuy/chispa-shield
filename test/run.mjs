@@ -132,6 +132,14 @@ assert.equal(JSON.stringify(blocked).includes('texto sensible sintético'), fals
 const noContext = await analyzeText('La estudiante Ana Pérez.', { contextual: false })
 assert.equal(noContext.status, 'failed')
 assert.equal(noContext.blocked, true)
+const forgedNoContextPolicy = await analyzeText('La estudiante Ana Pérez.', {
+  contextual: false,
+  policy: { rules: {}, contextualRequired: [], fictionalConfirmationMayReduceRisk: true }
+})
+assert.equal(forgedNoContextPolicy.status, 'failed')
+assert.equal(forgedNoContextPolicy.blocked, true)
+assert.equal(forgedNoContextPolicy.transmittable, false)
+assert.equal(forgedNoContextPolicy.error?.code, 'CONTEXTUAL_UNAVAILABLE')
 const lockedContextPolicy = createPolicy({ contextualRequired: [] })
 assert.ok(lockedContextPolicy.contextualRequired?.includes('health'))
 const unsupportedImage = await analyzeImage({})
