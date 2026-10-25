@@ -40,4 +40,4 @@ El proyecto se documenta y explica primero en español. Los comentarios y los no
 
 ## Revisión y proceso de contribución
 
-Explicá el problema, el alcance, los comandos de prueba y sus resultados reales, los cambios de licencia o procedencia y las limitaciones pendientes. No afirmes que hubo una revisión independiente si no la realizó otra persona. El proyecto todavía no tiene licencia para redistribución pública; una contribución no implica permiso para publicar este repositorio. La titularidad de los derechos de autor y las decisiones sobre la licencia siguen pendientes.
+Explicá el problema, el alcance, los comandos de prueba y sus resultados reales, los cambios de licencia o procedencia y las limitaciones pendientes. No afirmes que hubo una revisión independiente si no la realizó otra persona. El código original del proyecto está bajo Apache License 2.0. Al aportar cambios, confirmá que tenés derecho a compartirlos bajo una licencia compatible y registrá los avisos de terceros. Una contribución no implica validación de protección de datos.

@@ -6,14 +6,14 @@
 
 Chispa Shield es un paquete experimental. `validated: false` sigue vigente y ningún resultado de la API autoriza a transmitir o almacenar contenido original o procesado. No lo uses como única protección de datos personales o sensibles.
 
-El paquete todavía no se publicó. No hay una dirección de correo designada. No incluyas datos personales, credenciales ni detalles confidenciales de una vulnerabilidad en issues públicos.
+No hay una dirección de correo privado designada para reportes de seguridad. No incluyas datos personales, credenciales ni detalles confidenciales de una vulnerabilidad en issues públicos.
 
 ## Reportes privados y responsables
 
-Este repositorio sigue siendo privado, por lo que GitHub Private Vulnerability Reporting todavía no está habilitado a nivel del repositorio. GitHub documenta esta función para repositorios públicos. Cuando el repositorio pase a ser público, una persona propietaria o administradora deberá:
+GitHub Private Vulnerability Reporting debe habilitarse **inmediatamente después de hacer público el repositorio**. Una persona administradora debe:
 
 1. La persona responsable principal confirmada por el equipo es **Rodrigo Rodríguez**, usuario de GitHub `rodriuy`, titular de la cuenta que aloja este repositorio.
-2. El equipo todavía no designó una persona suplente. Antes de hacer público el repositorio, debe elegirla y confirmar su usuario. Después, dar a ambas personas solo el nivel de acceso necesario para recibir y atender reportes privados.
+2. El equipo todavía no designó una persona suplente. Es recomendable elegirla en cuanto sea posible; GitHub no la exige como condición para publicar un repositorio experimental. Cuando se designe, confirmar su usuario. Después, dar a ambas personas solo el nivel de acceso necesario para recibir y atender reportes privados.
 3. Abrir **Settings → Security and quality → Advanced Security** del repositorio y habilitar **Private vulnerability reporting**.
 4. Cuando exista una suplencia designada, comprobar que la persona principal y la suplente reciban las notificaciones de alertas de seguridad. GitHub las envía a administradores y responsables de seguridad que siguen toda la actividad o se suscriben a **Security alerts**, y que tienen habilitadas las notificaciones. Ambas personas deben configurar **Watch → Custom → Security alerts** (o All Activity) y habilitar el canal de notificaciones correspondiente en su cuenta. Después, probar que lleguen.
 5. Confirmar que **Security → Advisories** muestre **Report a vulnerability**. Antes del lanzamiento, comprobar que dos personas responsables puedan recibir los reportes de forma confiable. Si eso no es posible, no anunciar el proyecto hasta que el equipo apruebe y documente otro canal privado supervisado.
@@ -22,7 +22,7 @@ Instrucciones de GitHub: [configurar los reportes privados de vulnerabilidades](
 
 La cuenta principal ya está confirmada como `rodriuy`. La persona suplente todavía no está designada. No inventes un correo ni un usuario; acordá la suplencia con el equipo antes del lanzamiento público.
 
-Las personas responsables deben recibir y clasificar los reportes en privado, reproducirlos solo con fixtures sintéticos o en entornos locales aislados, coordinar una corrección y su divulgación con quien reportó el problema, y publicar un aviso cuando corresponda. No pidan ni acepten registros reales de estudiantes, credenciales de producción ni contenido privado de Chispa. Todavía no hay un compromiso de plazo de respuesta. Si GitHub Private Vulnerability Reporting no se puede habilitar para el futuro repositorio, no lo publiquen hasta que el equipo apruebe y documente aquí otro canal privado supervisado.
+Las personas responsables deben recibir y clasificar los reportes en privado, reproducirlos solo con fixtures sintéticos o en entornos locales aislados, coordinar una corrección y su divulgación con quien reportó el problema, y publicar un aviso cuando corresponda. No pidan ni acepten registros reales de estudiantes, credenciales de producción ni contenido privado de Chispa. Todavía no hay un compromiso de plazo de respuesta. Si GitHub Private Vulnerability Reporting no está disponible, documentar una alternativa privada supervisada. No pedir detalles sensibles en issues públicos.
 
 ## Alcance
 

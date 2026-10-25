@@ -1,22 +1,21 @@
-# Decisión sobre la licencia del proyecto
+# Licencia de Chispa Shield
 
-El equipo eligió Apache-2.0 para permitir el uso personal y comercial, la modificación y la redistribución del código según las condiciones de esa licencia. La elección sigue siendo una propuesta: todavía no es una licencia autorizada ni vigente. `package.json` conserva intencionalmente `private: true` y `license: UNLICENSED`. `LICENSE-APACHE-2.0.proposed` contiene el texto oficial, sin modificaciones, para su revisión; `NOTICE.proposed` registra el crédito propuesto y que el aviso no está vigente. Ninguno de esos archivos concede derechos de distribución. Ta! Soluciones Digitales es el nombre comercial del equipo ([tahecho.uy](https://tahecho.uy)); no se la considera titular legal solo por esa relación, y la información recibida no registra una cesión a ese nombre comercial. Antes de publicar, hay que identificar a quienes tienen derechos sobre las contribuciones incluidas y obtener la autorización Apache necesaria de las personas con autoridad. Consultá el registro actual en [`ATTRIBUTION_REVIEW.md`](ATTRIBUTION_REVIEW.md).
+**Licencia elegida:** [Apache License, Version 2.0](../LICENSE), para el software original y la documentación original del proyecto.
 
-## Opciones para la persona o entidad titular de los derechos
+**Titulares de los derechos compartidos:** Rodrigo Rodríguez, Belén Viana y Felicia Millán, según confirmación de los tres creadores. El aviso está en [NOTICE](../NOTICE) y la atribución del equipo, en [CREDITS](../CREDITS.md). Publicar el código no significa que el detector sea seguro para datos reales.
 
-| Opción | Efecto principal | Notas de compatibilidad |
-|---|---|---|
-| MIT | Licencia permisiva breve; quienes reciben el código pueden usarlo, modificarlo, redistribuirlo y sublicenciarlo si conservan el aviso y la exención de responsabilidad. | En general, es compatible con los componentes de desarrollo y ejecución MIT, Apache-2.0, BSD, ISC, OFL y MPL-2.0 listados en `LICENSES.md`; hay que conservar los avisos de terceros. |
-| Apache-2.0 | Licencia permisiva con una concesión expresa de patentes, terminación de la licencia de patentes del contribuyente y convenciones para `NOTICE`. | En general, es compatible con las dependencias permisivas listadas; hay que conservar los avisos e incluir las atribuciones que correspondan. No resuelve los derechos sobre las marcas Chispa ni sobre modelos o datos de terceros. |
+Apache 2.0 permite el uso, la modificación y la distribución del software conforme a la licencia. Incluye disposiciones sobre copyright y patentes. Los autores conservan sus derechos sobre los aportes originales; no se atribuye la titularidad a Ta! Soluciones Digitales únicamente por ser un nombre comercial.
 
-Este inventario técnico no es asesoramiento legal. Ninguna de las opciones concede derechos sobre las marcas Chispa, los pesos de modelos de terceros o los datos. Antes de crear un archivo `LICENSE` definitivo o cambiar los metadatos del paquete, se debe confirmar quién tiene los derechos y quién puede autorizar la licencia.
+## Qué no cubre esta licencia
 
-## Evidencia y recomendación para revisar la titularidad
+- Marcas, nombres y logos de Chispa y Chispa Shield, regulados por [TRADEMARKS.md](../TRADEMARKS.md).
+- Licencias de terceros, modelos, pesos, datos y otros componentes: ver [LICENSES.md](../LICENSES.md).
+- Autorización de usar Chispa Shield con información personal real. El motor mantiene `validated: false` y `transmittable: false`.
 
-El crédito indicado por el equipo es «Chispa — Rodrigo Rodríguez, Belén Viana y Felicia Millán». Registra el reconocimiento elegido por el equipo, pero no establece la titularidad de los derechos de autor. El historial del repositorio registra una identidad de autor en los commits de los cambios de Shield; esos metadatos no demuestran titularidad, derechos relacionados con una relación laboral, cesión ni autoridad para licenciar. En la documentación revisada del paquete no se encontró una declaración de titularidad, un acuerdo de contribución ni un registro de cesión. No se presume que Ta! Soluciones Digitales sea titular; antes de preparar un aviso de copyright vigente, hay que revisar cualquier contribución o acuerdo concreto que identifique a un empleador, contratista, contribuyente u otra persona titular.
+## Alcance de la publicación
 
-Según la preferencia indicada y el inventario actual de dependencias, se recomienda Apache-2.0 **solo si** una persona autorizada confirma que puede conceder la licencia para todas las contribuciones incluidas. Usá el aviso de copyright exacto que se autorice en `LICENSE` o `NOTICE`, según corresponda, y conservá los avisos de terceros. Si no se puede determinar quién tiene los derechos de todas las contribuciones, el repositorio debe seguir privado hasta resolver la titularidad.
+`private: true` en `package.json` permanece para evitar publicar un paquete npm accidentalmente. **No impide que este repositorio sea público.** La distribución del código fuente y la publicación en npm son decisiones separadas.
 
-Los nombres y las obras gráficas de «Chispa» y «Chispa Shield» son marcas y recursos separados. Una licencia de software no concede permiso de marca. El equipo eligió una nueva identidad de Chispa Shield creada con generación asistida por IA y reconstrucción vectorial; su uso y los permisos correspondientes se documentan por separado en `TRADEMARKS.md` y `branding/ASSETS.md`. Todavía falta confirmar que quien propone esos permisos tenga autoridad para hacerlo.
+El archivo `LICENSE` contiene el texto oficial de Apache 2.0. Para propuestas de cambio o contribuciones nuevas, consultá [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-El paquete actual no redistribuye pesos de YuNet, documentos privados de auditoría de Chispa ni registros de usuarios reales. El directorio de fixtures de imágenes de Fase 6 y las divisiones reservadas `test` y `challenge` del texto están excluidos de la exportación revisada.
+Este documento describe el criterio adoptado por el equipo; no sustituye asesoramiento jurídico sobre situaciones o materiales particulares.

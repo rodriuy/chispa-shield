@@ -6,14 +6,14 @@
 
 Chispa Shield is an experimental package. `validated: false` remains in effect, and no API result authorizes transmission or storage of original or processed content. Do not use it as the sole protection for personal or sensitive data.
 
-The package has not been publicly released. No email contact is designated. Do not put personal data, credentials, or confidential exploit details in public issues.
+No private security-reporting email is designated. Do not put personal data, credentials, or confidential exploit details in public issues.
 
 ## Private reporting and maintainer assignment
 
-This repository is still private, so GitHub's repository-level Private Vulnerability Reporting is not yet enabled. GitHub documents this feature for public repositories. When the repository is made public, an owner or administrator must:
+GitHub Private Vulnerability Reporting should be enabled **immediately after making the repository public**. A repository administrator should:
 
 1. The team confirmed **Rodrigo Rodríguez**, GitHub user `rodriuy`, as the primary security maintainer and holder of the GitHub account hosting this repository.
-2. The team has not yet designated a backup maintainer. Before making the repository public, choose the backup and confirm their username. Then give both people only the access needed to receive and handle private reports.
+2. The team has not yet designated a backup maintainer. A backup should be designated when available; it is not a prerequisite imposed by GitHub to publish an experimental repository. When chosen, confirm their username. Then give both people only the access needed to receive and handle private reports.
 3. Open the repository **Settings → Security and quality → Advanced Security** and enable **Private vulnerability reporting**.
 4. Once a backup is designated, confirm that both maintainers receive security-alert notifications. GitHub sends these to repository administrators and security managers who watch all activity or subscribe to **Security alerts**, and who have notifications enabled. Have both maintainers set **Watch → Custom → Security alerts** (or All Activity) and enable the relevant account notification channel; then test delivery.
 5. Confirm that the repository's **Security → Advisories** page exposes **Report a vulnerability**. Before launch, verify that two maintainers can reliably receive reports. If that is not possible, do not announce the project until the team approves and documents another monitored private channel.

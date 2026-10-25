@@ -40,4 +40,4 @@ Spanish is the project's primary language for explanations and documentation. In
 
 ## Review and contribution process
 
-Explain the problem, scope, test commands and actual outcomes, license/provenance changes, and remaining limitations. Do not claim independent review unless a separate reviewer actually performed it. The project is not yet licensed for public redistribution; a contribution does not imply permission to publish this repository. Copyright-holder and license decisions remain pending.
+Explain the problem, scope, test commands and actual outcomes, license/provenance changes, and remaining limitations. Do not claim independent review unless a separate reviewer actually performed it. The project's original code is licensed under Apache License 2.0. Contributors must confirm that they have the rights to share their work under compatible terms and preserve applicable third-party notices. A contribution does not validate personal-data protection.
