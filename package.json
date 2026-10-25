@@ -42,14 +42,7 @@
     "examples",
     "scripts/stage-image-assets.mjs",
     "scripts/stage-document-assets.mjs",
-    "docs/PROGRESO.md",
-    "training/context-sprint/README.md",
-    "training/context-sprint/RESULTS.md",
-    "training/context-sprint/generated/manifest.json",
-    "training/context-sprint/generated/sealed-final.sha256",
-    "training/context-sprint/results/baseline-comparison.json",
-    "training/context-sprint/results/validation-comparison.json",
-    "training/context-sprint/results/sealed-final-result.json"
+    "docs/PROGRESO.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
