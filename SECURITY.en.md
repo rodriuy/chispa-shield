@@ -2,36 +2,27 @@
 
 # Security policy
 
-## Project status
+Chispa Shield is an experimental project. **It has not been validated to protect real personal data** and should not be used as the sole privacy safeguard. Current limitations are described in [LIMITATIONS.en.md](LIMITATIONS.en.md).
 
-Chispa Shield is an experimental package. `validated: false` remains in effect, and no API result authorizes transmission or storage of original or processed content. Do not use it as the sole protection for personal or sensitive data.
+## Reporting a vulnerability
 
-No private security-reporting email is designated. Do not put personal data, credentials, or confidential exploit details in public issues.
+If you find a potential security issue, use **Security → Advisories → Report a vulnerability** to submit a private report. Please do not disclose details of unpatched vulnerabilities in public issues or discussions.
 
-## Private reporting
+To help us investigate, describe what happened, how to reproduce it, and what you expected to happen. Use synthetic data only. Do not include actual student information, passwords, or production-system content.
 
-Once GitHub Private Vulnerability Reporting is enabled, use **Security → Advisories → Report a vulnerability**. Do not post details of an undisclosed vulnerability in a public issue. The repository remains private until the team authorizes publication.
+## Issues we want to investigate
 
-The confirmed primary security contact is Rodrigo Rodríguez (`rodriuy`). The team has not designated a backup. There is no alternate reporting email or committed response time.
+- Sensitive information unexpectedly appearing in results, errors, logs, or network requests.
+- Files or operations that should be blocked but are not.
+- Data remaining in a processed file when it should have been removed.
+- Unexpected network requests or external resource loads made by the package.
 
-The primary contact will triage reports privately, try to reproduce them with synthetic data, and coordinate a fix and disclosure with the reporter. The team does not request real student records, production credentials, or private Chispa content. If GitHub Private Vulnerability Reporting is unavailable for the public repository, the team must agree on and document another monitored private channel before announcing the project.
+## What happens next
 
-Official instructions: [configure private vulnerability reporting on GitHub](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository).
+We will review reports and, if we confirm an issue, work toward a fix and coordinate disclosure with the reporter. We are a small team and cannot guarantee a response time.
 
-## Scope
+## Known limitations
 
-Security reports relevant to this code include reproducible cases where the package:
+Text detection still has measured false negatives, PDF processing remains experimental, and photographs are blocked. No API result authorizes transmitting content to third parties (`transmittable: false`; `coverage` categories have `validated: false`).
 
-- leaks input values through errors, logs, results, or network requests;
-- fails to block unsupported, failed, or uncertain processing;
-- produces an output that retains source content contrary to the documented format-specific behavior;
-- permits a critical detection to be overridden by contextual analysis or user policy;
-- imports application-private code or an unreviewed external runtime resource.
-
-Reports must use synthetic data. Do not test against production Chispa, real accounts, real students, or third-party services.
-
-## Known security limits
-
-The text/context baseline has measured false negatives, including names, health details, family relations, and indirect identifiers. The Phase 8 policy diagnostic allowed cases labeled for sanitization or blocking. Image protection is not validated and images remain blocked. PDF is experimental and blocks many structures, including scans and low-confidence or mismatched OCR. TXT/CSV/PDF candidate generation does not prove complete detection. A modified client can bypass local checks; an integrating backend must independently verify content before storage or provider calls.
-
-See [THREAT_MODEL.en.md](THREAT_MODEL.en.md), [LIMITATIONS.en.md](LIMITATIONS.en.md), and [Phase 8 report (Spanish)](benchmarks/PHASE8_REPORT.md).
+For more detail, see the [threat model](THREAT_MODEL.en.md), [known limitations](LIMITATIONS.en.md), and [test results (Spanish)](docs/PROGRESO.md).
