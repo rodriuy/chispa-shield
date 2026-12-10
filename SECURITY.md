@@ -2,36 +2,27 @@
 
 # Política de seguridad
 
-## Estado del proyecto
+Chispa Shield es un proyecto experimental. **Todavía no está validado para proteger datos personales reales** y no debe usarse como única medida de privacidad. Las limitaciones actuales están documentadas en [LIMITATIONS.md](LIMITATIONS.md).
 
-Chispa Shield es un paquete experimental. `validated: false` sigue vigente y ningún resultado de la API autoriza a transmitir o almacenar contenido original o procesado. No lo uses como única protección de datos personales o sensibles.
+## Cómo reportar una vulnerabilidad
 
-No hay una dirección de correo privado designada para reportes de seguridad. No incluyas datos personales, credenciales ni detalles confidenciales de una vulnerabilidad en issues públicos.
+Si encontraste un posible problema de seguridad, usá **Security → Advisories → Report a vulnerability** para enviarnos un reporte privado. No publiques detalles de vulnerabilidades sin corregir en issues o discusiones públicas.
 
-## Reportes privados
+Para ayudarnos a investigarlo, contanos qué ocurre, cómo reproducirlo y qué comportamiento esperabas. Usá únicamente datos ficticios: no incluyas información real de estudiantes, contraseñas ni contenido de sistemas de producción.
 
-Cuando GitHub Private Vulnerability Reporting esté habilitado, usá **Security → Advisories → Report a vulnerability**. No publiques en un issue los detalles de una vulnerabilidad que todavía no se divulgó. El repositorio permanece privado hasta que el equipo autorice su publicación.
+## Qué problemas nos interesa investigar
 
-El responsable principal confirmado es Rodrigo Rodríguez (`rodriuy`). El equipo todavía no designó un suplente. No hay una dirección de correo alternativa ni un plazo de respuesta comprometido.
+- Información sensible que aparece inesperadamente en resultados, errores, registros o solicitudes de red.
+- Casos en los que un archivo o una operación debería bloquearse y no se bloquea.
+- Datos que permanecen en un archivo procesado cuando deberían haberse eliminado.
+- Solicitudes de red o cargas de recursos externos que el paquete no debería realizar.
 
-La persona responsable clasificará los reportes en privado, intentará reproducirlos con datos sintéticos y coordinará una corrección y su divulgación con quien los reportó. El equipo no solicita registros reales de estudiantes, credenciales de producción ni contenido privado de Chispa. Si GitHub Private Vulnerability Reporting no está disponible para el repositorio público, deberá acordarse y documentarse otro canal privado supervisado antes de anunciar el proyecto.
+## Qué pasa después
 
-Instrucciones oficiales: [configurar los reportes privados de vulnerabilidades en GitHub](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository).
+Revisaremos los reportes y, si confirmamos un problema, buscaremos corregirlo y coordinar su divulgación con la persona que lo informó. Somos un equipo pequeño y no podemos garantizar un plazo de respuesta.
 
-## Alcance
+## Limitaciones conocidas
 
-Los reportes pertinentes para este código incluyen casos reproducibles en los que el paquete:
+El detector de texto todavía tiene falsos negativos, el procesamiento de PDF es experimental y las fotografías siguen bloqueadas. Ningún resultado de la API autoriza a transmitir contenido a terceros (`transmittable: false`; categorías de `coverage` con `validated: false`).
 
-- expone valores de entrada mediante errores, logs, resultados o solicitudes de red;
-- no bloquea un procesamiento no compatible, fallido o incierto;
-- produce un resultado que conserva contenido fuente en contra de lo documentado para ese formato;
-- permite que el análisis contextual o la política del usuario anulen una detección crítica;
-- importa código privado de la aplicación o recursos externos de ejecución que no se revisaron.
-
-Usá datos sintéticos en los reportes. No pruebes contra Chispa en producción, cuentas reales, estudiantes reales ni servicios de terceros.
-
-## Límites de seguridad conocidos
-
-El baseline textual y contextual tiene falsos negativos medidos, incluidos nombres, datos de salud, vínculos familiares e identificadores indirectos. En el diagnóstico de políticas de la Fase 8 se permitieron casos etiquetados para sanitización o bloqueo. La protección de imágenes no está validada y las imágenes siguen bloqueadas. El procesamiento de PDF es experimental y bloquea muchas estructuras, incluidos escaneos y resultados de OCR con baja confianza o capas que no coinciden. La generación de candidatos TXT/CSV/PDF no demuestra que la detección sea completa. Un cliente modificado puede saltarse los controles locales; el backend de la aplicación debe verificar el contenido por separado antes de almacenarlo o enviarlo a un proveedor.
-
-Consultá el [modelo de amenazas](THREAT_MODEL.md), las [limitaciones](LIMITATIONS.md) y el [informe de la Fase 8](benchmarks/PHASE8_REPORT.md).
+Para conocer el alcance de estas limitaciones, consultá el [modelo de amenazas](THREAT_MODEL.md), las [limitaciones](LIMITATIONS.md) y los [resultados de las pruebas](docs/PROGRESO.md).
