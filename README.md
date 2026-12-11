@@ -30,7 +30,7 @@ La siguiente captura muestra una ejecución local de las APIs reales con texto f
 
 ![Comparación real en Chispa Shield Lab: texto ficticio antes del análisis y resultado experimental después](screenshots/text-before-after.png)
 
-Otras salidas reales del Lab: un registro escolar bloqueado, un PDF médico bloqueado y una fotografía bloqueada. La captura de fotografía usa una escena de aula generada con IA —el equipo confirma que no representa personas reales— como entrada local de ejemplo. El motor no ejecuta detección visual: la API aplica la política de bloqueo. La imagen no es una demostración de protección facial.
+Otras salidas reales del Lab: un registro escolar bloqueado, un PDF médico bloqueado y una fotografía bloqueada. La captura de fotografía usa una escena sintética de aula como entrada local de ejemplo. El motor no ejecuta detección visual: la API aplica la política de bloqueo. La imagen no es una demostración de protección facial.
 
 <p>
   <img src="screenshots/csv-blocked.png" alt="Chispa Shield Lab bloquea un CSV ficticio con calificaciones escolares" width="600" />

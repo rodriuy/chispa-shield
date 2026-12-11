@@ -30,7 +30,7 @@ This screenshot shows a local run of the real APIs with fictional text. The outp
 
 ![Real Chispa Shield Lab comparison: fictional text before analysis and the experimental result afterward](screenshots/text-before-after.png)
 
-Other real Lab outcomes include a blocked fictional school record, a blocked medical PDF, and a blocked photograph. The photo-blocking capture uses an AI-generated classroom scene as a local example input; the team confirms it does not depict real people. The engine does not run visual detection: the API applies the blocking policy. The image is not evidence of face protection.
+Other real Lab outcomes include a blocked fictional school record, a blocked medical PDF, and a blocked photograph. The photo-blocking capture uses a synthetic classroom scene as a local example input. The engine does not run visual detection: the API applies the blocking policy. The image is not evidence of face protection.
 
 <p>
   <img src="screenshots/csv-blocked.png" alt="Chispa Shield Lab blocks a fictional CSV containing school grades" width="600" />

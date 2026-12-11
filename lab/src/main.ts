@@ -135,7 +135,7 @@ function renderExamples() {
   } else if (activeMode === 'documents') {
     row.innerHTML = `<span class="examples-label">DOCUMENTOS SINTÉTICOS</span><button class="example-chip" data-example="txt">TXT <span>↗</span></button><button class="example-chip" data-example="csv">CSV <span>↗</span></button><button class="example-chip" data-example="grades">Boletín CSV <span>↗</span></button><button class="example-chip" data-example="pdf">PDF escolar <span>↗</span></button><button class="example-chip" data-example="pdf-health">PDF médico <span>↗</span></button>`
   } else {
-    row.innerHTML = `<span class="examples-label">IMAGEN GENERADA CON IA</span><button class="example-chip" data-example="illustration">Escena de aula <span>↗</span></button><label class="example-chip upload-chip">Elegir imagen local <input id="image-file" type="file" accept="image/png,image/jpeg" hidden /></label>`
+    row.innerHTML = `<span class="examples-label">IMAGEN LOCAL</span><label class="example-chip upload-chip">Elegir imagen <input id="image-file" type="file" accept="image/png,image/jpeg" hidden /></label>`
   }
   row.querySelectorAll<HTMLButtonElement>('[data-example]').forEach((button) => button.addEventListener('click', () => void activateExample(button.dataset.example ?? '')))
   row.querySelector<HTMLInputElement>('#image-file')?.addEventListener('change', (event) => {
@@ -166,7 +166,7 @@ function renderInput() {
       void processDocument(file)
     })
   } else {
-    originalContent.innerHTML = `<div class="photo-empty" id="photo-empty"><div class="illustration-frame"><img src="/assets/classroom-ai-generated.png" alt="Escena de aula generada con IA, con estudiantes ficticios" /></div><div class="illustration-caption"><span class="illustration-tag">IMAGEN GENERADA CON IA · NO ANALIZADA POR SHIELD</span><p>Esta imagen ilustra el ejemplo. Shield bloquea las fotografías y no genera una copia sanitizada.</p></div></div>`
+    originalContent.innerHTML = `<div class="photo-empty" id="photo-empty"><div class="photo-empty-icon">▧</div><b>Elegí una imagen local</b><p>PNG o JPG · hasta 20 MB<br />No se transmite ni persiste.</p></div>`
   }
   $('#original-title').textContent = activeMode === 'photos' ? 'Vista ilustrativa' : activeMode === 'documents' ? 'Documento original' : 'Contenido original'
   $('#original-meta').textContent = activeMode === 'text' ? 'Editable · se mantiene en memoria' : activeMode === 'documents' ? 'Esperando archivo' : 'Arte local · contenido ficticio'
@@ -203,10 +203,7 @@ async function activateExample(example: string) {
     return void analyzeTextInput()
   }
   if (activeMode === 'photos') {
-    if (example !== 'illustration') return
-    const file = await illustrationFile()
-    if (!isCurrentOperation(activation)) return
-    return void analyzePhoto(file)
+    return
   }
   let file: File
   if (example === 'txt') file = new File([examples.txt], 'informe-ficticio.txt', { type: 'text/plain' })
@@ -321,9 +318,7 @@ async function analyzePhoto(file: File) {
   currentFile = file
   if (currentImageUrl) URL.revokeObjectURL(currentImageUrl)
   currentImageUrl = URL.createObjectURL(file)
-  const isIllustration = file.name === 'aula-generada-con-ia.png'
-  const illustrationLabel = isIllustration ? '<span class="local-photo-tag illustration-photo-tag">GENERADA CON IA · NO ES UNA SALIDA DEL DETECTOR</span>' : ''
-  originalContent.innerHTML = `<div class="photo-preview"><img src="${currentImageUrl}" alt="Vista local de imagen ficticia" /><span class="local-photo-tag">VISTA LOCAL · NO ENVIADA</span>${illustrationLabel}</div>`
+  originalContent.innerHTML = `<div class="photo-preview"><img src="${currentImageUrl}" alt="Vista local de imagen ficticia" /><span class="local-photo-tag">VISTA LOCAL · NO ENVIADA</span></div>`
   $('#original-title').textContent = 'Imagen original'
   $('#original-meta').textContent = `${file.name} · ${formatBytes(file.size)}`
   $('#engine-state').textContent = 'Aplicando política de imágenes'
@@ -489,12 +484,6 @@ async function createPdfExample(health: boolean): Promise<Uint8Array> {
   }
   page.drawText('Documento sintético; no pertenece a ninguna institución real.', { x: 54, y: 560, size: 11, font })
   return new Uint8Array(await pdf.save({ useObjectStreams: false }))
-}
-
-async function illustrationFile(): Promise<File> {
-  const response = await fetch('/assets/classroom-ai-generated.png', { cache: 'no-store' })
-  if (!response.ok) throw new Error('LOCAL_ILLUSTRATION_UNAVAILABLE')
-  return new File([await response.blob()], 'aula-generada-con-ia.png', { type: 'image/png' })
 }
 
 $('#analyze-button').addEventListener('click', () => {

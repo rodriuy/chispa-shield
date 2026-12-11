@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url'
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const publicRoot = resolve(packageRoot, 'lab/public/assets')
 const sources = [
-  ['screenshots/classroom-ai-generated.png', 'classroom-ai-generated.png'],
   ['branding/chispa-shield-simbolo.svg', 'branding/chispa-shield-simbolo.svg'],
   ['branding/chispa-shield-completo.svg', 'branding/chispa-shield-completo.svg'],
   ['node_modules/pdfjs-dist/build/pdf.worker.mjs', 'shield/pdf/pdf.worker.mjs'],

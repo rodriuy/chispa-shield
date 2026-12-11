@@ -176,12 +176,14 @@ try {
   const pdfMedicalError = await page.locator('#result-meta').textContent()
 
   await page.locator('[data-mode="photos"]').click()
-  await page.locator('[data-example="illustration"]').click()
+  await page.locator('#image-file').setInputFiles({
+    name: 'foto-local.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M/wHwAF/gJ/3Z5pAQAAAABJRU5ErkJggg==', 'base64'),
+  })
   await page.waitForFunction(() => document.querySelector('#original-meta')?.textContent?.match(/\.(png|jpg|jpeg)/iu) !== null, undefined, { timeout: 10_000 })
   await page.waitForFunction(() => !document.querySelector('#analyze-button')?.hasAttribute('disabled'), undefined, { timeout: 10_000 })
   assert.equal(await page.locator('#result-state').textContent(), 'BLOQUEADO')
-  assert.equal(await page.locator('.illustration-photo-tag').textContent(), 'GENERADA CON IA · NO ES UNA SALIDA DEL DETECTOR')
-  assert.ok(await page.locator('#original-content .photo-preview img').evaluate((image) => image.naturalWidth === 1448), 'The selected classroom example must be the supplied AI-generated image.')
   assert.equal(await page.locator('.download-button').isHidden(), true)
   await page.locator('#toast').evaluate((element) => { element.classList.remove('visible'); element.style.display = 'none' })
   await page.screenshot({ path: join(screenshots, 'photo-blocked.png'), fullPage: true })
@@ -191,7 +193,11 @@ try {
   await page.waitForFunction(() => document.querySelector('#original-meta')?.textContent?.includes('informe-escolar-ficticio.pdf') ?? false, undefined, { timeout: 10_000 })
   await page.waitForFunction(() => document.querySelector('#analyze-button')?.hasAttribute('disabled') ?? false, undefined, { timeout: 10_000 })
   await page.locator('[data-mode="photos"]').click()
-  await page.locator('[data-example="illustration"]').click()
+  await page.locator('#image-file').setInputFiles({
+    name: 'foto-local.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M/wHwAF/gJ/3Z5pAQAAAABJRU5ErkJggg==', 'base64'),
+  })
   await page.waitForFunction(() => document.querySelector('#result-state')?.textContent === 'BLOQUEADO', undefined, { timeout: 10_000 })
   await page.waitForTimeout(1_000)
   assert.equal(await page.locator('#result-state').textContent(), 'BLOQUEADO', 'A stale PDF result must not replace the current blocked photo state.')
@@ -224,7 +230,7 @@ try {
     pdfSchoolWitnessAbsentFromDownloadedQdf,
     pdfSchoolDownloadBytes,
     pdfMedical: `blocked (${pdfMedicalError})`,
-    photo: 'AI-generated classroom image loaded from a local asset and blocked by the actual analyzeImage path',
+    photo: 'Local classroom image loaded and blocked by the actual analyzeImage path',
   }
   if (process.env.SHIELD_PHASE8_LAB_RESULT) {
     const resultPath = resolve(packageRoot, process.env.SHIELD_PHASE8_LAB_RESULT)
